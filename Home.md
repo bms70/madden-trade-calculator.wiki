@@ -18,8 +18,8 @@ A member-friendly explanation of the current valuation framework. The canonical 
 ### [[Releases]]
 Current, previous, and planned Web Releases, Ruleset mappings, major changes, and release status.
 
-### Development
-Development workflow, current projects, milestones, issues, testing, and release process.
+### [[Development]]
+GitHub workflow, current development targets, testing, release governance, and repository organization.
 
 ### Web Release v1.4.0
 Planning and design documentation for Trade History, accepted-trade logging, administrative controls, and UX improvements.
