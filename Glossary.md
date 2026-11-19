@@ -1,0 +1,420 @@
+# Glossary
+
+Quick-reference definitions for the Madden League Trade Calculator.
+
+This page is intended to make project terminology easier to understand.
+
+For governed valuation rules, the canonical Ruleset specification remains authoritative.
+
+---
+
+# Calculator Terms
+
+## Asset
+
+A Player or Draft Pick included in a trade package.
+
+The current calculator supports up to six assets per side.
+
+## Individual Asset Value
+
+The calculated value of a single Player or Draft Pick before package-quality treatment is applied.
+
+## Raw Package Value
+
+The combined Individual Asset Value of the assets in a package before package-quality adjustments.
+
+## Adjusted Package Value
+
+The package value after package-quality treatment.
+
+Assets are ranked by Individual Asset Value and receive the applicable package credit.
+
+Adjusted Package Value is used in the broader trade evaluation.
+
+## Adjusted Gap
+
+The relative difference between the two Adjusted Package Values.
+
+Adjusted Gap is used in applicable FAIR evaluation paths and fallback verdict classification.
+
+## Package Quality
+
+The system that gives greater weight to the strongest assets in a package.
+
+Under Ruleset v4.2, ranked assets receive:
+
+1. 100%
+2. 90%
+3. 75%
+4. 60%
+5. 50%
+6. 50%
+
+## Full Internal Precision
+
+Calculations and governed comparisons use unrounded internal values.
+
+Displayed values may be rounded for readability.
+
+Display rounding does not determine the verdict.
+
+---
+
+# Player Protection Terms
+
+## Eligible Player
+
+A Player eligible for Player/mixed-trade protection.
+
+Under Ruleset v4.2, the Player must have complete required Player information and a positive Individual Asset Value.
+
+## Selected Player
+
+The highest eligible positive-value Player selected from a package for Player/mixed protection evaluation.
+
+## Protected Acquisition Side
+
+When one package receives the higher selected Player, that receiving package becomes the Protected Acquisition Side.
+
+The applicable acquisition multiplier determines the return required from the counter-package.
+
+## Standard Player Acquisition
+
+The standard Player acquisition protection tier.
+
+Ruleset v4.2 requires a **1.10x** return.
+
+## Franchise Cornerstone
+
+A premium Player protection tier.
+
+Ruleset v4.2 qualification includes:
+
+- Age 26 or younger
+- 87+ OVR
+- Superstar or X-Factor
+
+The tier includes:
+
+- 1.25x individual scarcity treatment
+- 1.20x acquisition requirement
+
+## Elite QB
+
+The highest current Player acquisition protection tier.
+
+Ruleset v4.2 qualification includes:
+
+- QB
+- Age 26 or younger
+- 90+ OVR
+- Superstar or X-Factor
+
+The acquisition requirement is **1.30x**.
+
+## Required Target
+
+The minimum counter-package value required by the applicable directional acquisition test.
+
+## FAIR Maximum
+
+The upper end of the directional FAIR window.
+
+Under the current Player/mixed protection structure, the FAIR Maximum is the Required Target plus the applicable 8% window.
+
+## Exact Cross-Package Player-Value Tie
+
+A condition where the selected eligible positive-value Players on the two packages have exactly equal values.
+
+Ruleset v4.2 sends this condition to the 8% Adjusted Gap path.
+
+Protection tier does not break an exact cross-package tie.
+
+---
+
+# Draft Terms
+
+## Draft Pick
+
+A Draft asset valued using the current Draft Pick schedule and applicable timing.
+
+## Draft Timing
+
+The treatment applied based on how far away the Draft Pick is.
+
+Ruleset v4.2 uses:
+
+- Current draft: 1.00x
+- Next year: 0.85x
+- Two years away: 0.70x
+
+## Draft-Only Trade
+
+A trade containing Draft Picks without Players.
+
+Draft-only trades use the applicable Draft acquisition protection and FAIR treatment.
+
+## Meaningful Trade-Up
+
+A Draft-only transaction where the stronger acquired Draft asset triggers additional acquisition protection under the current Ruleset.
+
+---
+
+# Verdict Terms
+
+## FAIR
+
+The applicable Player/mixed or Draft-only acquisition test passes.
+
+## QUESTIONABLE
+
+The trade is not FAIR and the Adjusted Gap is under 12%.
+
+## UNFAIR
+
+The trade is not FAIR and the Adjusted Gap is 12% to under 22%.
+
+## LEAGUE-BREAKING
+
+The trade is not FAIR and the Adjusted Gap is 22% or more.
+
+## ADD ASSETS
+
+The calculator does not yet have a complete trade to evaluate.
+
+## Suggested Correction
+
+The calculated package adjustment required to enter the applicable FAIR range.
+
+---
+
+# Trade Intelligence
+
+## Trade Intelligence
+
+The calculator's explanatory layer.
+
+Ruleset v4.2 provides seven reads:
+
+1. Primary Read
+2. Best Asset
+3. Raw Value
+4. Adjusted Value
+5. Draft Capital
+6. Package Structure
+7. Suggested Correction
+
+## Primary Read
+
+The main explanation of the evaluation path governing the current trade.
+
+## Best Asset
+
+A comparison of the strongest individual asset received by each package.
+
+## Draft Capital
+
+The Trade Intelligence view focused on Draft Pick value contained in each package.
+
+## Package Structure
+
+The Trade Intelligence view describing relevant package-quality or quantity-for-quality effects.
+
+---
+
+# v1.4.0 Terms
+
+## User Team
+
+The planned v1.4.0 user-facing name for the User-controlled side of the transaction.
+
+## CPU Team
+
+The planned v1.4.0 user-facing name for the CPU-controlled side of the transaction.
+
+## Accept & Log Trade
+
+The planned action that converts a completed calculator evaluation into an accepted historical Trade Record.
+
+Calculating a trade alone does not create a Trade Record.
+
+## Trade Record
+
+A persistent historical record of an accepted trade.
+
+The planned record preserves:
+
+- Trade ID
+- Acceptance timestamp
+- Trade packages
+- Calculated values
+- Verdict
+- Trade Intelligence
+- Web Release
+- Ruleset
+
+## Trade ID
+
+A stable unique identifier assigned to an accepted Trade Record.
+
+Deleted Trade IDs are not intended to be reused.
+
+## Frozen Evaluation Snapshot
+
+The stored calculator result associated with an accepted Trade Record.
+
+The snapshot preserves what the calculator determined when the trade was accepted rather than silently recalculating the historical result later.
+
+## Trade History
+
+The planned public read-only view of accepted Trade Records.
+
+## Admin
+
+The planned password-protected maintenance area for protected Trade History operations.
+
+## Administrative Session
+
+The temporary authorized state created after successful administrator-password entry.
+
+## Administrator Name
+
+A required free-form name entered when deleting a Trade Record.
+
+Under the planned shared-password model, Administrator Name is self-reported rather than authenticated identity.
+
+## Deletion Reason
+
+An optional explanation recorded when an administrator deletes a Trade Record.
+
+## Audit Record
+
+The retained administrative record created when a protected historical action occurs.
+
+## Audit Event ID
+
+A stable unique identifier assigned to an Audit Record.
+
+## `TRADE_DELETED`
+
+The planned Audit action recorded when an administrator successfully deletes an accepted Trade Record.
+
+## Atomic Deletion
+
+The integrity requirement that Trade deletion and required Audit creation succeed together.
+
+If the Audit Record cannot be retained, the Trade Record should remain active.
+
+---
+
+# Release and Governance Terms
+
+## Web Release
+
+The version of the application.
+
+Examples include:
+
+- v1.2.0
+- v1.3.0
+- planned v1.4.0
+
+A Web Release may change application functionality without changing the valuation Ruleset.
+
+## Ruleset
+
+The governed trade-valuation and evaluation framework.
+
+The current production Ruleset is **v4.2**.
+
+## Canonical Ruleset
+
+The authoritative repository specification for the governed valuation Ruleset.
+
+## Regression Testing
+
+Testing used to confirm that governed behavior remains correct after implementation changes.
+
+## Cross-File Audit
+
+Validation that the governed implementation, documentation, and release artifacts are aligned.
+
+## Release Gate
+
+A required validation condition that must be satisfied before a release is considered ready.
+
+## Production Baseline
+
+The current governed and validated application/Ruleset pairing used as the authoritative starting point for future development.
+
+---
+
+# Future Architecture Terms
+
+## League Data Foundation
+
+The planned future model for structured League, Team, Player, Draft Asset, and Transaction information.
+
+## Source-Independent Import Layer
+
+The planned normalization layer intended to keep future league integration from depending permanently on one data source.
+
+## League Transaction Ledger
+
+The planned future normalized historical record of completed league transactions.
+
+Web Release v1.4.0 Trade History is intended as an early architectural foundation, not the completed League Transaction Ledger.
+
+## League Context
+
+Future descriptive league-aware information such as roster, scarcity, Draft-capital, or historical-market context.
+
+League Context does not automatically change official valuation.
+
+## Historical Calibration
+
+Future analysis of completed league transactions intended to identify repeatable model gaps rather than isolated trade outcomes.
+
+## Candidate Ruleset
+
+A proposed future Ruleset that is still undergoing analysis and validation and does not yet govern official trades.
+
+## Shadow Mode
+
+A future validation approach in which the official production Ruleset and a candidate Ruleset evaluate the same transactions in parallel.
+
+The candidate does not govern official trades during Shadow Mode.
+
+---
+
+# Documentation Terms
+
+## Repository
+
+The version-controlled source for application code, canonical Ruleset specifications, validation records, release records, reference implementations, roadmaps, and historical artifacts.
+
+## Wiki
+
+The human-readable project handbook.
+
+The Wiki explains the project but does not replace governed repository artifacts.
+
+## Archive
+
+The preserved repository area for historical release and Ruleset artifacts.
+
+Archived material should remain separate from active development.
+
+---
+
+# Related Wiki Pages
+
+- [[Home]]
+- [[Using the Calculator]]
+- [[Ruleset Overview]]
+- [[Releases]]
+- [[Development]]
+- [[Web Release v1.4.0]]
+- [[Architecture]]
+- [[Ruleset v5.0 Roadmap]]
