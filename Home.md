@@ -30,6 +30,9 @@ Long-term league integration, transaction history, league context, historical ca
 ### [[Architecture]]
 Technical design for the calculator, Trade Records, frozen historical evaluations, persistence, administration, Audit Records, and future league integration.
 
+### [[Glossary]]
+Quick-reference definitions for calculator values, verdicts, Ruleset terminology, Trade History, administration, and development concepts.
+
 ## Documentation Authority
 
 The Wiki is the human-readable project knowledge base.
