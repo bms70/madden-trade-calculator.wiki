@@ -21,8 +21,8 @@ Current, previous, and planned Web Releases, Ruleset mappings, major changes, an
 ### [[Development]]
 GitHub workflow, current development targets, testing, release governance, and repository organization.
 
-### Web Release v1.4.0
-Planning and design documentation for Trade History, accepted-trade logging, administrative controls, and UX improvements.
+### [[Web Release v1.4.0]]
+Planned Trade History, accepted-trade logging, administrative controls, UX improvements, testing, and release requirements.
 
 ### Ruleset v5.0 Roadmap
 Long-term league integration, transaction history, league context, historical calibration, and future ruleset development.
