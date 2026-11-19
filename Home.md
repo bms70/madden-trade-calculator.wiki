@@ -33,8 +33,8 @@ Technical design for the calculator, Trade Records, frozen historical evaluation
 ### [[Glossary]]
 Quick-reference definitions for calculator values, verdicts, Ruleset terminology, Trade History, administration, and development concepts.
 
-## Documentation Authority
+## [[Documentation Authority]]
 
-The Wiki is the human-readable project knowledge base.
+Defines which repository artifacts govern valuation rules, application implementation, validation, releases, reference implementations, future planning, and historical records.
 
-Canonical rules, source code, validation records, release artifacts, reference implementations, and historical archives remain version-controlled in the repository.
+The Wiki is the human-readable project knowledge base. Governed project artifacts remain version-controlled in the repository.
