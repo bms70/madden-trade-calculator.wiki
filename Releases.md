@@ -1,4 +1,4 @@
-# Release History
+# Releases
 
 The Madden League Trade Calculator versions its web application and valuation Ruleset independently.
 
