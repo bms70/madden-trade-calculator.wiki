@@ -15,8 +15,8 @@ Instructions for building trades, entering Players and Draft Picks, understandin
 ### [[Ruleset Overview]]
 A member-friendly explanation of the current valuation framework. The canonical Ruleset stored in the repository remains the authoritative specification.
 
-### Releases
-Current and historical web releases, ruleset mappings, major changes, and release notes.
+### [[Releases]]
+Current, previous, and planned Web Releases, Ruleset mappings, major changes, and release status.
 
 ### Development
 Development workflow, current projects, milestones, issues, testing, and release process.
