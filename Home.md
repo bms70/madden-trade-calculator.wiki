@@ -12,8 +12,8 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 ### [Using the Calculator](Using-the-Calculator)
 Instructions for building trades, entering Players and Draft Picks, understanding results, and using Trade Intelligence.
 
-### Ruleset Overview
-A member-friendly explanation of the current valuation framework. The canonical ruleset stored in the repository remains the authoritative specification.
+### [[Ruleset Overview]]
+A member-friendly explanation of the current valuation framework. The canonical Ruleset stored in the repository remains the authoritative specification.
 
 ### Releases
 Current and historical web releases, ruleset mappings, major changes, and release notes.
