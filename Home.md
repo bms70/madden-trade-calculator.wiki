@@ -27,8 +27,8 @@ Planned Trade History, accepted-trade logging, administrative controls, UX impro
 ### Ruleset v5.0 Roadmap
 Long-term league integration, transaction history, league context, historical calibration, and future ruleset development.
 
-### Architecture
-Technical and data-design notes for the calculator, Trade History, frozen transaction snapshots, persistence, and future league integration.
+### [[Architecture]]
+Technical design for the calculator, Trade Records, frozen historical evaluations, persistence, administration, Audit Records, and future league integration.
 
 ## Documentation Authority
 
