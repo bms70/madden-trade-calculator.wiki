@@ -24,8 +24,8 @@ GitHub workflow, current development targets, testing, release governance, and r
 ### [[Web Release v1.4.0]]
 Planned Trade History, accepted-trade logging, administrative controls, UX improvements, testing, and release requirements.
 
-### Ruleset v5.0 Roadmap
-Long-term league integration, transaction history, league context, historical calibration, and future ruleset development.
+### [[Ruleset v5.0 Roadmap]]
+Long-term league integration, transaction history, league context, historical calibration, shadow validation, and future governed Ruleset development.
 
 ### [[Architecture]]
 Technical design for the calculator, Trade Records, frozen historical evaluations, persistence, administration, Audit Records, and future league integration.
