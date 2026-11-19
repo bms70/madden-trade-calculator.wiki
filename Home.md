@@ -9,7 +9,7 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 
 ## Project Documentation
 
-### Using the Calculator
+### [Using the Calculator](Using-the-Calculator)
 Instructions for building trades, entering Players and Draft Picks, understanding results, and using Trade Intelligence.
 
 ### Ruleset Overview
