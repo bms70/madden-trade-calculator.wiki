@@ -71,7 +71,7 @@ A Player with an OVR of 60 or lower has no trade value.
 
 - **Player name** — label only; it does not affect value
 - **Cap hit $M**
-- **Years left** on the contract
+- **Years left** on the contract — whole number, **1 or more** (enter 1 for a final-year contract; 0 can't be entered)
 - **Years in league**
 - **Current role** and **Projected role** (Starter or Backup)
 
