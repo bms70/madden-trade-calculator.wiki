@@ -23,6 +23,14 @@ Open v1.5.0 follow-up: desktop Excel recalculation sign-off for the v4.4 referen
 
 Longer-term planning is in [[Ruleset v5.0 Roadmap]]. Ruleset v4.4 remains the governing valuation framework until a future Ruleset completes its validation and release gates.
 
+## Future Web Release Ideas
+
+Not scheduled. Each will be scoped when it becomes the next target.
+
+| Idea | Target | Notes |
+|---|---|---|
+| Simple login system | Web Release v3.0 (tentative) | Keep it simple. Scope to be decided: who logs in, what a login unlocks, and how it relates to the current shared Admin password. |
+
 ---
 
 ## Development Workflow
