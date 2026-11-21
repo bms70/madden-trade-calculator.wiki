@@ -53,6 +53,8 @@ It does not create a new Web Release or Ruleset and does not intentionally chang
 
 Validation record: `docs/validation/REFACTOR_AUDIT_v1.4.0.md`
 
+A later maintenance change added the inline **Accept & Log** confirmation step (Cancel / Accept & Log) and cleaned up encoding artifacts in two v1.4.0 records. Ruleset impact: none.
+
 ---
 
 ## Ruleset v4.2

@@ -94,9 +94,10 @@ The workflow is:
 1. Build the trade.
 2. Review the verdict, Adjusted Values, Trade Analysis, and Suggested Correction.
 3. Select **Accept & Log Trade** once the trade has actually been accepted.
-4. The frozen snapshot is saved, and the status line confirms the new Trade Number (for example, *"Trade #12 accepted and logged."*).
+4. Confirm **"Log this trade as accepted?"** with **Accept & Log** (or **Cancel**).
+5. The frozen snapshot is saved, and the status line confirms the new Trade Number (for example, *"Trade #12 accepted and logged."*).
 
-> **Implementation note:** the original plan called for a confirmation prompt (Cancel / Accept & Log) before saving. The shipped application saves immediately when the button is selected; there is no confirmation prompt.
+> **Maintenance note:** the original v1.4.0 build saved immediately without the planned confirmation prompt. A post-release maintenance change added the inline Cancel / Accept & Log confirmation. Editing the trade while it is open closes it. Ruleset impact: none.
 
 The button is disabled when:
 

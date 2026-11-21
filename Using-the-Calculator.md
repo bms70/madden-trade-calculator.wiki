@@ -202,7 +202,8 @@ See [[Ruleset Overview]] for the full explanation.
 Use **Accept & Log Trade** only after the trade has **actually been accepted** in the league.
 
 - The button is available once both sides have value.
-- **The trade is saved as soon as you select it.** There is no extra confirmation step.
+- Selecting it opens a confirmation: **"Log this trade as accepted?"** Select **Accept & Log** to save it, or **Cancel** to back out. Nothing is saved until you confirm.
+- If you change the trade while the confirmation is open, it closes, so you always confirm the trade you're looking at.
 - When it succeeds, the status line shows the new Trade Number, for example *"Trade #12 accepted and logged."*
 - Any verdict can be logged, including UNFAIR and LEAGUE-BREAKING. Logging records that the trade happened; it does not change the verdict.
 - The button stays disabled until the trade changes, so the same trade can't be logged twice by accident.

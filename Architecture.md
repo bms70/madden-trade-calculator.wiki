@@ -110,7 +110,7 @@ The flow is:
 
 Simply calculating a trade does not create league history.
 
-A historical record is created only when **Accept & Log Trade** is selected. The shipped application saves immediately; it does not show a separate confirmation prompt.
+A historical record is created only after **Accept & Log Trade** is selected and the inline confirmation (**Cancel** / **Accept & Log**) is confirmed. Editing the trade while the confirmation is open closes it.
 
 Duplicate-state protection disables the button while the calculator state is unchanged since the last successful log.
 

@@ -246,7 +246,7 @@ The user-facing name for the CPU-controlled side of the transaction (**CPU Team 
 
 The action that saves a completed calculator evaluation as an accepted historical Trade Record.
 
-Calculating a trade alone does not create a Trade Record. The trade is saved as soon as the button is selected.
+Calculating a trade alone does not create a Trade Record. The trade is saved only after the confirmation prompt is accepted.
 
 ## Duplicate-State Protection
 
