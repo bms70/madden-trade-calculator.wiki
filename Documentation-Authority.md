@@ -20,7 +20,7 @@ The canonical Ruleset specification is the authoritative source for governed tra
 
 Current canonical specification:
 
-`docs/rules/CANONICAL_RULESET_v4.2.md`
+`docs/rules/CANONICAL_RULESET_v4.4.md`
 
 Ruleset authority includes:
 
@@ -48,7 +48,7 @@ Current application entry point:
 
 Application source (repository root):
 
-- `valuation.js` — governed Ruleset v4.2 valuation implementation
+- `valuation.js` — governed Ruleset v4.4 valuation implementation
 - `calculator-ui.js` — calculator behavior and the accepted-trade snapshot
 - `trade-history.js` — Trade History
 - `admin.js` — Admin interface
@@ -199,7 +199,7 @@ The Wiki explains governed material but does not replace the repository artifact
 
 **Authority:** Canonical Ruleset
 
-`docs/rules/CANONICAL_RULESET_v4.2.md`
+`docs/rules/CANONICAL_RULESET_v4.4.md`
 
 ## Actual Web Implementation
 
@@ -296,10 +296,10 @@ This allows application features, user experience, storage, administration, and 
 
 Current production documentation identifies:
 
-**Web Release:** v1.4.0  
-**Ruleset:** v4.2
+**Web Release:** v1.5.0  
+**Ruleset:** v4.4
 
-The canonical Ruleset v4.2 specification remains the current valuation authority until a future governed Ruleset is formally approved and released.
+The canonical Ruleset v4.4 specification remains the current valuation authority until a future governed Ruleset is formally approved and released.
 
 ---
 
@@ -310,6 +310,7 @@ The canonical Ruleset v4.2 specification remains the current valuation authority
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]
 - [[Architecture]]
 - [[Ruleset v5.0 Roadmap]]

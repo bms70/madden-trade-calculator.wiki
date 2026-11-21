@@ -10,15 +10,50 @@ A Ruleset version changes the governed trade-evaluation framework.
 
 ## Current Production Baseline
 
+### Web Release v1.5.0 | Ruleset v4.4
+
+**Status:** Current production baseline  
+**Release theme:** Draft Pick revaluation, continuous value curves, tighter verdicts  
+**Ruleset impact:** Yes — new Ruleset v4.4
+
+Web Release v1.5.0 introduces Ruleset v4.4. Ruleset v4.3 was drafted during development but never released; its Draft Pick changes are part of v4.4.
+
+### Ruleset v4.4 Highlights
+
+- First-round picks raised: 1.01 = **100** down to 1.16 = **80**, then 1.17 = **80** down to 1.32 = **50**
+- Rounds 2–7 raised; Future 1sts re-anchored to the new curve
+- Exact first-round slots are Current draft only; Future 1sts are Next year or Two years away
+- Draft-only 1.01 / 1.02–1.03 protection depends on which pick it is
+- **OT** replaces LT; CB and WR raised to **1.20x**
+- Smooth curves for OVR, aging (every player), contract length, and draft timing
+- Players scaled so first-round picks carry about **1.74x** their v4.2 weight against players
+- FAIR range tightened from 8% to **5%**
+- Verdicts measure how far a trade lands outside the FAIR range: QUESTIONABLE under 5%, UNFAIR under 15%, LEAGUE-BREAKING 15%+
+- New **Fairness Score** (0–100) and favored team, shown with the verdict and as an eighth Trade Intelligence read
+
+### Validation
+
+- Automated Ruleset v4.4 regression (`tests/ruleset-v4.4.test.js`): **64 / 64 PASS**
+- `accept-trade` function deployed before release: **COMPLETE**
+- Desktop/mobile browser smoke: **COMPLETE** (release-owner sign-off)
+- Excel/Web parity (v4.4 reference workbook): **16 / 16 PASS** (LibreOffice recalculation)
+- Desktop Excel recalculation: **PENDING** (release-owner sign-off)
+
+Full details: [[Web Release v1.5.0]] and `docs/releases/RELEASE_NOTES_v1.5.0.md`.
+
+---
+
+## Previous Releases
+
 ### Web Release v1.4.0 | Ruleset v4.2
 
-**Status:** Current production baseline (released and frozen)  
+**Status:** Previous release (frozen)  
 **Release theme:** Trade History, Administration & UX  
 **Ruleset impact:** None
 
 Web Release v1.4.0 turns the calculator into a persistent trade-record application while keeping Ruleset v4.2 as the valuation authority.
 
-### Web Release v1.4.0 Highlights
+#### Highlights
 
 - **User Team / CPU Team** terminology replaces Team A / Team B
 - **Accept & Log Trade** for trades that have actually been accepted
@@ -33,7 +68,7 @@ Web Release v1.4.0 turns the calculator into a persistent trade-record applicati
 - **Light** and **Dark** appearance modes, remembered in the browser
 - Ruleset v4.2 valuation behavior preserved
 
-### Validation
+#### Validation
 
 - Automated Ruleset v4.2 scenario regression: **24 / 24 PASS**
 - Excel/Web scenario parity: **17 / 17 PASS**
@@ -45,7 +80,7 @@ Web Release v1.4.0 turns the calculator into a persistent trade-record applicati
 
 Full details: [[Web Release v1.4.0]] and `docs/releases/RELEASE_NOTES_v1.4.0.md`.
 
-### Post-release Maintenance
+#### Post-release Maintenance
 
 After release, a structural refactor split the browser application into separate files (`styles.css`, `theme.js`, `valuation.js`, `calculator-ui.js`, `trade-history.js`, `admin.js`) for maintainability. The refactor has been merged to `main`.
 
@@ -57,7 +92,7 @@ A later maintenance change added the inline **Accept & Log** confirmation step (
 
 ---
 
-## Ruleset v4.2
+#### Ruleset v4.2
 
 Ruleset v4.2 preserves the existing:
 
@@ -77,8 +112,6 @@ The primary maintenance correction concerns directional Player/mixed-trade FAIR 
 The exact cross-package selected Player-value tie uses **strict equality**, as required by the canonical Ruleset.
 
 ---
-
-## Previous Releases
 
 ### Web Release v1.3.0 | Ruleset v4.2
 
@@ -107,7 +140,7 @@ Historical artifacts remain archived rather than being reused as current release
 
 ### Ruleset v5.0
 
-Ruleset v5.0 is future development and is separate from Web Release v1.4.0.
+Ruleset v5.0 is future development and is separate from Web Release v1.5.0.
 
 The future roadmap includes broader league integration, transaction history, league context, historical analysis, calibration, validation, and eventual promotion of an evidence-backed future Ruleset.
 
@@ -130,6 +163,7 @@ Examples:
 - v1.2.0
 - v1.3.0
 - v1.4.0
+- v1.5.0
 
 ### Ruleset
 
@@ -139,6 +173,7 @@ Examples:
 
 - v4.1
 - v4.2
+- v4.4
 - future v5.0
 
 This allows application functionality to improve without falsely implying that the league's valuation rules changed.

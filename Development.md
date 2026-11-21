@@ -8,12 +8,10 @@ The goal is to keep application development traceable while preserving the disti
 
 ## Current Baseline
 
-**Web Release:** v1.4.0  
-**Ruleset:** v4.2
+**Web Release:** v1.5.0  
+**Ruleset:** v4.4
 
-Web Release v1.4.0 is released and frozen. The production baseline should remain stable while new development is underway.
-
-The post-release structural refactor (modular browser source) has been merged to `main` with no intended behavior change.
+Web Release v1.5.0 is released. It introduced Ruleset v4.4 (see [[Web Release v1.5.0]]). The production baseline should remain stable while new development is underway.
 
 ---
 
@@ -21,7 +19,9 @@ The post-release structural refactor (modular browser source) has been merged to
 
 No next Web Release is formally scoped yet.
 
-Longer-term planning is in [[Ruleset v5.0 Roadmap]]. Ruleset v4.2 remains the governing valuation framework until a future Ruleset completes its validation and release gates.
+Open v1.5.0 follow-up: desktop Excel recalculation sign-off for the v4.4 reference workbook (LibreOffice parity is 16 / 16 PASS).
+
+Longer-term planning is in [[Ruleset v5.0 Roadmap]]. Ruleset v4.4 remains the governing valuation framework until a future Ruleset completes its validation and release gates.
 
 ---
 
@@ -80,6 +80,19 @@ Dependencies are tracked using GitHub issue relationships such as:
 This helps keep foundational work ahead of features that depend on it.
 
 ---
+
+## Completed v1.5.0 Workstreams
+
+Web Release v1.5.0 delivered Ruleset v4.4:
+
+- Draft Pick revaluation and pick/timing pairing
+- Draft-only protection keyed to the pick itself
+- OT position, CB/WR at 1.20x
+- Continuous OVR, aging, contract-control, and draft-timing curves
+- 5% FAIR window and window-based verdict severity
+- Fairness Score and favored team
+- `accept-trade` support for v1.5.0 / v4.4
+- Automated v4.4 regression (`tests/ruleset-v4.4.test.js`)
 
 ## Completed v1.4.0 Workstreams
 
@@ -144,6 +157,14 @@ Issues must satisfy their defined acceptance criteria before moving to Done.
 
 Ruleset-sensitive work should be regression tested against the governed production Ruleset.
 
+Run the automated Ruleset regression from the repository root:
+
+```
+node tests/ruleset-v4.4.test.js
+```
+
+It loads `valuation.js` unchanged and must report every check as PASS.
+
 Release-level validation should confirm that unchanged Ruleset behavior remains unchanged.
 
 A release should not be considered complete until its release-validation work is finished.
@@ -168,7 +189,7 @@ The working repository separates current artifacts by purpose:
 - `index.html` — page structure and script/stylesheet loading
 - `styles.css` — styling, responsive layout, Light/Dark palettes
 - `theme.js` — Light/Dark preference
-- `valuation.js` — governed Ruleset v4.2 valuation engine
+- `valuation.js` — governed Ruleset v4.4 valuation engine
 - `calculator-ui.js` — calculator state, rendering, Trade Intelligence, accepted-trade snapshot
 - `trade-history.js` — public read-only Trade History
 - `admin.js` — Admin session, Active Trades, deletion, Audit Log
@@ -225,5 +246,6 @@ Before a Web Release is considered complete:
 - [[Using the Calculator]]
 - [[Ruleset Overview]]
 - [[Releases]]
+- [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]
 - [[Architecture]]

@@ -12,8 +12,8 @@ The primary design principle is:
 
 The current production baseline is:
 
-**Web Release:** v1.4.0  
-**Ruleset:** v4.2
+**Web Release:** v1.5.0  
+**Ruleset:** v4.4
 
 The web application is a responsive single-page application hosted on GitHub Pages, backed by Supabase for persistence and protected operations.
 
@@ -22,13 +22,13 @@ The production application provides:
 - Calculator, How to Use, Rules, Trade History, and Admin tabs
 - Player and Draft Pick entry
 - Up to six assets per side
-- Trade evaluation, Trade Intelligence, and Suggested Correction
+- Trade evaluation, Fairness Score, Trade Intelligence, and Suggested Correction
 - Accept & Log Trade
 - Persistent, frozen Trade History
 - Protected Admin with logical deletion and Audit Log
 - Light and Dark mode
 
-Ruleset v4.2 remains the authority for trade valuation and verdict behavior.
+Ruleset v4.4 is the authority for trade valuation and verdict behavior.
 
 ## Source Layout
 
@@ -37,7 +37,7 @@ Ruleset v4.2 remains the authority for trade valuation and verdict behavior.
 | `index.html` | Page structure; loads stylesheets and scripts in order |
 | `styles.css` | Styling, responsive layout, Light/Dark palettes |
 | `theme.js` | Light/Dark preference restore and apply |
-| `valuation.js` | Governed Ruleset v4.2 valuation engine |
+| `valuation.js` | Governed Ruleset v4.4 valuation engine |
 | `calculator-ui.js` | Calculator state, rendering, Trade Intelligence, accepted-trade snapshot, duplicate-state protection |
 | `trade-history.js` | Public read-only Trade History and frozen detail |
 | `admin.js` | Admin session UI, Active Trades, deletion confirmation, Audit Log |
@@ -357,11 +357,11 @@ This preserves unambiguous historical references.
 
 # Data Flow
 
-The v1.4.0 application flow is:
+The application flow is:
 
 **Trade Inputs**  
 ↓  
-**Ruleset v4.2 Valuation Engine**  
+**Ruleset v4.4 Valuation Engine**  
 ↓  
 **Calculated Evaluation**  
 ↓  
@@ -407,11 +407,11 @@ Historical evidence may support future research, but changing the governed valua
 
 # Current vs. Future Architecture
 
-## Previous Production
+## Earlier Production
 
 Web v1.3.0 / Ruleset v4.2 provided the calculator and trade-evaluation experience without persistence.
 
-## Current Production: Web Release v1.4.0
+## Previous Production: Web Release v1.4.0
 
 v1.4.0 added:
 
@@ -423,6 +423,10 @@ v1.4.0 added:
 - Protected Admin area
 - Trade deletion
 - Audit Records
+
+## Current Production: Web Release v1.5.0
+
+v1.5.0 changed valuation, not architecture. It introduced Ruleset v4.4 (revalued Draft Picks, continuous value curves, window-based verdicts, and the Fairness Score). Accepted-trade snapshots record `v1.5.0` / `v4.4`; the `accept-trade` function accepts both `v1.4.0` / `v4.2` and `v1.5.0` / `v4.4`. The database schema is unchanged; the Fairness Score is stored as a Trade Intelligence read.
 
 ## Future Development
 
@@ -455,5 +459,6 @@ Those artifacts remain version-controlled in the repository.
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]
 - [[Ruleset v5.0 Roadmap]]

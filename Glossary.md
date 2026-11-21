@@ -36,13 +36,13 @@ Adjusted Package Value is used in the broader trade evaluation.
 
 The relative difference between the two Adjusted Package Values.
 
-Adjusted Gap is used in applicable FAIR evaluation paths and fallback verdict classification.
+Adjusted Gap is used in the 5% even-trade FAIR path. Under Ruleset v4.4, verdict severity is measured from the FAIR range (see Distance Outside the FAIR Range), not from the Adjusted Gap.
 
 ## Package Quality
 
 The system that gives greater weight to the strongest assets in a package.
 
-Under Ruleset v4.2, ranked assets receive:
+Under Ruleset v4.4, ranked assets receive:
 
 1. 100%
 2. 90%
@@ -67,7 +67,7 @@ Display rounding does not determine the verdict.
 
 A Player eligible for Player/mixed-trade protection.
 
-Under Ruleset v4.2, the Player must have complete required Player information and a positive Individual Asset Value.
+Under Ruleset v4.4, the Player must have complete required Player information and a positive Individual Asset Value.
 
 ## Selected Player
 
@@ -83,13 +83,13 @@ The applicable acquisition multiplier determines the return required from the co
 
 The standard Player acquisition protection tier.
 
-Ruleset v4.2 requires a **1.10x** return.
+Ruleset v4.4 requires a **1.10x** return.
 
 ## Franchise Cornerstone
 
 A premium Player protection tier.
 
-Ruleset v4.2 qualification includes:
+Ruleset v4.4 qualification includes:
 
 - Age 26 or younger
 - 87+ OVR
@@ -104,7 +104,7 @@ The tier includes:
 
 The highest current Player acquisition protection tier.
 
-Ruleset v4.2 qualification includes:
+Ruleset v4.4 qualification includes:
 
 - QB
 - Age 26 or younger
@@ -122,21 +122,21 @@ The minimum counter-package value required by the applicable directional acquisi
 The route the calculator used to reach the verdict, stored with every logged trade:
 
 - `DIRECTIONAL` — Player/mixed protection applies to one side
-- `POSITIVE_PLAYER_TIE` — the top eligible Players on each side are exactly equal; the 8% Adjusted Gap test applies
-- `NO_ELIGIBLE_PLAYER` — neither side has an eligible positive-value Player; the 8% Adjusted Gap test applies
+- `POSITIVE_PLAYER_TIE` — the top eligible Players on each side are exactly equal; the 5% Adjusted Gap test applies
+- `NO_ELIGIBLE_PLAYER` — neither side has an eligible positive-value Player; the 5% Adjusted Gap test applies
 - `DRAFT_ONLY` — both sides contain only Draft Picks
 
 ## FAIR Maximum
 
 The upper end of the directional FAIR window.
 
-Under the current Player/mixed protection structure, the FAIR Maximum is the Required Target plus the applicable 8% window.
+Under Ruleset v4.4, the FAIR Maximum is the Required Target × 1.05.
 
 ## Exact Cross-Package Player-Value Tie
 
 A condition where the selected eligible positive-value Players on the two packages have exactly equal values.
 
-Ruleset v4.2 sends this condition to the 8% Adjusted Gap path.
+Ruleset v4.4 sends this condition to the 5% Adjusted Gap path.
 
 Protection tier does not break an exact cross-package tie.
 
@@ -152,11 +152,13 @@ A Draft asset valued using the current Draft Pick schedule and applicable timing
 
 The treatment applied based on how far away the Draft Pick is.
 
-Ruleset v4.2 uses:
+Ruleset v4.4 uses a smooth yearly discount:
 
 - Current draft: 1.00x
 - Next year: 0.85x
-- Two years away: 0.70x
+- Two years away: 0.72x
+
+Exact first-round slots (1.01–1.32) are Current draft only. Future 1sts are Next year or Two years away.
 
 ## Draft-Only Trade
 
@@ -172,21 +174,37 @@ A Draft-only transaction where the stronger acquired Draft asset triggers additi
 
 # Verdict Terms
 
+## FAIR Range
+
+The range a counter-package must land in to be FAIR: Required Target through Required Target × 1.05, or an Adjusted Gap of 5% or less on the even-trade path.
+
+## Distance Outside the FAIR Range
+
+How far a trade misses the FAIR range, measured from the nearest edge. Falling short and overpaying are measured the same way. Ruleset v4.4 uses this distance to set the verdict.
+
 ## FAIR
 
-The applicable Player/mixed or Draft-only acquisition test passes.
+The trade is inside the applicable FAIR range.
 
 ## QUESTIONABLE
 
-The trade is not FAIR and the Adjusted Gap is under 12%.
+The trade is under 5% outside the FAIR range.
 
 ## UNFAIR
 
-The trade is not FAIR and the Adjusted Gap is 12% to under 22%.
+The trade is 5% to under 15% outside the FAIR range.
 
 ## LEAGUE-BREAKING
 
-The trade is not FAIR and the Adjusted Gap is 22% or more.
+The trade is 15% or more outside the FAIR range.
+
+## Fairness Score
+
+A 0–100 score shown with every verdict. Trades inside the FAIR range score 100; the score falls off smoothly the further outside the range a trade lands (about 84 at 5% outside, about 21 at 15%).
+
+## Favored Team
+
+For a trade that is not FAIR, the team the trade benefits: the acquiring team when the return is short, the other team when the return is above the FAIR Maximum.
 
 ## ADD ASSETS
 
@@ -204,7 +222,7 @@ The calculated package adjustment required to enter the applicable FAIR range.
 
 The calculator's explanatory layer.
 
-Ruleset v4.2 provides seven reads:
+Ruleset v4.4 provides eight reads:
 
 1. Primary Read
 2. Best Asset
@@ -212,7 +230,10 @@ Ruleset v4.2 provides seven reads:
 4. Adjusted Value
 5. Draft Capital
 6. Package Structure
-7. Suggested Correction
+7. Fairness Score
+8. Suggested Correction
+
+Trades logged under Ruleset v4.2 keep their original seven reads.
 
 ## Primary Read
 
@@ -343,7 +364,8 @@ Examples include:
 
 - v1.2.0
 - v1.3.0
-- v1.4.0 (current)
+- v1.4.0
+- v1.5.0 (current)
 
 A Web Release may change application functionality without changing the valuation Ruleset.
 
@@ -351,7 +373,7 @@ A Web Release may change application functionality without changing the valuatio
 
 The governed trade-valuation and evaluation framework.
 
-The current production Ruleset is **v4.2**.
+The current production Ruleset is **v4.4**.
 
 ## Canonical Ruleset
 
@@ -440,6 +462,7 @@ Archived material should remain separate from active development.
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]
 - [[Architecture]]
 - [[Ruleset v5.0 Roadmap]]

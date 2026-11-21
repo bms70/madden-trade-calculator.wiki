@@ -1,14 +1,14 @@
 # Ruleset v5.0 Roadmap
 
 **Future Ruleset:** v5.0  
-**Current Production Ruleset:** v4.2  
+**Current Production Ruleset:** v4.4  
 **Status:** Future Development
 
 Ruleset v5.0 is the long-term development program for evolving the Madden League Trade Calculator from a standalone trade evaluator into a league-aware system supported by historical league data and evidence-based valuation research.
 
 Ruleset v5.0 is **not** the current production Ruleset.
 
-Ruleset v4.2 remains the governing valuation framework until a future v5 candidate completes development, validation, approval, and release requirements.
+Ruleset v4.4 remains the governing valuation framework until a future v5 candidate completes development, validation, approval, and release requirements.
 
 ---
 
@@ -28,7 +28,7 @@ A major Ruleset release should occur only when league evidence supports material
 
 Web Release v1.4.0 is separate from Ruleset v5.0.
 
-Web Release v1.4.0 (current production) introduced an early historical-data foundation through:
+Web Release v1.4.0 introduced an early historical-data foundation through:
 
 - Accepted Trade logging
 - Persistent Trade Records
@@ -39,7 +39,9 @@ Web Release v1.4.0 (current production) introduced an early historical-data foun
 
 These capabilities may support future league-data work, but they do not themselves change the valuation Ruleset.
 
-Ruleset v4.2 remains the valuation authority for Web Release v1.4.0.
+Ruleset v4.2 was the valuation authority for Web Release v1.4.0.
+
+Web Release v1.5.0 (current production) introduced Ruleset v4.4, a hand-tuned interim revision: revalued Draft Picks, continuous value curves, and window-based verdicts. Ruleset v5.0's evidence-based calibration will measure against v4.4 as its baseline.
 
 ---
 
@@ -456,6 +458,7 @@ The Wiki is intended to make that development direction easier to navigate and u
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]
 - [[Architecture]]
 - [[Glossary]]

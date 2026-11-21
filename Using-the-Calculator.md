@@ -2,8 +2,8 @@
 
 The Madden League Trade Calculator evaluates Player and Draft Pick packages using the current governed Ruleset.
 
-**Current Web Release:** v1.4.0  
-**Current Ruleset:** v4.2
+**Current Web Release:** v1.5.0  
+**Current Ruleset:** v4.4
 
 ## Open the Calculator
 
@@ -15,7 +15,7 @@ The application has five tabs:
 
 - **Calculator** — build and evaluate a trade
 - **How to Use** — the in-app version of this guide
-- **Rules** — the Ruleset v4.2 member guide
+- **Rules** — the Ruleset v4.4 member guide
 - **Trade History** — accepted trades that have been logged
 - **Admin** — password-protected maintenance
 
@@ -83,7 +83,9 @@ Blank is **not** Year 0.
 
 ### Positions
 
-QB, EDGE, CB, WR, LT, DT, TE, S, LB, HB, IOL, FB, K, P
+QB, EDGE, CB, WR, OT, DT, TE, S, LB, HB, IOL, FB, K, P
+
+**OT** covers both left and right tackles.
 
 ---
 
@@ -92,7 +94,12 @@ QB, EDGE, CB, WR, LT, DT, TE, S, LB, HB, IOL, FB, K, P
 Set **Asset type** to **Draft Pick**, then choose:
 
 - **Pick** — an exact current pick (1.01 through 1.32, Early/Mid/Late 2nd and 3rd, 4th through 7th) or a future first-round projection (Future Early, Mid, Late, or Unknown 1st)
-- **Timing** — Current draft, Next year, or Two years away
+- **Timing** — the list only shows timings that fit the pick:
+  - Exact slots 1.01–1.32 are this year's picks: **Current draft** only
+  - Future 1sts: **Next year** or **Two years away**
+  - Rounds 2–7: Current draft, Next year, or Two years away
+
+Changing the pick corrects the timing automatically.
 
 ---
 
@@ -103,7 +110,7 @@ Set **Asset type** to **Draft Pick**, then choose:
 | Years in league | Neutral — no early-career boost. Not Year 0. |
 | Years left | Neutral contract control (treated as 1 year) |
 | Either role | No role adjustment |
-| Draft timing | Current draft |
+| Draft timing | Current draft (Next year for a Future 1st) |
 | Cap hit | Treated as **$0M** |
 
 > **Tip:** a blank cap hit counts as the cheapest possible contract, which raises the Player's value. Enter the real cap hit when you know it.
@@ -115,7 +122,7 @@ Set **Asset type** to **Draft Pick**, then choose:
 The top of the Calculator shows:
 
 - **User Team Adjusted** — the Adjusted Value of what the User Team receives
-- **The verdict** — with the Adjusted Gap percentage underneath
+- **The verdict** — with the **Fairness Score** (0–100) underneath and, when the trade is not FAIR, which team it favors
 - **CPU Team Adjusted** — the Adjusted Value of what the CPU Team receives
 
 Each asset card also shows that asset's **Individual Value**.
@@ -133,10 +140,14 @@ Raw Value can look balanced while Adjusted Value shows that one package is stron
 | Verdict | Meaning |
 |---|---|
 | **ADD ASSETS** | One or both sides has no value yet |
-| **FAIR** | The applicable acquisition test passes |
-| **QUESTIONABLE** | Not FAIR; Adjusted Gap under 12% |
-| **UNFAIR** | Adjusted Gap 12% to under 22% |
-| **LEAGUE-BREAKING** | Adjusted Gap 22% or more |
+| **FAIR** | Inside the FAIR range for the applicable test |
+| **QUESTIONABLE** | Under 5% outside the FAIR range |
+| **UNFAIR** | 5% to under 15% outside |
+| **LEAGUE-BREAKING** | 15% or more outside |
+
+Distance is measured from the nearest edge of the FAIR range, so a team getting a bargain and a team overpaying are judged the same way.
+
+The **Fairness Score** is 100 inside the FAIR range and drops off smoothly the further outside it the trade lands (about 84 at 5% outside, about 21 at 15% outside).
 
 ---
 
@@ -151,7 +162,8 @@ Expand **Trade Analysis** for the other reads:
 - **Adjusted Value** — which team leads after them
 - **Draft Capital** — which team receives more raw Draft Pick value
 - **Package Structure** — whether quantity-for-quality protection is active (3+ assets on either side)
-- **Suggested Correction** — what to change to reach FAIR. For Player/mixed trades and 8% window trades, it gives the exact number of adjusted-value points to add to or remove from a package.
+- **Fairness Score** — the score, which team the trade favors, and how far outside the FAIR range it is
+- **Suggested Correction** — what to change to reach FAIR: the exact number of adjusted-value points to add to or remove from a package.
 
 The verdict tells you what the calculator decided. Trade Analysis helps explain why.
 
@@ -159,17 +171,17 @@ The verdict tells you what the calculator decided. Trade Analysis helps explain 
 
 ## Common Trade Types
 
-**Player / mixed trades:** the package that receives the higher-value eligible Player is the protected side. The other package must return at least the required target and no more than 8% above it:
+**Player / mixed trades:** the package that receives the higher-value eligible Player is the protected side. The other package must return at least the required target and no more than 5% above it:
 
 - Standard Player: **1.10x**
 - Franchise Cornerstone: **1.20x**
 - Elite QB: **1.30x**
 
-**Exact Player-value tie:** when the top Players on each side are exactly equal, protection tier does not break the tie. The trade uses the 8% Adjusted Gap test instead.
+**Exact Player-value tie:** when the top Players on each side are exactly equal, protection tier does not break the tie. The trade uses the 5% Adjusted Gap test instead.
 
-**No eligible Player on either side:** the 8% Adjusted Gap test applies.
+**No eligible Player on either side:** the 5% Adjusted Gap test applies.
 
-**Draft-only trades:** the team getting the stronger pick can trigger **1.15x**, **1.08x**, **1.04x**, or **1.00x** protection, with an 8% acceptance window.
+**Draft-only trades:** the team getting the stronger pick can trigger **1.15x**, **1.08x**, **1.04x**, or **1.00x** protection, with a 5% acceptance window. 1.01–1.03 protection depends on which pick it is, not just its value.
 
 See [[Ruleset Overview]] for the full explanation.
 
@@ -270,4 +282,5 @@ Calculations use full internal precision. Displayed values are rounded for reada
 - [[Home]]
 - [[Ruleset Overview]]
 - [[Glossary]]
+- [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]

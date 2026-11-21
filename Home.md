@@ -4,8 +4,8 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 
 ## Current Release
 
-**Web Release:** v1.4.0  
-**Ruleset:** v4.2
+**Web Release:** v1.5.0  
+**Ruleset:** v4.4
 
 ## Project Documentation
 
@@ -23,8 +23,11 @@ Current, previous, and planned Web Releases, Ruleset mappings, major changes, an
 ### [[Development]]
 GitHub workflow, current development targets, testing, release governance, and repository organization.
 
+### [[Web Release v1.5.0]]
+The current release: Ruleset v4.4 with revalued Draft Picks, smoother player value curves, tighter verdicts, and the Fairness Score.
+
 ### [[Web Release v1.4.0]]
-The current release: accepted-trade logging, Trade History, protected Admin and Audit Log, User Team / CPU Team terminology, Light/Dark mode, and release validation.
+The previous release: accepted-trade logging, Trade History, protected Admin and Audit Log, User Team / CPU Team terminology, Light/Dark mode, and release validation.
 
 ### [[Ruleset v5.0 Roadmap]]
 Long-term league integration, transaction history, league context, historical calibration, shadow validation, and future governed Ruleset development.

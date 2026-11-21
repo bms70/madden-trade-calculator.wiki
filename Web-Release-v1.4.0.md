@@ -4,7 +4,7 @@
 **Web Release:** v1.4.0  
 **Ruleset:** v4.2  
 **Ruleset impact:** None  
-**Status:** Released — current production baseline (frozen)
+**Status:** Previous release (frozen)
 
 Web Release v1.4.0 expands the Madden League Trade Calculator with clearer trade-side terminology, accepted-trade logging, persistent Trade History, protected administrative maintenance, and Light/Dark appearance modes.
 
