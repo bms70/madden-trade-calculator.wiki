@@ -484,7 +484,9 @@ The roadmap graphic is stored under:
 
 `docs/roadmap/Madden_League_v5_Roadmap_Graphic.png`
 
-Both were written against Ruleset v4.1 and still show the mixed-trade blocker. Where they differ from this page, this page is current until the repository roadmap is updated.
+Both were updated in November 2026 for the Ruleset v4.4 baseline. The original v4.1-era versions are archived under `archive/roadmap-v4.1/`.
+
+The repository roadmap remains the detailed planning artifact.
 
 The Wiki is intended to make that development direction easier to navigate and understand.
 
