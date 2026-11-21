@@ -29,7 +29,9 @@ Not scheduled. Each will be scoped when it becomes the next target.
 
 | Idea | Target | Notes |
 |---|---|---|
-| Simple login system | Web Release v3.0 (tentative) | Keep it simple. Scope to be decided: who logs in, what a login unlocks, and how it relates to the current shared Admin password. |
+| Simple login system | Folded into [[Ruleset v5.0 Roadmap]] Phase 1 | Keep it simple. Only the Commissioner imports league data. Still to decide in Phase 1: member login / team claiming, and how it relates to the current shared Admin password. |
+
+Versioning: Web Releases use two-part numbers from now on (v5.0, not v5.0.0). Web Release v5.0 ships with Ruleset v5.0. Numbering in between is not decided.
 
 ---
 

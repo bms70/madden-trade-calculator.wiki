@@ -24,6 +24,27 @@ A major Ruleset release should occur only when league evidence supports material
 
 ---
 
+# Versioning
+
+Decided November 2026:
+
+- **Ruleset v5.0 and Web Release v5.0 ship together** in Phase 9.
+- **Web Releases use two-part numbers from now on** (v5.0, not v5.0.0). The current release keeps its name, v1.5.0.
+- Web Release numbering between v1.5 and v5.0 is not decided yet. League-integration features may ship in those releases without any Ruleset change.
+
+## Changes from the original roadmap
+
+The original roadmap was written against Ruleset v4.1. Since then:
+
+- **The baseline is Ruleset v4.4.** v4.1 and v4.2 are archived.
+- **The pre-v5 blocker is resolved.** The mixed player/pick FAIR defect was fixed in Ruleset v4.2 (one-sided Protected Acquisition Side) and carried into v4.4. Regression and Excel/web parity pass, so Phase 1 is no longer blocked.
+- **Trade Intelligence has eight reads**, not seven (Fairness Score was added in v4.4).
+- **Phase 1 now includes identity and access** (see Phase 1).
+
+When Phase 1 starts is the project owner's call.
+
+---
+
 # Relationship to Web Release v1.4.0
 
 Web Release v1.4.0 is separate from Ruleset v5.0.
@@ -104,9 +125,26 @@ The data model should define:
 - Missing-field behavior
 - Validation requirements
 
+## Data Source Feasibility
+
+The league-data source is not known yet, so this is the first Phase 1 task. Options to evaluate, in order:
+
+1. Madden Companion App franchise export
+2. Commissioner CSV upload
+3. Manual maintenance as a fallback
+
+Reliability and limits should be documented rather than assuming a supported API exists.
+
+## Identity and Access
+
+- **Only the Commissioner imports league data** (decided).
+- To be decided in Phase 1: whether members log in and claim their own team, and whether individual logins replace or sit alongside the current shared Admin password.
+
+This absorbs the earlier "simple login system" idea.
+
 ## Exit Principle
 
-Required league data and viable sources are understood well enough to support implementation.
+Required league data, a viable source, and access rules are understood well enough to support implementation.
 
 ---
 
@@ -338,7 +376,7 @@ The candidate demonstrates sufficiently consistent behavior, regression performa
 
 ## Goal
 
-Promote an approved, league-informed model into the next governed Ruleset.
+Promote an approved, league-informed model into the next governed Ruleset, released together with Web Release v5.0.
 
 A future v5.0 release should include the same release discipline expected from the current governed system.
 
@@ -446,7 +484,7 @@ The roadmap graphic is stored under:
 
 `docs/roadmap/Madden_League_v5_Roadmap_Graphic.png`
 
-The repository roadmap remains the detailed planning artifact.
+Both were written against Ruleset v4.1 and still show the mixed-trade blocker. Where they differ from this page, this page is current until the repository roadmap is updated.
 
 The Wiki is intended to make that development direction easier to navigate and understand.
 
