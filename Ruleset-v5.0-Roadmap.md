@@ -28,7 +28,7 @@ A major Ruleset release should occur only when league evidence supports material
 
 Web Release v1.4.0 is separate from Ruleset v5.0.
 
-v1.4.0 introduces an early historical-data foundation through:
+Web Release v1.4.0 (current production) introduced an early historical-data foundation through:
 
 - Accepted Trade logging
 - Persistent Trade Records
@@ -39,7 +39,7 @@ v1.4.0 introduces an early historical-data foundation through:
 
 These capabilities may support future league-data work, but they do not themselves change the valuation Ruleset.
 
-Ruleset v4.2 remains the valuation authority throughout v1.4.0 development.
+Ruleset v4.2 remains the valuation authority for Web Release v1.4.0.
 
 ---
 
@@ -154,7 +154,7 @@ Future functionality may include:
 
 ## Relationship to v1.4.0
 
-v1.4.0 introduces **User Team** and **CPU Team** terminology.
+v1.4.0 introduced **User Team** and **CPU Team** terminology.
 
 Future league-aware releases may eventually replace those generic labels with actual selected league-team names.
 

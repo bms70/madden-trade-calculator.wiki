@@ -4,13 +4,15 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 
 ## Current Release
 
-**Web Release:** v1.3.0  
+**Web Release:** v1.4.0  
 **Ruleset:** v4.2
 
 ## Project Documentation
 
 ### [Using the Calculator](Using-the-Calculator)
-Instructions for building trades, entering Players and Draft Picks, understanding results, and using Trade Intelligence.
+Instructions for building trades, entering Players and Draft Picks, understanding results, using Trade Intelligence, logging accepted trades, Trade History, and Admin.
+
+👉 **[Launch the Calculator](https://bms70.github.io/madden-trade-calculator/)**
 
 ### [[Ruleset Overview]]
 A member-friendly explanation of the current valuation framework. The canonical Ruleset stored in the repository remains the authoritative specification.
@@ -22,7 +24,7 @@ Current, previous, and planned Web Releases, Ruleset mappings, major changes, an
 GitHub workflow, current development targets, testing, release governance, and repository organization.
 
 ### [[Web Release v1.4.0]]
-Planned Trade History, accepted-trade logging, administrative controls, UX improvements, testing, and release requirements.
+The current release: accepted-trade logging, Trade History, protected Admin and Audit Log, User Team / CPU Team terminology, Light/Dark mode, and release validation.
 
 ### [[Ruleset v5.0 Roadmap]]
 Long-term league integration, transaction history, league context, historical calibration, shadow validation, and future governed Ruleset development.

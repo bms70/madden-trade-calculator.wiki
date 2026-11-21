@@ -117,6 +117,15 @@ The acquisition requirement is **1.30x**.
 
 The minimum counter-package value required by the applicable directional acquisition test.
 
+## Evaluation Path
+
+The route the calculator used to reach the verdict, stored with every logged trade:
+
+- `DIRECTIONAL` — Player/mixed protection applies to one side
+- `POSITIVE_PLAYER_TIE` — the top eligible Players on each side are exactly equal; the 8% Adjusted Gap test applies
+- `NO_ELIGIBLE_PLAYER` — neither side has an eligible positive-value Player; the 8% Adjusted Gap test applies
+- `DRAFT_ONLY` — both sides contain only Draft Picks
+
 ## FAIR Maximum
 
 The upper end of the directional FAIR window.
@@ -223,29 +232,33 @@ The Trade Intelligence view describing relevant package-quality or quantity-for-
 
 ---
 
-# v1.4.0 Terms
+# Trade History and Admin Terms
 
 ## User Team
 
-The planned v1.4.0 user-facing name for the User-controlled side of the transaction.
+The user-facing name for the User-controlled side of the transaction (**User Team Receives**). Internally, Side A.
 
 ## CPU Team
 
-The planned v1.4.0 user-facing name for the CPU-controlled side of the transaction.
+The user-facing name for the CPU-controlled side of the transaction (**CPU Team Receives**). Internally, Side B.
 
 ## Accept & Log Trade
 
-The planned action that converts a completed calculator evaluation into an accepted historical Trade Record.
+The action that saves a completed calculator evaluation as an accepted historical Trade Record.
 
-Calculating a trade alone does not create a Trade Record.
+Calculating a trade alone does not create a Trade Record. The trade is saved as soon as the button is selected.
+
+## Duplicate-State Protection
+
+Accept & Log Trade stays disabled while the calculator is unchanged since the last successful log, preventing accidental double logging.
 
 ## Trade Record
 
 A persistent historical record of an accepted trade.
 
-The planned record preserves:
+The record preserves:
 
-- Trade ID
+- Trade UUID and Trade Number
 - Acceptance timestamp
 - Trade packages
 - Calculated values
@@ -254,11 +267,15 @@ The planned record preserves:
 - Web Release
 - Ruleset
 
-## Trade ID
+## Trade Number
 
-A stable unique identifier assigned to an accepted Trade Record.
+The stable, sequential number shown for an accepted trade (for example, **Trade #12**).
 
-Deleted Trade IDs are not intended to be reused.
+Deleted Trade Numbers are never reused.
+
+## Trade UUID
+
+The unique internal identifier of a Trade Record, referenced by Audit Events.
 
 ## Frozen Evaluation Snapshot
 
@@ -268,21 +285,25 @@ The snapshot preserves what the calculator determined when the trade was accepte
 
 ## Trade History
 
-The planned public read-only view of accepted Trade Records.
+The public read-only view of active accepted Trade Records, newest first.
+
+## Logical Deletion
+
+Removing a Trade Record from public Trade History while preserving the original record, its Trade Number, and its frozen evaluation.
 
 ## Admin
 
-The planned password-protected maintenance area for protected Trade History operations.
+The password-protected maintenance area for Active Trades, Delete Trade, and the Audit Log.
 
 ## Administrative Session
 
-The temporary authorized state created after successful administrator-password entry.
+The temporary signed authorization created after successful administrator-password entry. It expires after 30 minutes and ends immediately with **Lock Admin** or a page reload.
 
 ## Administrator Name
 
 A required free-form name entered when deleting a Trade Record.
 
-Under the planned shared-password model, Administrator Name is self-reported rather than authenticated identity.
+Under the shared-password model, Administrator Name is self-reported rather than authenticated identity.
 
 ## Deletion Reason
 
@@ -296,9 +317,13 @@ The retained administrative record created when a protected historical action oc
 
 A stable unique identifier assigned to an Audit Record.
 
+## Audit Log
+
+The protected, read-only Admin view of Audit Records.
+
 ## `TRADE_DELETED`
 
-The planned Audit action recorded when an administrator successfully deletes an accepted Trade Record.
+The Audit action recorded when an administrator successfully deletes an accepted Trade Record.
 
 ## Atomic Deletion
 
@@ -318,7 +343,7 @@ Examples include:
 
 - v1.2.0
 - v1.3.0
-- planned v1.4.0
+- v1.4.0 (current)
 
 A Web Release may change application functionality without changing the valuation Ruleset.
 

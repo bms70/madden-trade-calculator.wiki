@@ -8,21 +8,20 @@ The goal is to keep application development traceable while preserving the disti
 
 ## Current Baseline
 
-**Web Release:** v1.3.0  
+**Web Release:** v1.4.0  
 **Ruleset:** v4.2
 
-The current production baseline should remain stable while new development is underway.
+Web Release v1.4.0 is released and frozen. The production baseline should remain stable while new development is underway.
+
+The post-release structural refactor (modular browser source) has been merged to `main` with no intended behavior change.
 
 ---
 
 ## Current Development Target
 
-**Web Release:** v1.4.0  
-**Ruleset:** v4.2
+No next Web Release is formally scoped yet.
 
-Web Release v1.4.0 is planned as an application and user-experience release.
-
-Ruleset v4.2 remains the governing valuation framework.
+Longer-term planning is in [[Ruleset v5.0 Roadmap]]. Ruleset v4.2 remains the governing valuation framework until a future Ruleset completes its validation and release gates.
 
 ---
 
@@ -82,9 +81,9 @@ This helps keep foundational work ahead of features that depend on it.
 
 ---
 
-## Current v1.4.0 Workstreams
+## Completed v1.4.0 Workstreams
 
-Planned Web Release v1.4.0 development includes:
+Web Release v1.4.0 delivered:
 
 - User Team / CPU Team terminology
 - Accept & Log Trade
@@ -92,11 +91,12 @@ Planned Web Release v1.4.0 development includes:
 - Persistent Trade and Audit storage
 - Password-protected Admin controls
 - Admin-only trade deletion
-- Immutable deletion Audit Log
+- Protected, read-only deletion Audit Log
 - Ruleset v4.2 regression and release validation
 - Documentation and release records
+- Light and Dark appearance modes
 
-Detailed v1.4.0 requirements are maintained separately on the **Web Release v1.4.0** Wiki page and in the corresponding GitHub Issues.
+Detailed v1.4.0 behavior is maintained separately on the **Web Release v1.4.0** Wiki page and in the corresponding GitHub Issues.
 
 ---
 
@@ -106,13 +106,10 @@ A new feature release should begin from a trustworthy production baseline.
 
 Discrepancies discovered in the existing implementation should be handled as dedicated maintenance work rather than silently included in unrelated feature development.
 
-### Current Maintenance Item
+### Completed Maintenance
 
-A pre-v1.4.0 issue is tracking alignment between the current web implementation and the Ruleset v4.2 requirement for exact cross-package selected Player-value ties.
-
-The governed Ruleset requires **strict equality** for this comparison.
-
-The maintenance correction does not introduce a new valuation rule or a new Ruleset version.
+- **Exact cross-package Player-value ties:** the web implementation uses **strict equality**, as Ruleset v4.2 requires. This did not introduce a new valuation rule or Ruleset version.
+- **Post-release structural refactor:** the browser source was split into separate modules for maintainability. Record: `docs/validation/REFACTOR_AUDIT_v1.4.0.md`.
 
 ---
 
@@ -163,8 +160,24 @@ The working repository separates current artifacts by purpose:
 - `docs/roadmap/` — future development planning
 - `reference/` — reference implementations
 - `archive/` — preserved historical artifacts
-- `index.html` — current web application
+- `supabase/` — database migrations and protected backend (Edge) functions
 - `README.md` — repository overview
+
+### Web application (repository root)
+
+- `index.html` — page structure and script/stylesheet loading
+- `styles.css` — styling, responsive layout, Light/Dark palettes
+- `theme.js` — Light/Dark preference
+- `valuation.js` — governed Ruleset v4.2 valuation engine
+- `calculator-ui.js` — calculator state, rendering, Trade Intelligence, accepted-trade snapshot
+- `trade-history.js` — public read-only Trade History
+- `admin.js` — Admin session, Active Trades, deletion, Audit Log
+- `storage.js` — browser-to-backend integration
+- `supabase-config.js` — public Supabase browser configuration
+
+`valuation.js` is governed code. Changing any constant, multiplier, threshold, or comparison in it changes verdicts and requires a Ruleset revision.
+
+The accepted-trade snapshot fields in `calculator-ui.js` are a contract with `storage.js` and the database. Changing them requires a coordinated backend and migration change.
 
 The archive remains separate from active development.
 
@@ -213,3 +226,4 @@ Before a Web Release is considered complete:
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Web Release v1.4.0]]
+- [[Architecture]]

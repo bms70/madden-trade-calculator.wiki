@@ -4,6 +4,10 @@ The Madden League Trade Calculator currently uses **Ruleset v4.2**.
 
 This page provides a member-friendly overview of the current valuation framework. It is not a replacement for the canonical Ruleset specification.
 
+It matches the **Rules** tab in the calculator. As in the app, combined formulas and implementation code are intentionally not shown.
+
+**Current Web Release:** v1.4.0
+
 ## Rules Authority
 
 The canonical Ruleset specification stored in the repository is the authoritative source for:
@@ -48,7 +52,19 @@ Player valuation considers multiple factors, including:
 - Aging treatment
 - QB-to-QB age context
 
-A Player requires OVR, age, position, and development trait before contributing value.
+A Player requires OVR, age, position, and development trait before contributing value. A Player with an OVR of 60 or lower has no value.
+
+### Position Emphasis
+
+- QB: **1.40x**
+- EDGE: **1.20x**
+- CB / WR: **1.15x**
+- LT: **1.10x**
+- DT: **1.05x**
+- TE / S: **1.00x**
+- LB: **0.95x**
+- HB / IOL: **0.90x**
+- FB / K / P: **0.50x**
 
 ### Early-Career Treatment
 
@@ -66,6 +82,43 @@ A Player requires OVR, age, position, and development trait before contributing 
 - 5+ years: **1.34x**
 
 Contract control interacts with cap treatment under the full valuation model.
+
+### Defaults for Blank Fields
+
+- Blank Years in League is neutral and is **not** Year 0.
+- Blank Years Remaining uses neutral contract control.
+- Either blank role means no role adjustment.
+- Blank cap hit is treated as **$0M**.
+
+---
+
+## Draft Pick Values
+
+### Current First Round
+
+| Pick | Value | Pick | Value | Pick | Value | Pick | Value |
+|---|---|---|---|---|---|---|---|
+| 1.01 | 90 | 1.09 | 55 | 1.17 | 38 | 1.25 | 30 |
+| 1.02 | 83 | 1.10 | 53 | 1.18 | 37 | 1.26 | 29 |
+| 1.03 | 77 | 1.11 | 50 | 1.19 | 36 | 1.27 | 28 |
+| 1.04 | 71 | 1.12 | 48 | 1.20 | 35 | 1.28 | 27 |
+| 1.05 | 67 | 1.13 | 46 | 1.21 | 34 | 1.29 | 26 |
+| 1.06 | 63 | 1.14 | 44 | 1.22 | 33 | 1.30 | 25 |
+| 1.07 | 60 | 1.15 | 42 | 1.23 | 32 | 1.31 | 24 |
+| 1.08 | 57 | 1.16 | 40 | 1.24 | 31 | 1.32 | 23 |
+
+### Later Rounds
+
+- 2nd round: Early **19** · Mid **16** · Late **13**
+- 3rd round: Early **9** · Mid **7** · Late **5**
+- 4th **4** · 5th **3** · 6th **2** · 7th **1**
+
+### Future First-Round Projections
+
+- Future Early 1st: **67**
+- Future Mid 1st: **46**
+- Future Late 1st: **31**
+- Future 1st – Unknown: **44**
 
 ---
 
@@ -93,6 +146,10 @@ This produces the Adjusted Package Value used in broader trade evaluation.
 For a Player or mixed Player/Draft Pick trade, each package identifies its highest eligible positive-value Player.
 
 When one package receives the higher selected Player, that package becomes the protected acquisition side.
+
+The counter-package is FAIR when it falls between the **target** (protected package × the applicable multiplier) and **target × 1.08**, inclusive.
+
+If neither package contains an eligible positive-value Player, the trade uses the **8% Adjusted Gap** path.
 
 ### Standard Player
 
@@ -150,7 +207,7 @@ The trade instead uses the **8% Adjusted Gap** path.
 
 ## Draft-Only Protection
 
-Draft-only trades can receive additional acquisition protection.
+A draft-only trade contains only Draft Picks on both sides. The team receiving the stronger single pick is the protected side and can receive additional acquisition protection.
 
 ### Acquire 1.01
 
@@ -169,6 +226,8 @@ Draft-only trades can receive additional acquisition protection.
 **1.00x**
 
 The applicable draft-only evaluation uses an **8% target window**.
+
+If the best pick on each side has exactly equal value, the trade uses the 8% Adjusted Gap path.
 
 ---
 
@@ -208,7 +267,9 @@ The Adjusted Gap is **22% or more**.
 
 Suggested Correction identifies the package adjustment required to enter the applicable FAIR range.
 
-For the 8% path, the lower package must reach **92% of the higher package**.
+- **Player/mixed directional trades:** the number of adjusted-value points to add to, or remove from, the counter-package.
+- **8% path:** the lower package must reach **92% of the higher package**; the correction gives the points needed.
+- **Draft-only trades:** a general instruction to adjust the trade-down package into the protected target window.
 
 Correction calculations use full internal precision.
 
@@ -236,11 +297,9 @@ Rounding is for display only and does not determine the verdict.
 
 ---
 
-## Current Implementation Note
+## Implementation Note
 
-A pre-v1.4.0 maintenance issue is currently tracking alignment of the web implementation's exact cross-package Player-value tie comparison with the canonical Ruleset requirement.
-
-The intended Ruleset v4.2 behavior remains **strict equality** for that comparison.
+The web implementation uses **strict equality** for the exact cross-package Player-value tie comparison, as Ruleset v4.2 requires.
 
 ---
 

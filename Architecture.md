@@ -12,23 +12,40 @@ The primary design principle is:
 
 The current production baseline is:
 
-**Web Release:** v1.3.0  
+**Web Release:** v1.4.0  
 **Ruleset:** v4.2
 
-The current web application is implemented as a responsive single-page calculator.
+The web application is a responsive single-page application hosted on GitHub Pages, backed by Supabase for persistence and protected operations.
 
 The production application provides:
 
-- Calculator
-- How to Use
-- Rules
+- Calculator, How to Use, Rules, Trade History, and Admin tabs
 - Player and Draft Pick entry
 - Up to six assets per side
-- Trade evaluation
-- Trade Intelligence
-- Suggested Correction
+- Trade evaluation, Trade Intelligence, and Suggested Correction
+- Accept & Log Trade
+- Persistent, frozen Trade History
+- Protected Admin with logical deletion and Audit Log
+- Light and Dark mode
 
 Ruleset v4.2 remains the authority for trade valuation and verdict behavior.
+
+## Source Layout
+
+| File | Responsibility |
+|---|---|
+| `index.html` | Page structure; loads stylesheets and scripts in order |
+| `styles.css` | Styling, responsive layout, Light/Dark palettes |
+| `theme.js` | Light/Dark preference restore and apply |
+| `valuation.js` | Governed Ruleset v4.2 valuation engine |
+| `calculator-ui.js` | Calculator state, rendering, Trade Intelligence, accepted-trade snapshot, duplicate-state protection |
+| `trade-history.js` | Public read-only Trade History and frozen detail |
+| `admin.js` | Admin session UI, Active Trades, deletion confirmation, Audit Log |
+| `storage.js` | Browser-to-backend integration (`MaddenStorage`) |
+| `supabase-config.js` | Public Supabase browser configuration |
+| `supabase/` | Database migrations and protected Edge Functions |
+
+Script load order: Supabase client, `supabase-config.js`, `storage.js`, `theme.js`, `valuation.js`, `calculator-ui.js`, `trade-history.js`, `admin.js`.
 
 ---
 
@@ -74,26 +91,28 @@ Current responsibilities include:
 - Editing and removal of assets
 - Calculator reset
 
-Web Release v1.4.0 plans to improve the presentation terminology from Team A / Team B to:
+Web Release v1.4.0 changed the presentation terminology from Team A / Team B to:
 
 - **User Team Receives**
 - **CPU Team Receives**
 
-Internal Side A / Side B identifiers may remain separate from the user-facing terminology.
+Internal Side A / Side B identifiers remain separate from the user-facing terminology (A = User Team, B = CPU Team).
 
 ---
 
 ## 3. Accepted Trade Workflow
 
-Web Release v1.4.0 plans to introduce an explicit transition from a calculated trade to an accepted historical transaction.
+Web Release v1.4.0 introduced an explicit transition from a calculated trade to an accepted historical transaction.
 
-The intended flow is:
+The flow is:
 
 **Build Trade → Calculate → Review → Accept & Log → Historical Record**
 
 Simply calculating a trade does not create league history.
 
-A historical record is created only after explicit acceptance.
+A historical record is created only when **Accept & Log Trade** is selected. The shipped application saves immediately; it does not show a separate confirmation prompt.
+
+Duplicate-state protection disables the button while the calculator state is unchanged since the last successful log.
 
 ---
 
@@ -101,13 +120,13 @@ A historical record is created only after explicit acceptance.
 
 An accepted trade becomes a persistent Trade Record.
 
-Each Trade Record should have a stable, unique Trade ID.
+Each Trade Record has a unique Trade UUID and a stable, sequential Trade Number.
 
 ## Trade Record Metadata
 
-Planned metadata includes:
+Metadata includes:
 
-- Trade ID
+- Trade UUID and Trade Number
 - Acceptance timestamp
 - Web Release version
 - Ruleset version
@@ -136,10 +155,12 @@ The Trade Record also preserves the evaluation produced at acceptance:
 - Adjusted Package Values
 - Adjusted Gap
 - Verdict
-- Evaluation/protection path
-- Applicable target/window information
+- Evaluation path and protection tier
+- Required Target and FAIR Maximum (directional trades)
 - Trade Intelligence
-- Suggested Correction where applicable
+- Suggested Correction
+
+The snapshot is built by `buildTradeSnapshot()` in `calculator-ui.js`. Its field names are a contract with `storage.js` and the database.
 
 ---
 
@@ -147,7 +168,7 @@ The Trade Record also preserves the evaluation produced at acceptance:
 
 A historical Trade Record is a snapshot, not a live recalculation.
 
-The intended principle is:
+The principle is:
 
 > Historical results preserve what the calculator determined when the trade was accepted.
 
@@ -168,11 +189,11 @@ even after the current calculator has changed.
 
 Trade History is the public view over active accepted Trade Records.
 
-Planned responsibilities include:
+Responsibilities:
 
-- Display accepted trades
-- Order trades newest first by default
-- Show Trade ID
+- Display active accepted trades
+- Order trades newest first
+- Show Trade Number
 - Show acceptance date/time
 - Show verdict
 - Summarize User Team and CPU Team packages
@@ -180,7 +201,7 @@ Planned responsibilities include:
 
 Public Trade History is read-only.
 
-Public users should not be able to:
+Public users cannot:
 
 - Edit historical assets
 - Change historical values
@@ -192,19 +213,26 @@ Public users should not be able to:
 
 # Persistence Layer
 
-Web Release v1.4.0 requires persistent storage for historical Trade Records and Audit Records.
+Web Release v1.4.0 stores Trade Records and Audit Records in **Supabase** (PostgreSQL).
 
-The persistence layer should provide:
+The persistence layer provides:
 
-- Stable Trade IDs
-- Stable Audit Event IDs
+- Trade UUIDs and identity-generated Trade Numbers
+- Audit Event UUIDs
 - Cross-session history
 - Safe storage of free-form text
 - Consistent timestamps
-- Separation between Trade Records and Audit Records
-- Preservation of deleted Trade IDs
+- Separate `trades` and audit tables
+- Logical deletion through a `deleted_at` timestamp, so deleted Trade Numbers are preserved and never reused
 
-The specific storage technology is an implementation decision and is not defined by this Architecture page.
+Access model:
+
+- The public browser client can read only active (not deleted) Trade Records.
+- Accepting a trade goes through the `accept-trade` Edge Function.
+- Admin login, session checks, deletion, and Audit Log retrieval go through the `admin-login`, `admin-session-check`, `delete-trade`, and `admin-audit-log` Edge Functions.
+- Deletion calls the `delete_trade_with_audit` database function so the logical delete and Audit Event succeed or fail together.
+
+Migrations and functions are version-controlled under `supabase/`.
 
 ---
 
@@ -214,7 +242,7 @@ Administrative functionality is intentionally separated from normal calculator u
 
 The public application does not require an account.
 
-Web Release v1.4.0 plans a password-protected **Admin** area for protected maintenance.
+Web Release v1.4.0 provides a password-protected **Admin** area for protected maintenance.
 
 Administrative capabilities include:
 
@@ -223,13 +251,15 @@ Administrative capabilities include:
 - Viewing the Audit Log
 - Ending or locking the administrative session
 
-The initial v1.4.0 design does not require individual user or administrator accounts.
+v1.4.0 does not use individual user or administrator accounts.
 
 ---
 
 # Administrative Authorization
 
-Administrative access uses a shared administrator password in the initial v1.4.0 design.
+Administrative access uses a shared administrator password, verified by the `admin-login` Edge Function.
+
+A successful login returns a signed session token that expires after **30 minutes**. The token is held in browser memory only (never in localStorage or sessionStorage). Lock Admin or a page reload discards it. Protected Edge Functions re-verify the signed token on every request.
 
 The password protects administrative capabilities rather than identifying a specific person.
 
@@ -240,9 +270,9 @@ Therefore:
 - Administrator Name is self-reported during deletion.
 - The system should not represent Administrator Name as verified identity.
 
-The administrator password should not be exposed as readable plaintext in publicly delivered application source.
+The administrator password is not present in publicly delivered application source.
 
-Protected operations should not rely solely on hiding user-interface controls.
+Protected operations do not rely on hiding user-interface controls; the backend enforces authorization.
 
 ---
 
@@ -252,7 +282,7 @@ Deleting a trade removes it from active public Trade History.
 
 Deletion does not erase the fact that an administrative deletion occurred.
 
-The intended workflow is:
+The workflow is:
 
 **Admin → Select Trade → Delete Trade → Enter Administrator Name → Optional Reason → Confirm**
 
@@ -276,10 +306,11 @@ Deletion Reason is optional.
 
 Every successful Trade deletion creates a retained Audit Record.
 
-Planned fields include:
+Fields:
 
-- Audit Event ID
-- Original Trade ID
+- Audit Event UUID
+- Original Trade UUID
+- Original Trade Number
 - Action
 - Timestamp
 - Administrator Name
@@ -295,13 +326,13 @@ Audit Records are separate from active Trade Records.
 
 # Atomic Deletion
 
-Trade deletion and Audit creation should behave as one protected operation.
+Trade deletion and Audit creation run as one protected database operation.
 
-The intended integrity rule is:
+The integrity rule is:
 
 > A Trade Record should not disappear unless its required Audit Record is successfully retained.
 
-If Audit creation fails, the Trade Record should remain active.
+If Audit creation fails, the Trade Record remains active.
 
 This protects the historical record from silent administrative deletion.
 
@@ -309,16 +340,16 @@ This protects the historical record from silent administrative deletion.
 
 # Identifier Integrity
 
-Trade IDs and Audit Event IDs are stable identifiers.
+Trade UUIDs, Trade Numbers, and Audit Event UUIDs are stable identifiers.
 
-A deleted Trade ID must not be reused.
+A deleted Trade Number is never reused.
 
 For example:
 
 - Trade #104 is accepted.
 - Trade #104 is later deleted administratively.
 - An Audit Record retains the reference to Trade #104.
-- A future accepted trade must receive a different Trade ID.
+- A future accepted trade receives a different Trade Number.
 
 This preserves unambiguous historical references.
 
@@ -326,7 +357,7 @@ This preserves unambiguous historical references.
 
 # Data Flow
 
-The planned v1.4.0 application flow is:
+The v1.4.0 application flow is:
 
 **Trade Inputs**  
 ↓  
@@ -376,13 +407,13 @@ Historical evidence may support future research, but changing the governed valua
 
 # Current vs. Future Architecture
 
-## Current Production
+## Previous Production
 
-Web v1.3.0 / Ruleset v4.2 provides the calculator and existing trade-evaluation experience.
+Web v1.3.0 / Ruleset v4.2 provided the calculator and trade-evaluation experience without persistence.
 
-## Web Release v1.4.0
+## Current Production: Web Release v1.4.0
 
-The planned architecture adds:
+v1.4.0 added:
 
 - Clearer User Team / CPU Team presentation
 - Accepted Trade workflow
@@ -403,7 +434,7 @@ The v1.4.0 Trade History system is intended to provide an initial historical-rec
 
 # Architectural Authority
 
-This Wiki page documents the intended application architecture and design boundaries.
+This Wiki page documents the application architecture and design boundaries.
 
 It does not replace:
 

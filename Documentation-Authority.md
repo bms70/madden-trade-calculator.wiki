@@ -46,6 +46,16 @@ Current application entry point:
 
 `index.html`
 
+Application source (repository root):
+
+- `valuation.js` — governed Ruleset v4.2 valuation implementation
+- `calculator-ui.js` — calculator behavior and the accepted-trade snapshot
+- `trade-history.js` — Trade History
+- `admin.js` — Admin interface
+- `theme.js` and `styles.css` — appearance
+- `storage.js` and `supabase-config.js` — browser-to-backend integration
+- `supabase/` — protected backend functions and database migrations
+
 The implementation is expected to conform to the active canonical Ruleset.
 
 If the application conflicts with the canonical Ruleset, the conflict should be treated as an implementation-parity issue rather than an undocumented Ruleset change.
@@ -195,7 +205,7 @@ The Wiki explains governed material but does not replace the repository artifact
 
 **Authority:** Application source
 
-`index.html`
+`index.html` and the root JavaScript and CSS files, with `valuation.js` as the governed valuation implementation. Backend behavior: `supabase/`.
 
 The implementation must remain aligned with the canonical Ruleset.
 
@@ -286,7 +296,7 @@ This allows application features, user experience, storage, administration, and 
 
 Current production documentation identifies:
 
-**Web Release:** v1.3.0  
+**Web Release:** v1.4.0  
 **Ruleset:** v4.2
 
 The canonical Ruleset v4.2 specification remains the current valuation authority until a future governed Ruleset is formally approved and released.
