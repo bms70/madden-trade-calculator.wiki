@@ -17,21 +17,26 @@ Web Release v1.5.0 is released. It introduced Ruleset v4.4 (see [[Web Release v1
 
 ## Current Development Target
 
-No next Web Release is formally scoped yet.
+**Next Web Release: v2.0 (League mode).** Planning for Ruleset v5.0 Phase 1 is complete (November 2026). Work starts with Phase 0, which freezes the v4.4 baseline so the live calculator stays untouched. Phase 1 then finishes the data specs and runs a test export from the league.
 
 Open v1.5.0 follow-up: desktop Excel recalculation sign-off for the v4.4 reference workbook (LibreOffice parity is 16 / 16 PASS).
 
-Longer-term planning is in [[Ruleset v5.0 Roadmap]]. Ruleset v4.4 remains the governing valuation framework until a future Ruleset completes its validation and release gates.
+The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`. Ruleset v4.4 remains the governing valuation framework until a future Ruleset completes its validation and release gates.
 
-## Future Web Release Ideas
+## Planned Web Releases
 
-Not scheduled. Each will be scoped when it becomes the next target.
+| Release | Theme |
+|---|---|
+| **v2.0** | League mode: enter the league name, submit trades for Commissioner review, protected Commissioner area for each league |
+| **v3.0** | League imports through Snallabot; Commissioner-maintained draft-pick ownership |
+| v3.x | Pick real players to fill in their details; every field stays editable |
+| **v4.0** | League trade ledger |
+| v4.x | League context (including the trade-posture FYI), calibration tools, shadow testing |
+| **v5.0** | Ships with Ruleset v5.0 |
 
-| Idea | Target | Notes |
-|---|---|---|
-| Simple login system | Folded into [[Ruleset v5.0 Roadmap]] Phase 1 | Keep it simple. Only the Commissioner imports league data. Still to decide in Phase 1: member login / team claiming, and how it relates to the current shared Admin password. |
+The earlier "simple login system" idea is settled. Members won't have logins: they reach a league by typing its name. Each league's Commissioner area is protected separately, and only the Commissioner imports league data.
 
-Versioning: Web Releases use two-part numbers from now on (v5.0, not v5.0.0). Web Release v5.0 ships with Ruleset v5.0. Numbering in between is not decided.
+Versioning: Web Releases use two-part numbers (v2.0, not v2.0.0). A **major** release (v2.0, v3.0, v4.0) changes how data is stored or the trade-snapshot contract, or adds a new mode. A **minor** release (such as v2.1) adds features on the existing structure. Fixes are recorded as maintenance. Web Release v5.0 ships with Ruleset v5.0.
 
 ---
 
