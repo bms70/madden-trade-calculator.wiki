@@ -136,15 +136,28 @@ Historical artifacts remain archived rather than being reused as current release
 
 ---
 
-## Future Ruleset Development
+## Planned Releases
+
+These releases were planned in November 2026. **Ruleset v4.4 stays the valuation authority for every release until v5.0.** The releases before v5.0 add league features without changing how trades are valued.
+
+| Release | Ruleset | Planned theme |
+|---|---|---|
+| **Web v2.0** | v4.4 | **League mode.** Enter your league's name, build a trade between real league teams, and submit it for Commissioner review. Each league gets a protected Commissioner area. The practice calculator stays as it is. |
+| **Web v3.0** | v4.4 | **League imports.** The Commissioner imports rosters from the league's Madden franchise through Snallabot. The Commissioner also maintains draft-pick ownership. |
+| Web v3.x | v4.4 | **Pick from real rosters.** Choosing a player fills in his details. Every field stays editable. |
+| **Web v4.0** | v4.4 | **League trade ledger.** A searchable record of approved league trades. |
+| Web v4.x | v4.4 | **League context.** Extra information beside the verdict, including a team-situation (trade posture) FYI. The v5 candidate is also tested alongside v4.4. |
+| **Web v5.0** | **v5.0** | **Ruleset v5.0.** Approved, evidence-backed valuation changes become official. |
+
+Plans can change. Release notes for each version are published when it ships.
 
 ### Ruleset v5.0
 
-Ruleset v5.0 is future development and is separate from Web Release v1.5.0.
+Ruleset v5.0 is future development and is separate from Web Release v1.5.0. It ships together with **Web Release v5.0**.
 
-The future roadmap includes broader league integration, transaction history, league context, historical analysis, calibration, validation, and eventual promotion of an evidence-backed future Ruleset.
+The roadmap covers league integration, a trade ledger, league context, historical calibration, shadow testing, and finally an evidence-backed Ruleset.
 
-Ruleset v5.0 should not be considered the current production Ruleset until its future development, validation, and release gates are complete.
+Ruleset v5.0 is not the current production Ruleset. It only becomes official once its development, validation, and release gates are complete.
 
 See [[Ruleset v5.0 Roadmap]].
 
@@ -164,6 +177,13 @@ Examples:
 - v1.3.0
 - v1.4.0
 - v1.5.0
+- planned: v2.0, v3.0, v4.0, v5.0
+
+From November 2026, Web Releases use **two-part numbers** (v2.0, not v2.0.0). v1.5.0 keeps its name.
+
+- A **major** release (v2.0, v3.0, v4.0) changes how data is stored or adds a new way of using the site.
+- A **minor** release (such as v2.1) adds features on top.
+- Fixes are recorded as maintenance on the current release.
 
 ### Ruleset
 

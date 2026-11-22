@@ -30,7 +30,7 @@ The current release: Ruleset v4.4 with revalued Draft Picks, smoother player val
 The previous release: accepted-trade logging, Trade History, protected Admin and Audit Log, User Team / CPU Team terminology, Light/Dark mode, and release validation.
 
 ### [[Ruleset v5.0 Roadmap]]
-Long-term league integration, transaction history, league context, historical calibration, shadow validation, and future governed Ruleset development.
+The plan from here to Ruleset v5.0 and Web v5.0: league mode (v2.0), league imports (v3.0), the league trade ledger (v4.0), league context including team-situation (trade posture) information, historical calibration, and shadow testing before v5.0.
 
 ### [[Architecture]]
 Technical design for the calculator, Trade Records, frozen historical evaluations, persistence, administration, Audit Records, and future league integration.
