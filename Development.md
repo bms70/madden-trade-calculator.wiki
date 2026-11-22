@@ -17,7 +17,7 @@ Web Release v1.5.0 is released. It introduced Ruleset v4.4 (see [[Web Release v1
 
 ## Current Development Target
 
-**Next Web Release: v2.0 (League mode).** Planning for Ruleset v5.0 Phase 1 is complete (November 2026). Work starts with Phase 0, which freezes the v4.4 baseline so the live calculator stays untouched. Phase 1 then finishes the data specs and runs a test export from the league.
+**Next Web Release: v2.0 (League mode).** Planning for Ruleset v5.0 Phase 1 is complete (November 2026). **Phase 0** freezes the v4.4 baseline so the live calculator stays untouched: a project charter, an assumptions and risks register, and a baseline manifest that records every v4.4 file with its hash (regression 64 / 64 PASS). The baseline is tagged `ruleset-v4.4-baseline`. Phase 1 then finishes the data specs and runs a test export from the league.
 
 Open v1.5.0 follow-up: desktop Excel recalculation sign-off for the v4.4 reference workbook (LibreOffice parity is 16 / 16 PASS).
 
@@ -37,6 +37,22 @@ The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 The earlier "simple login system" idea is settled. Members won't have logins: they reach a league by typing its name. Each league's Commissioner area is protected separately, and only the Commissioner imports league data.
 
 Versioning: Web Releases use two-part numbers (v2.0, not v2.0.0). A **major** release (v2.0, v3.0, v4.0) changes how data is stored or the trade-snapshot contract, or adds a new mode. A **minor** release (such as v2.1) adds features on the existing structure. Fixes are recorded as maintenance. Web Release v5.0 ships with Ruleset v5.0.
+
+---
+
+## Branching for v5 work
+
+`main` deploys straight to the live site, so nothing reaches it without a pull request. v5 work uses these branches (approved November 2026):
+
+| Branch | Used for | Merges into |
+|---|---|---|
+| `v5/phase-<n>-<topic>` | Planning and docs for a phase | `main` |
+| `release/web-v<x.y>` | Collecting the work for one release, such as `release/web-v2.0` | `main`, in one release PR |
+| `feature/web-v<x.y>-<topic>` | One piece of a release | its `release/` branch |
+| `fix/<topic>` | Maintenance on the live release | `main`, then into any open `release/` branch |
+| `v5/ruleset-v5.0` | The Ruleset v5.0 release itself | `main` |
+
+The v5 candidate model is built as a separate engine that runs alongside v4.4 in shadow mode. `valuation.js` stays exactly as frozen until the Ruleset v5.0 release. Before any release merges, the baseline files are checked against the manifest.
 
 ---
 

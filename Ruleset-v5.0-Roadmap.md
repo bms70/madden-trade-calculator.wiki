@@ -2,7 +2,7 @@
 
 **Future Ruleset:** v5.0  
 **Current Production Ruleset:** v4.4  
-**Status:** Phase 1 planning complete (November 2026)
+**Status:** Phase 0 (baseline freeze) in review; Phase 1 planning complete (November 2026)
 
 Ruleset v5.0 is the long-term program for turning the Madden League Trade Calculator from a standalone trade evaluator into a league-aware system, backed by league data and evidence-based valuation research.
 
@@ -71,7 +71,7 @@ The exact posture rules are governed and are not published here, just like the o
 
 | Phase | Focus | Release |
 |---|---|---|
-| **0** | Freeze the v4.4 baseline so v5 work can't touch the live calculator | — |
+| **0** | Freeze the v4.4 baseline so v5 work can't touch the live calculator *(in review)* | — |
 | **1** | League data foundation, data source, access rules *(planning complete)* | — |
 | **2** | League mode, then league imports | Web v2.0, v3.0 |
 | **3** | League-aware calculator: pick real teams, players, and owned picks | Web v3.x |
@@ -108,7 +108,9 @@ League imports, rosters, team selection, the trade ledger, and league context do
 This page is the human-readable overview. The detailed planning lives in the repository:
 
 - `docs/roadmap/RULESET_V5.0_ROADMAP.md`: the current roadmap
-- `docs/roadmap/v5/`: the v5.0 phase plan, data-source feasibility, field mapping, league data spec, identity and access, and open questions
+- `docs/roadmap/v5/`: the v5 project charter, assumptions and risks, the v4.4 baseline manifest, the phase plan, data-source feasibility, field mapping, league data spec, identity and access, and open questions
+
+The frozen v4.4 baseline that every v5 comparison measures against is tagged `ruleset-v4.4-baseline` in the repository.
 
 The earlier `.docx` roadmap and roadmap graphic in `docs/roadmap/` are kept for reference. The originals from the v4.1 era are archived under `archive/roadmap-v4.1/`.
 
