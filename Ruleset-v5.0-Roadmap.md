@@ -40,7 +40,7 @@ Ruleset v5.0 and **Web Release v5.0 ship together**. The web releases along the 
 - **Practice mode stays.** The calculator you use today stays open to everyone, unchanged. It doesn't log anything.
 - **League mode is new.** Enter your league's name, pick your team and the team you're trading with (CPU or human), and build the trade.
 - **You can always edit every field.** Once imports arrive, choosing a player fills in his details, but every field stays editable. If an import is ever wrong or out of date, fix the value and carry on.
-- **The Commissioner reviews every league trade.** Submitted trades wait as **Pending** until the Commissioner approves or rejects them. Changes to imported values and trades with an unfair verdict are highlighted for that review.
+- **The Commissioner reviews every league trade.** A submitted trade is logged right away and marked **Unreviewed** until the Commissioner checks it. The Commissioner can mark it reviewed, correct a value, or reverse the trade. Changes to imported values and trades with an unfair verdict are highlighted for review.
 - **Commissioner tools stay protected.** Each league's Admin area is protected for its Commissioner.
 - **Only the Commissioner imports league data.**
 
