@@ -10,9 +10,37 @@ A Ruleset version changes the governed trade-evaluation framework.
 
 ## Current Production Baseline
 
+### Web Release v2.0 | Ruleset v4.4
+
+**Status:** Current production baseline (released November 22, 2026)  
+**Release theme:** League mode  
+**Ruleset impact:** None. Every value and verdict is calculated exactly as in v1.5.0.
+
+#### Highlights
+
+- **Practice / League** switch. Practice is for trying trades and no longer logs anything.
+- **League mode:** enter your league by name, choose your team and the other team, and **Submit to league** with your name and an optional note.
+- Trades are logged as **Unreviewed**. Trades that aren't FAIR can be submitted and are flagged.
+- **Trade History** shows only your league's trades, with **Unreviewed / Reviewed / Corrected / Pre-league** badges and the original submission of corrected trades.
+- A **Commissioner** area per league replaces Admin. It has its own password, a review queue with flags, **Mark reviewed / Correct / Reverse**, and an audit log.
+- Existing history moved into the main league as **Pre-league**, and the shared Admin password was retired.
+- Trades can only be read through a league name.
+
+#### Validation
+
+- Automated suites: **421 checks across 7 suites, all PASS**. These include Ruleset v4.4 regression 64 / 64, with every parity scenario giving the same result as v1.5.0.
+- `valuation.js` is unchanged from the v4.4 baseline.
+- Live launch and smoke test: **COMPLETE** (release-owner sign-off).
+
+Full details: [[Web Release v2.0]], `docs/releases/RELEASE_NOTES_v2.0.md` and `docs/validation/VALIDATION_v2.0.md`.
+
+---
+
+## Previous Releases
+
 ### Web Release v1.5.0 | Ruleset v4.4
 
-**Status:** Current production baseline  
+**Status:** Previous release  
 **Release theme:** Draft Pick revaluation, continuous value curves, tighter verdicts  
 **Ruleset impact:** Yes — new Ruleset v4.4
 
@@ -40,10 +68,6 @@ Web Release v1.5.0 introduces Ruleset v4.4. Ruleset v4.3 was drafted during deve
 - Desktop Excel recalculation: **PENDING** (release-owner sign-off)
 
 Full details: [[Web Release v1.5.0]] and `docs/releases/RELEASE_NOTES_v1.5.0.md`.
-
----
-
-## Previous Releases
 
 ### Web Release v1.4.0 | Ruleset v4.2
 
@@ -142,7 +166,8 @@ These releases were planned in November 2026. **Ruleset v4.4 stays the valuation
 
 | Release | Ruleset | Planned theme |
 |---|---|---|
-| **Web v2.0** | v4.4 | **League mode.** Enter your league's name, build a trade between real league teams, and submit it for Commissioner review. Each league gets a protected Commissioner area. The practice calculator stays as it is. |
+| **Web v2.0** | v4.4 | **Released November 22, 2026.** League mode: enter your league's name, build a trade between real league teams, and submit it for Commissioner review. Each league gets a protected Commissioner area. |
+| Web v2.1 | v4.4 | **Commissioner team editing** on screen (human / CPU, owner). |
 | **Web v3.0** | v4.4 | **League imports.** The Commissioner imports rosters from the league's Madden franchise through Snallabot. The Commissioner also maintains draft-pick ownership. |
 | Web v3.x | v4.4 | **Pick from real rosters.** Choosing a player fills in his details. Every field stays editable. |
 | **Web v4.0** | v4.4 | **League trade ledger.** A searchable record of approved league trades. |
@@ -153,7 +178,7 @@ Plans can change. Release notes for each version are published when it ships.
 
 ### Ruleset v5.0
 
-Ruleset v5.0 is future development and is separate from Web Release v1.5.0. It ships together with **Web Release v5.0**.
+Ruleset v5.0 is future development and is separate from Web Release v2.0. It ships together with **Web Release v5.0**.
 
 The roadmap covers league integration, a trade ledger, league context, historical calibration, shadow testing, and finally an evidence-backed Ruleset.
 
@@ -177,7 +202,8 @@ Examples:
 - v1.3.0
 - v1.4.0
 - v1.5.0
-- planned: v2.0, v3.0, v4.0, v5.0
+- v2.0
+- planned: v2.1, v3.0, v4.0, v5.0
 
 From November 2026, Web Releases use **two-part numbers** (v2.0, not v2.0.0). v1.5.0 keeps its name.
 

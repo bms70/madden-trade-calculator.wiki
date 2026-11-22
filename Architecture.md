@@ -1,6 +1,6 @@
 # Architecture
 
-The Madden League Trade Calculator architecture separates trade valuation, user-facing application behavior, historical records, administrative maintenance, and future league integration.
+The Madden League Trade Calculator architecture separates trade valuation, the calculator interface, league trade records, commissioner review, site-owner management, and league data imports.
 
 The primary design principle is:
 
@@ -12,21 +12,21 @@ The primary design principle is:
 
 The current production baseline is:
 
-**Web Release:** v1.5.0  
+**Web Release:** v2.0 (League mode)  
 **Ruleset:** v4.4
 
-The web application is a responsive single-page application hosted on GitHub Pages, backed by Supabase for persistence and protected operations.
+The web application is a responsive single-page application hosted on GitHub Pages. It is backed by Supabase (PostgreSQL and Edge Functions) for league data, trade records and protected operations.
 
 The production application provides:
 
-- Calculator, How to Use, Rules, Trade History, and Admin tabs
-- Player and Draft Pick entry
-- Up to six assets per side
-- Trade evaluation, Fairness Score, Trade Intelligence, and Suggested Correction
-- Accept & Log Trade
-- Persistent, frozen Trade History
-- Protected Admin with logical deletion and Audit Log
-- Light and Dark mode
+- **A Practice / League switch.** Practice evaluates trades without saving anything. League mode is entered by typing the league's name.
+- **Tabs:** Calculator, How to Use, Rules, Trade History and Commissioner.
+- **Trade building:** Player and Draft Pick entry, up to six assets per side, between two league teams in League mode.
+- **Results:** trade evaluation, Fairness Score, Trade Intelligence and Suggested Correction.
+- **Submit to league,** logging the trade as Unreviewed.
+- **League Trade History,** with review-status badges and frozen evaluations.
+- **A Commissioner area per league,** with a review queue, Mark reviewed / Correct / Reverse, and an audit log.
+- **Light and Dark mode.**
 
 Ruleset v4.4 is the authority for trade valuation and verdict behavior.
 
@@ -35,132 +35,107 @@ Ruleset v4.4 is the authority for trade valuation and verdict behavior.
 | File | Responsibility |
 |---|---|
 | `index.html` | Page structure; loads stylesheets and scripts in order |
-| `styles.css` | Styling, responsive layout, Light/Dark palettes |
+| `styles.css` | Styling, responsive layout, Light/Dark palettes, league bar, badges, Commissioner area |
 | `theme.js` | Light/Dark preference restore and apply |
-| `valuation.js` | Governed Ruleset v4.4 valuation engine |
-| `calculator-ui.js` | Calculator state, rendering, Trade Intelligence, accepted-trade snapshot, duplicate-state protection |
-| `trade-history.js` | Public read-only Trade History and frozen detail |
-| `admin.js` | Admin session UI, Active Trades, deletion confirmation, Audit Log |
+| `valuation.js` | Governed Ruleset v4.4 valuation engine (frozen at the `ruleset-v4.4-baseline` tag) |
+| `league-mode.js` | Practice / League switch, league bar, team pickers, display-only team names, league submission |
+| `calculator-ui.js` | Calculator state, rendering, Trade Intelligence, the trade snapshot, duplicate protection, Submit to league |
+| `trade-history.js` | The entered league's read-only Trade History, badges, original submissions |
+| `commissioner.js` | Commissioner sign-in, review queue, review actions, correction mode, audit log |
 | `storage.js` | Browser-to-backend integration (`MaddenStorage`) |
 | `supabase-config.js` | Public Supabase browser configuration |
-| `supabase/` | Database migrations and protected Edge Functions |
+| `supabase/` | Database migrations and Edge Functions |
 
-Script load order: Supabase client, `supabase-config.js`, `storage.js`, `theme.js`, `valuation.js`, `calculator-ui.js`, `trade-history.js`, `admin.js`.
+Script load order: Supabase client, `supabase-config.js`, `storage.js`, `theme.js`, `valuation.js`, `league-mode.js`, `calculator-ui.js`, `trade-history.js`, `commissioner.js`.
 
 ---
 
 # Architectural Layers
 
-The project can be understood as several separate layers.
-
 ## 1. Valuation Engine
 
 The valuation layer determines:
 
-- Player Individual Asset Value
-- Draft Pick Individual Asset Value
-- Raw Package Value
-- Package-quality compression
-- Adjusted Package Value
-- Player/mixed acquisition protection
-- Draft-only protection
-- FAIR evaluation
-- Fallback verdict
-- Suggested Correction
-- Trade Intelligence
+- Player and Draft Pick Individual Asset Values
+- Raw Package Value, package-quality compression and Adjusted Package Value
+- Player/mixed acquisition protection and Draft-only protection
+- FAIR evaluation, the verdict and the Fairness Score
+- Suggested Correction and Trade Intelligence
 
-This layer is governed by the active Ruleset.
-
-Application features such as Trade History or administrative tools should not silently modify this layer.
+This layer is governed by the active Ruleset. League mode, Trade History, review and imports must not silently modify it. `valuation.js` is byte-for-byte the v4.4 baseline until Ruleset v5.0.
 
 ---
 
 ## 2. Calculator Interface
 
-The calculator interface collects the trade inputs required by the valuation engine and presents the resulting evaluation.
+The calculator collects the inputs the valuation engine needs and presents the result:
 
-Current responsibilities include:
+- Asset entry, editing, removal and reset
+- Package presentation and Adjusted Values
+- The verdict and Trade Analysis
 
-- Asset entry
-- Player fields
-- Draft Pick fields
-- Package presentation
-- Adjusted Values
-- Verdict
-- Trade Analysis
-- Editing and removal of assets
-- Calculator reset
+Internally the two sides are **A** and **B**. In Practice mode they're shown as **User Team** and **CPU Team**. In League mode, side A is **Your team** (the submitting team) and side B is the **Other team**, and the chosen team names replace "User Team" / "CPU Team" on screen.
 
-Web Release v1.4.0 changed the presentation terminology from Team A / Team B to:
-
-- **User Team Receives**
-- **CPU Team Receives**
-
-Internal Side A / Side B identifiers remain separate from the user-facing terminology (A = User Team, B = CPU Team).
+**Display only.** The engine writes "User Team" / "CPU Team" into its text. League mode swaps in team names when displaying it, but the stored snapshot keeps the engine's text, so every record is exactly what the Ruleset produced.
 
 ---
 
-## 3. Accepted Trade Workflow
-
-Web Release v1.4.0 introduced an explicit transition from a calculated trade to an accepted historical transaction.
+## 3. League Trade Workflow
 
 The flow is:
 
-**Build Trade → Calculate → Review → Accept & Log → Historical Record**
+**Enter League → Choose Teams → Build Trade → Calculate → Submit (name, note) → Unreviewed → Commissioner Review**
 
-Simply calculating a trade does not create league history.
+- Calculating a trade never creates a record. Practice mode can't submit.
+- Submitting opens a short form: your name (required), a note (optional), and a warning when the verdict isn't FAIR.
+- Duplicate protection disables Submit while the same trade between the same two teams is unchanged since the last successful submission.
 
-A historical record is created only after **Accept & Log Trade** is selected and the inline confirmation (**Cancel** / **Accept & Log**) is confirmed. Editing the trade while the confirmation is open closes it.
+---
 
-Duplicate-state protection disables the button while the calculator state is unchanged since the last successful log.
+# Leagues and Access
+
+- A **league** is identified by its **name**. Members type it to enter; there are no member accounts, so knowing the name is the access.
+- Matching ignores case and extra spaces. Unknown names reveal nothing.
+- A league is **ACTIVE** or **ARCHIVED**. Archived leagues are hidden from members.
+- Each league has **32 teams**, loaded from the league's Snallabot export.
+  - Each team has an abbreviation, city, nickname and division, and is either **USER** (human) or **CPU**.
+  - Teams are matched by Madden's team ID, so relocations and new owners update in place.
+- Each league has its own **commissioner password**, stored only as a bcrypt hash.
 
 ---
 
 # Trade Record
 
-An accepted trade becomes a persistent Trade Record.
-
-Each Trade Record has a unique Trade UUID and a stable, sequential Trade Number.
+A submitted trade becomes a persistent Trade Record with a unique Trade UUID and a stable, sequential Trade Number.
 
 ## Trade Record Metadata
 
-Metadata includes:
-
 - Trade UUID and Trade Number
-- Acceptance timestamp
-- Web Release version
-- Ruleset version
+- Submission timestamp
+- Web Release and Ruleset version
+- League, submitting team and other team
+- Submitter name and note
+- Review status (**UNREVIEWED**, **REVIEWED** or **REVERSED**), the pre-league flag and the current revision
 
-## Trade Packages
+## Trade Packages and Stored Evaluation
 
-The record preserves:
+The record preserves both teams' assets with their original inputs and individual values, plus:
 
-### User Team Receives
-
-- Assets
-- Applicable original inputs
-- Individual calculated values
-
-### CPU Team Receives
-
-- Assets
-- Applicable original inputs
-- Individual calculated values
-
-## Stored Evaluation
-
-The Trade Record also preserves the evaluation produced at acceptance:
-
-- Raw Package Values
-- Adjusted Package Values
-- Adjusted Gap
-- Verdict
-- Evaluation path and protection tier
+- Raw and Adjusted Package Values, and the Adjusted Gap
+- The verdict, evaluation path and protection tier
 - Required Target and FAIR Maximum (directional trades)
-- Trade Intelligence
-- Suggested Correction
+- Trade Intelligence and the Suggested Correction
 
-The snapshot is built by `buildTradeSnapshot()` in `calculator-ui.js`. Its field names are a contract with `storage.js` and the database.
+The snapshot is built by `buildTradeSnapshot()` in `calculator-ui.js`. Its field names are a contract with `storage.js`, `accept-trade` and the database. In v2.0 it equals the v1.5.0 snapshot apart from `web_release: "v2.0"`. The league fields travel alongside it and are stored in their own columns.
+
+## Revisions
+
+Every evaluation of a trade is kept as a **revision**:
+
+- **Revision 0** is the member's submission.
+- Each commissioner **correction** adds the next revision, with a required reason.
+
+The trade row shows the current revision; earlier ones are never overwritten. Assets are also stored per revision in a normalized table for auditing.
 
 ---
 
@@ -168,271 +143,207 @@ The snapshot is built by `buildTradeSnapshot()` in `calculator-ui.js`. Its field
 
 A historical Trade Record is a snapshot, not a live recalculation.
 
-The principle is:
+> Historical results preserve what the calculator determined when the trade was submitted, and when it was corrected.
 
-> Historical results preserve what the calculator determined when the trade was accepted.
-
-A future Web Release or Ruleset must not silently overwrite the original stored evaluation.
-
-This means an older trade may continue to identify:
-
-- its original Web Release
-- its original Ruleset
-- its original values
-- its original verdict
-
-even after the current calculator has changed.
+A future Web Release or Ruleset must not silently overwrite a stored evaluation. An older trade keeps its original Web Release, Ruleset, values and verdict even after the calculator changes.
 
 ---
 
 # Trade History
 
-Trade History is the public view over active accepted Trade Records.
+Trade History is the read-only view of **one league's** active trades, newest first. It's available only after entering a league; Practice mode shows none.
 
-Responsibilities:
+Each entry shows:
 
-- Display active accepted trades
-- Order trades newest first
-- Show Trade Number
-- Show acceptance date/time
-- Show verdict
-- Summarize User Team and CPU Team packages
-- Open the complete frozen Trade Record
+- The Trade Number, the date and the submitter
+- The verdict and Fairness score
+- Both teams' packages
+- A **status badge**: Unreviewed, Reviewed, Corrected or Pre-league
 
-Public Trade History is read-only.
+Opening a trade shows the full frozen record. For a corrected trade, it can also load the original submission (revision 0) and the correction reason. Reversed trades aren't listed.
 
-Public users cannot:
+---
 
-- Edit historical assets
-- Change historical values
-- Change verdicts
-- Change timestamps
-- Delete records
+# Commissioner Layer
+
+Each league's **Commissioner** area is separate from normal calculator use and requires that league's password.
+
+- **Review queue:** unreviewed trades, oldest first. They're flagged when the verdict isn't FAIR, when both teams are human, or when a trade looks like a duplicate (same teams and assets within 24 hours, in either direction).
+- **Mark reviewed:** sets REVIEWED, with an optional comment.
+- **Correct:**
+  - Loads the trade and its teams into the calculator.
+  - The commissioner edits it, and the Ruleset re-runs as usual.
+  - Saving (with a required reason) adds a revision and sets REVIEWED.
+- **Reverse:** a required reason sets REVERSED and logically removes the trade. Nothing is erased.
+- **All trades:** every active trade, so reviewed trades can still be corrected or reversed.
+- **Audit log:** every action in the league.
+
+The commissioner's name is self-reported audit metadata, not verified identity.
+
+---
+
+# Commissioner Authorization
+
+The `commissioner-login` Edge Function checks the password in the database.
+
+- **Lockout:** after **5 wrong passwords within 15 minutes**, sign-in for that league is refused for 15 minutes, even with the right password. A successful sign-in resets the count.
+- **Session token:** a successful sign-in returns a signed token, `{version 2, role COMMISSIONER, leagueId, issuedAt, expiresAt}`, valid for **30 minutes**.
+  - It's held in browser memory only (never in localStorage or sessionStorage). Sign out, a page reload or changing the league discards it.
+  - Every protected function re-verifies the signature and uses the **league in the token**, so a commissioner can only act on their own league.
+  - The old v1 Admin tokens aren't accepted.
+
+Protected operations never rely on hiding interface controls; the backend enforces authorization.
+
+---
+
+# Site-Owner Layer
+
+Only the site owner manages leagues. There is no owner screen on the website. The owner runs one-line SQL functions in the Supabase dashboard:
+
+- Overview of leagues and teams
+- Load or refresh teams from the latest Snallabot export, and fix a single team
+- Set or reset a commissioner password (which also clears a lockout)
+- Create, rename or archive a league
+- Rotate the Snallabot import secret
+- Move trades without a league into a league as **Pre-league**
+
+These functions can only be run from the dashboard. The website and the Edge Functions are refused. Every owner change is recorded in the league's audit log as **site owner**.
 
 ---
 
 # Persistence Layer
 
-Web Release v1.4.0 stores Trade Records and Audit Records in **Supabase** (PostgreSQL).
+Trade Records, revisions, assets, league teams, Snallabot imports and Audit Records are stored in **Supabase** (PostgreSQL).
 
 The persistence layer provides:
 
 - Trade UUIDs and identity-generated Trade Numbers
-- Audit Event UUIDs
-- Cross-session history
-- Safe storage of free-form text
-- Consistent timestamps
-- Separate `trades` and audit tables
-- Logical deletion through a `deleted_at` timestamp, so deleted Trade Numbers are preserved and never reused
+- Revisions per trade, and normalized assets per revision
+- League and team tables, and commissioner login attempts
+- Raw Snallabot export snapshots, with the full bodies of the newest five kept
+- Logical removal through `deleted_at`, so Trade Numbers are never reused
 
-Access model:
+## Access Model
 
-- The public browser client can read only active (not deleted) Trade Records.
-- Accepting a trade goes through the `accept-trade` Edge Function.
-- Admin login, session checks, deletion, and Audit Log retrieval go through the `admin-login`, `admin-session-check`, `delete-trade`, and `admin-audit-log` Edge Functions.
-- Deletion calls the `delete_trade_with_audit` database function so the logical delete and Audit Event succeed or fail together.
+- The browser can't read the trade tables directly. It reads through functions that need the **league name**: league lookup, the team list, league trade history and trade revisions.
+- **Submitting** goes through the `accept-trade` Edge Function. It validates the snapshot and league fields, then logs the trade, revision 0 and its assets in one database operation.
+- **Commissioner sign-in, session checks, review actions and the audit log** go through `commissioner-login`, `commissioner-session-check`, `review-trade` and `commissioner-audit-log`.
+- **Snallabot** sends exports to the `snallabot-import` function, authorized by a secret in its URL.
+- **Multi-row writes** (submit, review, correct, reverse) each run inside a single database function, so they succeed or fail together.
 
 Migrations and functions are version-controlled under `supabase/`.
 
 ---
 
-# Administrative Layer
-
-Administrative functionality is intentionally separated from normal calculator use.
-
-The public application does not require an account.
-
-Web Release v1.4.0 provides a password-protected **Admin** area for protected maintenance.
-
-Administrative capabilities include:
-
-- Viewing active historical records
-- Initiating Trade deletion
-- Viewing the Audit Log
-- Ending or locking the administrative session
-
-v1.4.0 does not use individual user or administrator accounts.
-
----
-
-# Administrative Authorization
-
-Administrative access uses a shared administrator password, verified by the `admin-login` Edge Function.
-
-A successful login returns a signed session token that expires after **30 minutes**. The token is held in browser memory only (never in localStorage or sessionStorage). Lock Admin or a page reload discards it. Protected Edge Functions re-verify the signed token on every request.
-
-The password protects administrative capabilities rather than identifying a specific person.
-
-Therefore:
-
-- Administrative authorization and Administrator Name are separate concepts.
-- Possession of the administrator password authorizes administrative access.
-- Administrator Name is self-reported during deletion.
-- The system should not represent Administrator Name as verified identity.
-
-The administrator password is not present in publicly delivered application source.
-
-Protected operations do not rely on hiding user-interface controls; the backend enforces authorization.
-
----
-
-# Trade Deletion
-
-Deleting a trade removes it from active public Trade History.
-
-Deletion does not erase the fact that an administrative deletion occurred.
-
-The workflow is:
-
-**Admin → Select Trade → Delete Trade → Enter Administrator Name → Optional Reason → Confirm**
-
-## Administrator Name
-
-Administrator Name is:
-
-- Required
-- Free-form
-- Stored with the Audit event
-- Self-reported
-- Not a verified user identity
-
-## Deletion Reason
-
-Deletion Reason is optional.
-
----
-
 # Audit Record
 
-Every successful Trade deletion creates a retained Audit Record.
+Every review action, every owner change and every pre-league move creates a retained Audit Record. Each record holds:
 
-Fields:
+- The action
+- The timestamp
+- The league
+- The trade (where there is one)
+- The actor's role and self-reported name
+- The reason
+- Details, such as the verdict before and after a correction
 
-- Audit Event UUID
-- Original Trade UUID
-- Original Trade Number
-- Action
-- Timestamp
-- Administrator Name
-- Optional Deletion Reason
+**Actions:**
+- **Review:** `TRADE_REVIEWED`, `TRADE_CORRECTED`, `TRADE_REVERSED`.
+- **Owner changes:** `LEAGUE_CREATED`, `LEAGUE_RENAMED`, `LEAGUE_STATUS_CHANGED`, `COMMISSIONER_PASSWORD_SET`, `IMPORT_SECRET_ROTATED`, `TEAM_UPDATED`.
+- **History move:** `PRE_LEAGUE_MIGRATION`.
+- **Kept from v1.x:** `TRADE_DELETED`, for deletions made with the old Admin.
 
-For Trade deletion, the action is:
+The integrity rule is unchanged:
 
-`TRADE_DELETED`
-
-Audit Records are separate from active Trade Records.
-
----
-
-# Atomic Deletion
-
-Trade deletion and Audit creation run as one protected database operation.
-
-The integrity rule is:
-
-> A Trade Record should not disappear unless its required Audit Record is successfully retained.
-
-If Audit creation fails, the Trade Record remains active.
-
-This protects the historical record from silent administrative deletion.
+> A trade should not disappear unless its Audit Record is successfully retained.
 
 ---
 
 # Identifier Integrity
 
-Trade UUIDs, Trade Numbers, and Audit Event UUIDs are stable identifiers.
-
-A deleted Trade Number is never reused.
-
-For example:
-
-- Trade #104 is accepted.
-- Trade #104 is later deleted administratively.
-- An Audit Record retains the reference to Trade #104.
-- A future accepted trade receives a different Trade Number.
-
-This preserves unambiguous historical references.
+Trade UUIDs, Trade Numbers and Audit Event UUIDs are stable identifiers. A reversed or deleted Trade Number is never reused, so historical references stay unambiguous.
 
 ---
 
 # Data Flow
 
-The application flow is:
+**Member path**
 
-**Trade Inputs**  
+**Enter League**  
 ↓  
-**Ruleset v4.4 Valuation Engine**  
+**Trade Inputs → Ruleset v4.4 Valuation Engine → Evaluation**  
 ↓  
-**Calculated Evaluation**  
+**Submit to league**  
 ↓  
-**User Review**  
+**Trade Record (Unreviewed, revision 0)**  
 ↓  
-**Accept & Log Trade**  
-↓  
-**Frozen Trade Record**  
-↓  
-**Trade History**
+**League Trade History**
 
-Administrative maintenance follows a separate path:
+**Commissioner path**
 
-**Admin Authorization**  
+**Commissioner sign-in (league password)**  
 ↓  
-**Select Active Trade**  
+**Review queue**  
 ↓  
-**Delete Confirmation**  
+**Mark reviewed / Correct (new revision) / Reverse**  
 ↓  
-**Administrator Name + Optional Reason**  
+**Audit Record**
+
+**League data path**
+
+**Madden franchise → Snallabot export → `snallabot-import` → stored snapshot**  
 ↓  
-**Atomic Trade Removal + Audit Record**
+**Site owner loads teams**
 
 ---
 
 # Historical Data Boundary
 
-Trade History is initially descriptive.
+League history is descriptive. Trade Records and imported league data must not automatically:
 
-Historical Trade Records must not automatically:
-
-- Modify Player values
-- Modify Draft Pick values
-- Change acquisition multipliers
-- Change FAIR windows
-- Change verdict thresholds
+- Modify Player or Draft Pick values
+- Change acquisition multipliers, FAIR windows or verdict thresholds
 - Retune Trade Intelligence
 - Create new valuation rules
 
-Historical evidence may support future research, but changing the governed valuation engine requires a separately approved Ruleset change.
+Historical evidence may support future research, but changing the valuation engine requires a separately approved Ruleset change (Ruleset v5.0).
 
 ---
 
-# Current vs. Future Architecture
+# Current vs. Earlier Architecture
 
-## Earlier Production
+## Web Release v1.3.0 and earlier
 
-Web v1.3.0 / Ruleset v4.2 provided the calculator and trade-evaluation experience without persistence.
+The calculator and trade evaluation, without persistence.
 
-## Previous Production: Web Release v1.4.0
+## Web Release v1.4.0
 
-v1.4.0 added:
+Added User Team / CPU Team presentation, Accept & Log, persistent Trade Records with frozen snapshots, public Trade History, and a protected Admin area with a shared password, logical deletion and an Audit Log.
 
-- Clearer User Team / CPU Team presentation
-- Accepted Trade workflow
-- Persistent Trade Records
-- Frozen Evaluation Snapshots
-- Trade History
-- Protected Admin area
-- Trade deletion
-- Audit Records
+## Web Release v1.5.0
 
-## Current Production: Web Release v1.5.0
+Changed valuation, not architecture: it introduced Ruleset v4.4.
 
-v1.5.0 changed valuation, not architecture. It introduced Ruleset v4.4 (revalued Draft Picks, continuous value curves, window-based verdicts, and the Fairness Score). Accepted-trade snapshots record `v1.5.0` / `v4.4`; the `accept-trade` function accepts both `v1.4.0` / `v4.2` and `v1.5.0` / `v4.4`. The database schema is unchanged; the Fairness Score is stored as a Trade Intelligence read.
+## Current Production: Web Release v2.0
+
+Added League mode:
+
+- Leagues, teams, revisions and review status.
+- Per-league commissioner passwords, with league-bound sessions and a lockout.
+- The Commissioner area, replacing Admin and its shared password.
+- League-scoped history, which closed the public read of all trades.
+- The site-owner toolkit.
+
+Practice mode stopped logging. Existing trades moved into the main league as Pre-league.
 
 ## Future Development
 
-Future league integration may expand these foundations with richer league-specific entities and transaction context.
+- **Web v2.1:** commissioner team editing on screen.
+- **Web v3.0:** league imports normalized from the stored Snallabot snapshots, so players can be picked from real rosters.
+- **Web v4.0:** the league trade ledger.
+- **Web v5.0:** ships with Ruleset v5.0.
 
-The v1.4.0 Trade History system is intended to provide an initial historical-record foundation rather than represent the final league-integrated architecture.
+See [[Ruleset v5.0 Roadmap]].
 
 ---
 
@@ -459,6 +370,7 @@ Those artifacts remain version-controlled in the repository.
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v2.0]]
 - [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]
 - [[Ruleset v5.0 Roadmap]]

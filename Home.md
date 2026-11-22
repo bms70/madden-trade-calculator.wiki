@@ -4,13 +4,13 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 
 ## Current Release
 
-**Web Release:** v1.5.0  
+**Web Release:** v2.0 (League mode)  
 **Ruleset:** v4.4
 
 ## Project Documentation
 
 ### [Using the Calculator](Using-the-Calculator)
-Instructions for building trades, entering Players and Draft Picks, understanding results, using Trade Intelligence, logging accepted trades, Trade History, and Admin.
+Instructions for Practice and League modes, building trades, entering Players and Draft Picks, understanding results, Trade Intelligence, submitting league trades, Trade History, and the Commissioner area.
 
 👉 **[Launch the Calculator](https://bms70.github.io/madden-trade-calculator/)**
 
@@ -23,11 +23,14 @@ Current, previous, and planned Web Releases, Ruleset mappings, major changes, an
 ### [[Development]]
 GitHub workflow, current development targets, testing, release governance, and repository organization.
 
+### [[Web Release v2.0]]
+The current release: League mode. Enter your league by name, submit trades between real league teams, and each league's Commissioner reviews them. Practice mode stays for trying trades.
+
 ### [[Web Release v1.5.0]]
-The current release: Ruleset v4.4 with revalued Draft Picks, smoother player value curves, tighter verdicts, and the Fairness Score.
+The previous release: Ruleset v4.4 with revalued Draft Picks, smoother player value curves, tighter verdicts, and the Fairness Score.
 
 ### [[Web Release v1.4.0]]
-The previous release: accepted-trade logging, Trade History, protected Admin and Audit Log, User Team / CPU Team terminology, Light/Dark mode, and release validation.
+An earlier release: accepted-trade logging, Trade History, protected Admin and Audit Log, User Team / CPU Team terminology, Light/Dark mode, and release validation.
 
 ### [[Ruleset v5.0 Roadmap]]
 The plan from here to Ruleset v5.0 and Web v5.0: league mode (v2.0), league imports (v3.0), the league trade ledger (v4.0), league context including team-situation (trade posture) information, historical calibration, and shadow testing before v5.0.

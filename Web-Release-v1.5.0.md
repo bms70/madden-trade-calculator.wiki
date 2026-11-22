@@ -1,7 +1,7 @@
 # Web Release v1.5.0
 
 **Ruleset:** v4.4  
-**Status:** Current production  
+**Status:** Previous release (replaced by [[Web Release v2.0]] on November 22, 2026)  
 **Release theme:** Draft Pick revaluation, continuous value curves, tighter verdicts  
 **Ruleset impact:** Yes
 

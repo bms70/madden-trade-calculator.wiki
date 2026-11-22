@@ -8,16 +8,22 @@ The goal is to keep application development traceable while preserving the disti
 
 ## Current Baseline
 
-**Web Release:** v1.5.0  
+**Web Release:** v2.0  
 **Ruleset:** v4.4
 
-Web Release v1.5.0 is released. It introduced Ruleset v4.4 (see [[Web Release v1.5.0]]). The production baseline should remain stable while new development is underway.
+Web Release v2.0 (League mode) is released (see [[Web Release v2.0]]). It changed the site, the database and the trade snapshot, but not valuation: `valuation.js` is still the frozen v4.4 baseline. The production baseline should remain stable while new development is underway.
 
 ---
 
 ## Current Development Target
 
-**Next Web Release: v2.0 (League mode).** Planning for Ruleset v5.0 Phase 1 is complete (November 2026). **Phase 0** freezes the v4.4 baseline so the live calculator stays untouched: a project charter, an assumptions and risks register, and a baseline manifest that records every v4.4 file with its hash (regression 64 / 64 PASS). The baseline is tagged `ruleset-v4.4-baseline`. Phase 1 then finishes the data specs and runs a test export from the league.
+**Web v2.0 shipped on November 22, 2026,** completing Phase 2's league mode. Phases 0 and 1 are done:
+- The v4.4 baseline is frozen and tagged `ruleset-v4.4-baseline`.
+- The data specs are complete, and Snallabot sends the league's exports to the calculator's backend.
+
+**Next:**
+- A maintenance update about a week after launch stops accepting trades from the old v1.5.0 page.
+- After that comes **Web v2.1** (Commissioner team editing on screen) and **Web v3.0** (league imports).
 
 Open v1.5.0 follow-up: desktop Excel recalculation sign-off for the v4.4 reference workbook (LibreOffice parity is 16 / 16 PASS).
 
@@ -27,7 +33,8 @@ The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 
 | Release | Theme |
 |---|---|
-| **v2.0** | League mode: enter the league name, submit trades for Commissioner review, protected Commissioner area for each league |
+| **v2.0** | **Released.** League mode: enter the league name, submit trades for Commissioner review, protected Commissioner area for each league |
+| v2.1 | Commissioner team editing on screen |
 | **v3.0** | League imports through Snallabot; Commissioner-maintained draft-pick ownership |
 | v3.x | Pick real players to fill in their details; every field stays editable |
 | **v4.0** | League trade ledger |
@@ -111,6 +118,18 @@ Dependencies are tracked using GitHub issue relationships such as:
 This helps keep foundational work ahead of features that depend on it.
 
 ---
+
+## Completed v2.0 Workstreams
+
+Web Release v2.0 delivered League mode in seven build steps (PRs #34–#40), released in #41, with #42 closing public reads after launch:
+
+- League-mode database: teams, trade revisions and assets, review status, commissioner login lockout
+- `accept-trade` v2.0 and four Commissioner functions with league-bound sessions
+- Practice / League switch, team pickers, Submit to league
+- League Trade History with review badges and original submissions
+- Commissioner area and correction mode (replaces Admin)
+- Site-owner toolkit (one-line SQL in the Supabase dashboard) and a launch runbook
+- Release docs, validation record (421 checks) and a baseline manifest addendum
 
 ## Completed v1.5.0 Workstreams
 
@@ -196,6 +215,12 @@ node tests/ruleset-v4.4.test.js
 
 It loads `valuation.js` unchanged and must report every check as PASS.
 
+Web v2.0 adds:
+
+- `node tests/web-v2.0-league-mode.test.js`: the page scripts in a fake DOM, including the snapshot check against the baseline.
+- `node --experimental-strip-types tests/web-v2.0-functions.test.mjs`: Edge Function logic.
+- Three Python database suites (`tests/web-v2.0-db.test.py`, `tests/web-v2.0-owner-toolkit.test.py`, `tests/snallabot-import-db.test.py`). They run against a scratch Postgres, never the live project.
+
 Release-level validation should confirm that unchanged Ruleset behavior remains unchanged.
 
 A release should not be considered complete until its release-validation work is finished.
@@ -222,8 +247,9 @@ The working repository separates current artifacts by purpose:
 - `theme.js` — Light/Dark preference
 - `valuation.js` — governed Ruleset v4.4 valuation engine
 - `calculator-ui.js` — calculator state, rendering, Trade Intelligence, accepted-trade snapshot
-- `trade-history.js` — public read-only Trade History
-- `admin.js` — Admin session, Active Trades, deletion, Audit Log
+- `league-mode.js` — Practice / League switch, league bar, team pickers, league submission
+- `trade-history.js` — the entered league's read-only Trade History
+- `commissioner.js` — Commissioner area and correction mode
 - `storage.js` — browser-to-backend integration
 - `supabase-config.js` — public Supabase browser configuration
 
@@ -277,6 +303,7 @@ Before a Web Release is considered complete:
 - [[Using the Calculator]]
 - [[Ruleset Overview]]
 - [[Releases]]
+- [[Web Release v2.0]]
 - [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]
 - [[Architecture]]

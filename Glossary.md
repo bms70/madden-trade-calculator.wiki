@@ -253,46 +253,65 @@ The Trade Intelligence view describing relevant package-quality or quantity-for-
 
 ---
 
-# Trade History and Admin Terms
+# League, Trade History and Commissioner Terms
+
+## Practice Mode
+
+The default mode: the calculator without a league. Nothing is saved.
+
+## League Mode
+
+The mode for real league trades. You enter a league by typing its name, choose two teams and submit agreed trades.
+
+## League Name
+
+The name members type to enter a league. Case and extra spaces don't matter. There are no member accounts, so knowing the name is the access.
+
+## Your Team / Other Team
+
+The two teams chosen in League mode. Your team (the submitting team) is side A, on the left; the other team is side B, on the right. Their names replace "User Team" / "CPU Team" on screen only.
 
 ## User Team
 
-The user-facing name for the User-controlled side of the transaction (**User Team Receives**). Internally, Side A.
+The name shown for side A in Practice mode (**User Team Receives**), and the side name stored in the engine's text.
 
 ## CPU Team
 
-The user-facing name for the CPU-controlled side of the transaction (**CPU Team Receives**). Internally, Side B.
+The name shown for side B in Practice mode (**CPU Team Receives**), and the side name stored in the engine's text.
+
+## Human Team / CPU Team (league)
+
+A league team is **USER** (human-run) or **CPU**, taken from the league's Snallabot export. A trade between two human teams is flagged for the commissioner.
+
+## Submit to League
+
+The League-mode action that logs an agreed trade, with your name and an optional note. The trade is logged as **Unreviewed**. Calculating a trade alone never creates a record.
 
 ## Accept & Log Trade
 
-The action that saves a completed calculator evaluation as an accepted historical Trade Record.
-
-Calculating a trade alone does not create a Trade Record. The trade is saved only after the confirmation prompt is accepted.
+The v1.4.0–v1.5.0 action that logged a trade from the calculator. It was replaced by Submit to league in v2.0.
 
 ## Duplicate-State Protection
 
-Accept & Log Trade stays disabled while the calculator is unchanged since the last successful log, preventing accidental double logging.
+Submit to league stays disabled while the same trade between the same two teams is unchanged since the last successful submission, preventing accidental double logging.
 
 ## Trade Record
 
-A persistent historical record of an accepted trade.
+A persistent record of a submitted trade.
 
 The record preserves:
 
 - Trade UUID and Trade Number
-- Acceptance timestamp
-- Trade packages
-- Calculated values
-- Verdict
-- Trade Intelligence
-- Web Release
-- Ruleset
+- Submission timestamp
+- League, both teams, submitter name and note
+- Trade packages and calculated values
+- Verdict and Trade Intelligence
+- Web Release and Ruleset
+- Review status and current revision
 
 ## Trade Number
 
-The stable, sequential number shown for an accepted trade (for example, **Trade #12**).
-
-Deleted Trade Numbers are never reused.
+The stable, sequential number shown for a trade (for example, **Trade #12**). Reversed or deleted Trade Numbers are never reused.
 
 ## Trade UUID
 
@@ -300,39 +319,71 @@ The unique internal identifier of a Trade Record, referenced by Audit Events.
 
 ## Frozen Evaluation Snapshot
 
-The stored calculator result associated with an accepted Trade Record.
+The stored calculator result of a trade. It preserves what the calculator determined at the time, rather than recalculating later.
 
-The snapshot preserves what the calculator determined when the trade was accepted rather than silently recalculating the historical result later.
+## Revision
+
+One frozen evaluation of a trade. **Revision 0** is the member's submission, and each commissioner correction adds the next one. Earlier revisions are never overwritten.
+
+## Review Status
+
+Where a trade stands in review:
+
+- **Unreviewed:** waiting for the commissioner.
+- **Reviewed:** checked, possibly after a correction.
+- **Reversed:** removed from Trade History, with a reason.
+
+## Corrected
+
+The Trade History badge for a reviewed trade whose values the commissioner fixed. The original submission can still be viewed.
+
+## Pre-league
+
+A trade logged before league mode (v1.x), moved into the main league at the v2.0 launch.
 
 ## Trade History
 
-The public read-only view of active accepted Trade Records, newest first.
+The read-only view of the entered league's active trades, newest first, with status badges.
 
-## Logical Deletion
+## Commissioner
 
-Removing a Trade Record from public Trade History while preserving the original record, its Trade Number, and its frozen evaluation.
+The person who reviews a league's trades. Each league has its own commissioner password.
 
-## Admin
+## Commissioner Session
 
-The password-protected maintenance area for Active Trades, Delete Trade, and the Audit Log.
+The temporary signed authorization created after the commissioner password is entered. It lasts 30 minutes, works only for that league, and ends with **Sign out**, a page reload or leaving the league.
 
-## Administrative Session
+## Lockout
 
-The temporary signed authorization created after successful administrator-password entry. It expires after 30 minutes and ends immediately with **Lock Admin** or a page reload.
+After 5 wrong commissioner passwords within 15 minutes, sign-in for that league is refused for 15 minutes. The site owner can clear a lockout by resetting the password.
 
-## Administrator Name
+## Review Queue
 
-A required free-form name entered when deleting a Trade Record.
+The commissioner's list of Unreviewed trades, oldest first, with flags: not FAIR, human to human, or a possible duplicate.
 
-Under the shared-password model, Administrator Name is self-reported rather than authenticated identity.
+## Mark Reviewed / Correct / Reverse
 
-## Deletion Reason
+The three commissioner actions:
 
-An optional explanation recorded when an administrator deletes a Trade Record.
+- **Mark reviewed** sets Reviewed, with an optional comment.
+- **Correct** edits the trade in the calculator and adds a revision (reason required).
+- **Reverse** removes the trade from Trade History (reason required). Nothing is erased.
+
+## Correction Mode
+
+The calculator state used to correct a trade. A bar shows **Save correction** and **Cancel**, and the Submit button is hidden.
+
+## Commissioner Name
+
+The name the commissioner enters, recorded with every action. It is self-reported, not authenticated identity.
+
+## Site Owner
+
+The person who manages leagues, teams and commissioner passwords, using one-line SQL functions in the Supabase dashboard (the owner toolkit).
 
 ## Audit Record
 
-The retained administrative record created when a protected historical action occurs.
+The retained record created for every review action, owner change and history move.
 
 ## Audit Event ID
 
@@ -340,17 +391,27 @@ A stable unique identifier assigned to an Audit Record.
 
 ## Audit Log
 
-The protected, read-only Admin view of Audit Records.
+The Commissioner area's read-only view of the league's Audit Records.
+
+## Logical Deletion
+
+Removing a trade from Trade History while preserving the record, its Trade Number and its evaluation. Reversing a trade is a logical deletion.
 
 ## `TRADE_DELETED`
 
-The Audit action recorded when an administrator successfully deletes an accepted Trade Record.
+The Audit action recorded by the v1.x Admin's Delete Trade. It's kept in history; v2.0 uses `TRADE_REVERSED`.
 
-## Atomic Deletion
+## Admin (retired)
 
-The integrity requirement that Trade deletion and required Audit creation succeed together.
+The v1.4.0–v1.5.0 password-protected maintenance area with one shared password. It was replaced in v2.0 by the per-league Commissioner area.
 
-If the Audit Record cannot be retained, the Trade Record should remain active.
+## Atomic Operation
+
+The integrity requirement that a change and its Audit Record succeed together. If the Audit Record can't be retained, nothing changes.
+
+## Snallabot Export
+
+League data (teams, rosters, standings) sent from the league's Madden franchise by the Snallabot Discord bot to the calculator's backend. League teams are loaded from it.
 
 ---
 
@@ -365,7 +426,8 @@ Examples include:
 - v1.2.0
 - v1.3.0
 - v1.4.0
-- v1.5.0 (current)
+- v1.5.0
+- v2.0 (current)
 
 A Web Release may change application functionality without changing the valuation Ruleset.
 
@@ -411,7 +473,7 @@ The planned normalization layer intended to keep future league integration from 
 
 The planned future normalized historical record of completed league transactions.
 
-Web Release v1.4.0 Trade History is intended as an early architectural foundation, not the completed League Transaction Ledger.
+Web Release v2.0 league Trade History is a step toward it, not the completed League Transaction Ledger (planned for Web v4.0).
 
 ## League Context
 
@@ -462,6 +524,7 @@ Archived material should remain separate from active development.
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v2.0]]
 - [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]
 - [[Architecture]]

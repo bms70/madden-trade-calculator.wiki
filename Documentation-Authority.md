@@ -49,12 +49,13 @@ Current application entry point:
 Application source (repository root):
 
 - `valuation.js` — governed Ruleset v4.4 valuation implementation
-- `calculator-ui.js` — calculator behavior and the accepted-trade snapshot
-- `trade-history.js` — Trade History
-- `admin.js` — Admin interface
+- `league-mode.js` — Practice / League switch and league submission
+- `calculator-ui.js` — calculator behavior and the trade snapshot
+- `trade-history.js` — league Trade History
+- `commissioner.js` — Commissioner area
 - `theme.js` and `styles.css` — appearance
 - `storage.js` and `supabase-config.js` — browser-to-backend integration
-- `supabase/` — protected backend functions and database migrations
+- `supabase/` — backend functions and database migrations, including the site-owner toolkit
 
 The implementation is expected to conform to the active canonical Ruleset.
 
@@ -296,7 +297,7 @@ This allows application features, user experience, storage, administration, and 
 
 Current production documentation identifies:
 
-**Web Release:** v1.5.0  
+**Web Release:** v2.0  
 **Ruleset:** v4.4
 
 The canonical Ruleset v4.4 specification remains the current valuation authority until a future governed Ruleset is formally approved and released.
@@ -310,6 +311,7 @@ The canonical Ruleset v4.4 specification remains the current valuation authority
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v2.0]]
 - [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]
 - [[Architecture]]

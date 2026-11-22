@@ -2,7 +2,7 @@
 
 The Madden League Trade Calculator evaluates Player and Draft Pick packages using the current governed Ruleset.
 
-**Current Web Release:** v1.5.0  
+**Current Web Release:** v2.0  
 **Current Ruleset:** v4.4
 
 ## Open the Calculator
@@ -16,10 +16,19 @@ The application has five tabs:
 - **Calculator** — build and evaluate a trade
 - **How to Use** — the in-app version of this guide
 - **Rules** — the Ruleset v4.4 member guide
-- **Trade History** — accepted trades that have been logged
-- **Admin** — password-protected maintenance
+- **Trade History** — your league's logged trades
+- **Commissioner** — the league commissioner's review area
 
-The header also has a **Dark mode / Light mode** toggle and a **Clear trade** button.
+The header also has a **Dark mode / Light mode** toggle and a **Clear trade** button. Above the calculator is the **Practice / League** switch.
+
+---
+
+## Practice or League
+
+- **Practice** (the default) is for trying trades. Nothing is saved, and there's no submit button.
+- **League** is for real trades. Type your league's name and select **Enter**; ask your commissioner for the name. Case and spacing don't matter. Then choose **Your team** (left side) and the **Other team** (right side). Human-run teams are marked.
+
+Once both teams are chosen, the headings, the verdict line and Trade Analysis show the team names. Your browser remembers the league; **Leave league** forgets it.
 
 ---
 
@@ -30,7 +39,7 @@ The header also has a **Dark mode / Light mode** toggle and a **Clear trade** bu
 3. Complete the fields for that asset.
 4. Review the Adjusted Values and the verdict.
 5. Expand **Trade Analysis** when you want the explanation.
-6. If the trade is actually accepted, select **Accept & Log Trade**.
+6. In League mode, once the trade is agreed, select **Submit to league**.
 
 ---
 
@@ -209,57 +218,54 @@ See [[Ruleset Overview]] for the full explanation.
 
 ---
 
-## Accept & Log Trade
+## Submit to League
 
-Use **Accept & Log Trade** only after the trade has **actually been accepted** in the league.
+Use **Submit to league** once a trade has been **agreed** in the league.
 
-- The button is available once both sides have value.
-- Selecting it opens a confirmation: **"Log this trade as accepted?"** Select **Accept & Log** to save it, or **Cancel** to back out. Nothing is saved until you confirm.
-- If you change the trade while the confirmation is open, it closes, so you always confirm the trade you're looking at.
-- When it succeeds, the status line shows the new Trade Number, for example *"Trade #12 accepted and logged."*
-- Any verdict can be logged, including UNFAIR and LEAGUE-BREAKING. Logging records that the trade happened; it does not change the verdict.
-- The button stays disabled until the trade changes, so the same trade can't be logged twice by accident.
+1. Switch to **League**, enter your league, and choose both teams. Your team is always on the left.
+2. Build the trade and check the verdict.
+3. Select **Submit to league**, enter **your name** (remembered next time) and an optional **note**, then select **Submit**.
 
-Calculating a trade without logging it does not create any record.
+- The trade is logged right away as **Unreviewed**, and the status line shows its number, for example *"Logged as trade #12, Unreviewed."*
+- Any verdict can be submitted. A trade that isn't FAIR gets a warning in the form and is flagged for the commissioner. Submitting doesn't change the verdict.
+- The same trade between the same two teams can't be submitted twice in a row by accident.
 
-If a trade is logged by mistake, an administrator can remove it from Trade History (see [Admin](#admin)).
+Practice mode never saves anything.
 
 ---
 
 ## Trade History
 
-Open the **Trade History** tab to see accepted trades, newest first.
+Open **Trade History** (in League mode) to see your league's trades, newest first.
 
-Each entry shows:
+Each entry shows the trade number, date, who submitted it, the verdict and Fairness score, what each team received, and its **status**:
 
-- Trade Number
-- Date and time accepted
-- Verdict
-- What each team received
-- The Web Release and Ruleset used
+- **Unreviewed:** waiting for the commissioner.
+- **Reviewed:** checked by the commissioner.
+- **Corrected:** the commissioner fixed the values. Select **View Trade**, then **Show original submission** to see what was first submitted and the reason for the change.
+- **Pre-league:** logged before league mode.
 
-Select **View Trade** to open the full record, including every asset's inputs and value, Raw and Adjusted Values, Adjusted Gap, evaluation path, protection tier, Required Target, FAIR Maximum, all Trade Intelligence reads, and the Suggested Correction.
+Select **View Trade** for the full record: every asset's inputs and value, Raw and Adjusted Values, Adjusted Gap, evaluation path, protection tier, Required Target, FAIR Maximum, all Trade Intelligence reads, and the Suggested Correction.
 
-Historical records are **frozen**. They show what the calculator decided when the trade was accepted, and they do not change if the calculator or Ruleset changes later.
-
-Trade History is read-only. Nobody can edit a logged trade from this tab.
+Records are **frozen**: they show what the calculator decided at the time, and they don't change if the calculator or Ruleset changes later. Trade History is read-only. Reversed trades aren't listed.
 
 ---
 
-## Admin
+## Commissioner
 
-The **Admin** tab is for league administrators only.
+The **Commissioner** tab is for each league's commissioner. It needs League mode and that league's commissioner password.
 
-1. Enter the shared administrator password and select **Unlock Admin**.
-2. The session lasts **30 minutes**. The expiration time is shown at the top.
-3. **Active Trades** lists every trade currently in Trade History.
-4. To remove a trade, select **Delete Trade**, enter your **Administrator Name** (required) and an optional **Deletion Reason**, then select **Confirm Delete**.
-5. The **Audit Log** shows every deletion, with the Administrator Name and reason entered.
-6. Select **Lock Admin** when finished. Reloading the page also locks Admin.
+1. Enter the password and select **Sign in**. The session lasts **30 minutes** and only works for this league. After 5 wrong passwords, sign-in is blocked for 15 minutes.
+2. Enter **your name** at the top. It's recorded with every action.
+3. The **Review queue** lists Unreviewed trades, oldest first. Flags point out what to check: a verdict that isn't FAIR, a trade between two human teams, or a possible duplicate.
+4. For each trade:
+   - **Mark reviewed**, with an optional comment.
+   - **Correct:** opens the trade in the calculator. Fix the assets (the verdict re-runs), enter a reason, and select **Save correction**. The original submission is kept.
+   - **Reverse**, with a reason: removes the trade from Trade History. Nothing is erased; it stays in the audit log.
+5. **All trades** lists every trade, so reviewed trades can still be corrected or reversed. The **Audit log** shows every action.
+6. Select **Sign out** when finished. Reloading the page also signs out.
 
-Deleting a trade hides it from public Trade History, but the original record and its Trade Number are kept, and the deletion is recorded in the Audit Log. Trade Numbers are never reused.
-
-Administrator Name is self-reported. It is not verified identity.
+The name entered is self-reported, not verified identity. Leagues, teams and commissioner passwords are managed by the site owner.
 
 ---
 
@@ -282,5 +288,6 @@ Calculations use full internal precision. Displayed values are rounded for reada
 - [[Home]]
 - [[Ruleset Overview]]
 - [[Glossary]]
+- [[Web Release v2.0]]
 - [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]

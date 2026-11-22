@@ -2,7 +2,7 @@
 
 **Future Ruleset:** v5.0  
 **Current Production Ruleset:** v4.4  
-**Status:** Phase 0 (baseline freeze) in review; Phase 1 planning complete (November 2026)
+**Status:** Phases 0 and 1 complete. Phase 2 league mode shipped as **Web v2.0** (November 22, 2026); league imports (Web v3.0) are next
 
 Ruleset v5.0 is the long-term program for turning the Madden League Trade Calculator from a standalone trade evaluator into a league-aware system, backed by league data and evidence-based valuation research.
 
@@ -24,24 +24,25 @@ Ruleset v5.0 and **Web Release v5.0 ship together**. The web releases along the 
 
 | Release | What it brings |
 |---|---|
-| **Web v2.0** | **League mode:** enter your league's name, build a trade between real league teams, and submit it to the Commissioner for review |
+| **Web v2.0** | **Released.** League mode: enter your league's name, build a trade between real league teams, and submit it to the Commissioner for review |
+| Web v2.1 | Commissioner team editing on screen |
 | **Web v3.0** | **League imports:** the Commissioner imports rosters from the league's Madden franchise |
 | Web v3.x | **Pick from real rosters:** choose a player to fill in his details automatically |
 | **Web v4.0** | **League trade ledger:** a complete, searchable record of approved league trades |
 | Web v4.x | **League context:** extra information shown beside the verdict, plus testing of the v5 candidate against v4.4 |
 | **Web v5.0 + Ruleset v5.0** | Approved, evidence-backed valuation changes become official |
 
-**Numbering:** major releases (v2.0, v3.0, v4.0) change how data is stored or add a new way of using the site. Minor releases (such as v2.1) add features on top. Fixes are recorded as maintenance. Web Releases use two-part numbers. The current release keeps its name, v1.5.0.
+**Numbering:** major releases (v2.0, v3.0, v4.0) change how data is stored or add a new way of using the site. Minor releases (such as v2.1) add features on top. Fixes are recorded as maintenance. Web Releases use two-part numbers. v1.5.0 kept its three-part name.
 
 ---
 
-# How League Mode Will Work
+# How League Mode Works (Web v2.0)
 
-- **Practice mode stays.** The calculator you use today stays open to everyone, unchanged. It doesn't log anything.
-- **League mode is new.** Enter your league's name, pick your team and the team you're trading with (CPU or human), and build the trade.
-- **You can always edit every field.** Once imports arrive, choosing a player fills in his details, but every field stays editable. If an import is ever wrong or out of date, fix the value and carry on.
-- **The Commissioner reviews every league trade.** A submitted trade is logged right away and marked **Unreviewed** until the Commissioner checks it. The Commissioner can mark it reviewed, correct a value, or reverse the trade. Changes to imported values and trades with an unfair verdict are highlighted for review.
-- **Commissioner tools stay protected.** Each league's Admin area is protected for its Commissioner.
+- **Practice mode stays.** The calculator stays open to everyone. It doesn't log anything.
+- **League mode.** Enter your league's name, pick your team and the team you're trading with (CPU or human), and build the trade.
+- **You can always edit every field.** Once imports arrive (Web v3.0), choosing a player fills in his details, but every field stays editable. If an import is ever wrong or out of date, fix the value and carry on.
+- **The Commissioner reviews every league trade.** A submitted trade is logged right away and marked **Unreviewed** until the Commissioner checks it. The Commissioner can mark it reviewed, correct a value, or reverse the trade. Trades with a verdict that isn't FAIR, trades between two human teams and possible duplicates are flagged; once imports arrive, changed imported values will be too.
+- **Commissioner tools are protected.** Each league's Commissioner area has its own password.
 - **Only the Commissioner imports league data.**
 
 ---
@@ -71,9 +72,9 @@ The exact posture rules are governed and are not published here, just like the o
 
 | Phase | Focus | Release |
 |---|---|---|
-| **0** | Freeze the v4.4 baseline so v5 work can't touch the live calculator *(in review)* | — |
-| **1** | League data foundation, data source, access rules *(planning complete)* | — |
-| **2** | League mode, then league imports | Web v2.0, v3.0 |
+| **0** | Freeze the v4.4 baseline so v5 work can't touch the live calculator *(done)* | — |
+| **1** | League data foundation, data source, access rules *(done)* | — |
+| **2** | League mode *(shipped as Web v2.0)*, then league imports | Web v2.0, v3.0 |
 | **3** | League-aware calculator: pick real teams, players, and owned picks | Web v3.x |
 | **4** | League trade ledger | Web v4.0 |
 | **5** | League context beside the verdict (including the posture FYI) | Web v4.x |
@@ -122,6 +123,7 @@ The earlier `.docx` roadmap and roadmap graphic in `docs/roadmap/` are kept for 
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v2.0]]
 - [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]
 - [[Architecture]]
