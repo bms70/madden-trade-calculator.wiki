@@ -10,9 +10,34 @@ A Ruleset version changes the governed trade-evaluation framework.
 
 ## Current Production Baseline
 
+### Web Release v2.1 | Ruleset v4.4
+
+**Status:** Current production baseline (released November 24, 2026)  
+**Release theme:** Commissioner team editing  
+**Ruleset impact:** None.
+
+#### Highlights
+
+- A **Teams** panel in the Commissioner tab. It starts collapsed ("32 teams, 6 human") and opens to division cards with one line per team.
+- Set each team to **Human or CPU** and give it an **owner label**, which only commissioners see. Changes save automatically.
+- Changes reach the team pickers and the review queue's human-to-human flag right away, and are recorded in the audit log as **Team updated**.
+- Trades can no longer be logged from the old v1.5.0 page.
+- Scripts and styles carry a version tag, so browsers load the new files after an update.
+
+#### Validation
+
+- 8 automated suites, all PASS (Ruleset regression 64 / 64). `valuation.js` unchanged.
+- Live launch check: **COMPLETE** (release-owner sign-off).
+
+Full details: [[Web Release v2.1]], `docs/releases/RELEASE_NOTES_v2.1.md` and `docs/validation/VALIDATION_v2.1.md`.
+
+---
+
+## Previous Releases
+
 ### Web Release v2.0 | Ruleset v4.4
 
-**Status:** Current production baseline (released November 22, 2026)  
+**Status:** Previous release (released November 22, 2026)  
 **Release theme:** League mode  
 **Ruleset impact:** None. Every value and verdict is calculated exactly as in v1.5.0.
 
@@ -33,10 +58,6 @@ A Ruleset version changes the governed trade-evaluation framework.
 - Live launch and smoke test: **COMPLETE** (release-owner sign-off).
 
 Full details: [[Web Release v2.0]], `docs/releases/RELEASE_NOTES_v2.0.md` and `docs/validation/VALIDATION_v2.0.md`.
-
----
-
-## Previous Releases
 
 ### Web Release v1.5.0 | Ruleset v4.4
 
@@ -167,18 +188,18 @@ These releases were planned in November 2026. **Ruleset v4.4 stays the valuation
 | Release | Ruleset | Planned theme |
 |---|---|---|
 | **Web v2.0** | v4.4 | **Released November 22, 2026.** League mode: enter your league's name, build a trade between real league teams, and submit it for Commissioner review. Each league gets a protected Commissioner area. |
-| Web v2.1 | v4.4 | **Commissioner team editing** on screen (human / CPU, owner). |
+| **Web v2.1** | v4.4 | **Released November 24, 2026.** Commissioner team editing on screen (human / CPU, owner label). |
 | **Web v3.0** | v4.4 | **League imports.** The Commissioner imports rosters from the league's Madden franchise through Snallabot. The Commissioner also maintains draft-pick ownership. |
 | Web v3.x | v4.4 | **Pick from real rosters.** Choosing a player fills in his details. Every field stays editable. |
 | **Web v4.0** | v4.4 | **League trade ledger.** A searchable record of approved league trades. |
 | Web v4.x | v4.4 | **League context.** Extra information beside the verdict, including a team-situation (trade posture) FYI. The v5 candidate is also tested alongside v4.4. |
-| **Web v5.0** | **v5.0** | **Ruleset v5.0.** Approved, evidence-backed valuation changes become official. |
+| **Web v5.0** | **v5.0** | **Ruleset v5.0.** Approved, evidence-backed valuation changes become official. Also planned: each box shows what that team **gives** (headings User Team / CPU Team, or the team names), a display change only. |
 
 Plans can change. Release notes for each version are published when it ships.
 
 ### Ruleset v5.0
 
-Ruleset v5.0 is future development and is separate from Web Release v2.0. It ships together with **Web Release v5.0**.
+Ruleset v5.0 is future development and is separate from Web Release v2.1. It ships together with **Web Release v5.0**.
 
 The roadmap covers league integration, a trade ledger, league context, historical calibration, shadow testing, and finally an evidence-backed Ruleset.
 
@@ -203,7 +224,8 @@ Examples:
 - v1.4.0
 - v1.5.0
 - v2.0
-- planned: v2.1, v3.0, v4.0, v5.0
+- v2.1
+- planned: v3.0, v4.0, v5.0
 
 From November 2026, Web Releases use **two-part numbers** (v2.0, not v2.0.0). v1.5.0 keeps its name.
 

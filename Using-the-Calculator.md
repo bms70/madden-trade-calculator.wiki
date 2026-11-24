@@ -2,7 +2,7 @@
 
 The Madden League Trade Calculator evaluates Player and Draft Pick packages using the current governed Ruleset.
 
-**Current Web Release:** v2.0  
+**Current Web Release:** v2.1  
 **Current Ruleset:** v4.4
 
 ## Open the Calculator
@@ -263,9 +263,20 @@ The **Commissioner** tab is for each league's commissioner. It needs League mode
    - **Correct:** opens the trade in the calculator. Fix the assets (the verdict re-runs), enter a reason, and select **Save correction**. The original submission is kept.
    - **Reverse**, with a reason: removes the trade from Trade History. Nothing is erased; it stays in the audit log.
 5. **All trades** lists every trade, so reviewed trades can still be corrected or reversed. The **Audit log** shows every action.
+
+### Teams (Web v2.1)
+
+The **Teams** panel sits above the Review queue and starts collapsed, showing how many teams are human (for example *"32 teams, 6 human"*). Click it to open.
+
+- Teams are grouped by division, one line each: abbreviation, **Human / CPU**, and an **owner label**. Hover over the abbreviation to see the full team name.
+- **Changes save automatically.** Human / CPU saves as soon as you change it. The owner label saves when you leave the box or press Enter. Your name at the top is required.
+- Each change appears in the team pickers right away, updates the human-to-human flags in the review queue, and is recorded in the audit log as **Team updated**.
+- Owner labels are only visible in the Commissioner area.
+
+The site owner can also reload teams from Snallabot. That overwrites these settings with Snallabot's, so the site owner will tell you when it happens.
 6. Select **Sign out** when finished. Reloading the page also signs out.
 
-The name entered is self-reported, not verified identity. Leagues, teams and commissioner passwords are managed by the site owner.
+The name entered is self-reported, not verified identity. Leagues and commissioner passwords are managed by the site owner.
 
 ---
 
@@ -288,6 +299,7 @@ Calculations use full internal precision. Displayed values are rounded for reada
 - [[Home]]
 - [[Ruleset Overview]]
 - [[Glossary]]
+- [[Web Release v2.1]]
 - [[Web Release v2.0]]
 - [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]

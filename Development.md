@@ -8,10 +8,10 @@ The goal is to keep application development traceable while preserving the disti
 
 ## Current Baseline
 
-**Web Release:** v2.0  
+**Web Release:** v2.1  
 **Ruleset:** v4.4
 
-Web Release v2.0 (League mode) is released (see [[Web Release v2.0]]). It changed the site, the database and the trade snapshot, but not valuation: `valuation.js` is still the frozen v4.4 baseline. The production baseline should remain stable while new development is underway.
+Web Release v2.1 (Commissioner team editing) is released (see [[Web Release v2.1]]), on top of v2.0 League mode ([[Web Release v2.0]]). It changed the site, the database and the trade snapshot, but not valuation: `valuation.js` is still the frozen v4.4 baseline. The production baseline should remain stable while new development is underway.
 
 ---
 
@@ -21,9 +21,9 @@ Web Release v2.0 (League mode) is released (see [[Web Release v2.0]]). It change
 - The v4.4 baseline is frozen and tagged `ruleset-v4.4-baseline`.
 - The data specs are complete, and Snallabot sends the league's exports to the calculator's backend.
 
-**Next:**
-- A maintenance update about a week after launch stops accepting trades from the old v1.5.0 page.
-- After that comes **Web v2.1** (Commissioner team editing on screen) and **Web v3.0** (league imports).
+**Web v2.1 shipped on November 24, 2026:** Commissioner team editing. It also stopped accepting trades from the old v1.5.0 page.
+
+**Next:** **Web v3.0**, league imports from the stored Snallabot exports.
 
 Open v1.5.0 follow-up: desktop Excel recalculation sign-off for the v4.4 reference workbook (LibreOffice parity is 16 / 16 PASS).
 
@@ -34,7 +34,7 @@ The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 | Release | Theme |
 |---|---|
 | **v2.0** | **Released.** League mode: enter the league name, submit trades for Commissioner review, protected Commissioner area for each league |
-| v2.1 | Commissioner team editing on screen |
+| **v2.1** | **Released.** Commissioner team editing on screen |
 | **v3.0** | League imports through Snallabot; Commissioner-maintained draft-pick ownership |
 | v3.x | Pick real players to fill in their details; every field stays editable |
 | **v4.0** | League trade ledger |
@@ -118,6 +118,14 @@ Dependencies are tracked using GitHub issue relationships such as:
 This helps keep foundational work ahead of features that depend on it.
 
 ---
+
+## Completed v2.1 Workstreams
+
+- Database: `commissioner_league_teams` and `commissioner_update_team` (service role, audited `TEAM_UPDATED`)
+- Edge Function `commissioner-teams` (LIST / UPDATE, league-bound session)
+- Commissioner Teams panel: collapsible, division cards, auto-save
+- `accept-trade` accepts v2.0 and v2.1 and refuses v1.5.0
+- Version tags (`?v=`) on scripts and styles. **Bump the tag with every Web Release.**
 
 ## Completed v2.0 Workstreams
 
@@ -217,9 +225,9 @@ It loads `valuation.js` unchanged and must report every check as PASS.
 
 Web v2.0 adds:
 
-- `node tests/web-v2.0-league-mode.test.js`: the page scripts in a fake DOM, including the snapshot check against the baseline.
-- `node --experimental-strip-types tests/web-v2.0-functions.test.mjs`: Edge Function logic.
-- Three Python database suites (`tests/web-v2.0-db.test.py`, `tests/web-v2.0-owner-toolkit.test.py`, `tests/snallabot-import-db.test.py`). They run against a scratch Postgres, never the live project.
+- `node tests/web-league-mode.test.js`: the page scripts in a fake DOM, including the snapshot check against the baseline.
+- `node --experimental-strip-types tests/web-functions.test.mjs`: Edge Function logic.
+- Four Python database suites (`tests/web-v2.0-db.test.py`, `tests/web-v2.0-owner-toolkit.test.py`, `tests/web-v2.1-teams.test.py`, `tests/snallabot-import-db.test.py`). They run against a scratch Postgres, never the live project.
 
 Release-level validation should confirm that unchanged Ruleset behavior remains unchanged.
 
@@ -303,6 +311,7 @@ Before a Web Release is considered complete:
 - [[Using the Calculator]]
 - [[Ruleset Overview]]
 - [[Releases]]
+- [[Web Release v2.1]]
 - [[Web Release v2.0]]
 - [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]

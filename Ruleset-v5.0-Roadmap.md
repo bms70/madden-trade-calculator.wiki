@@ -25,12 +25,12 @@ Ruleset v5.0 and **Web Release v5.0 ship together**. The web releases along the 
 | Release | What it brings |
 |---|---|
 | **Web v2.0** | **Released.** League mode: enter your league's name, build a trade between real league teams, and submit it to the Commissioner for review |
-| Web v2.1 | Commissioner team editing on screen |
+| **Web v2.1** | **Released.** Commissioner team editing on screen |
 | **Web v3.0** | **League imports:** the Commissioner imports rosters from the league's Madden franchise |
 | Web v3.x | **Pick from real rosters:** choose a player to fill in his details automatically |
 | **Web v4.0** | **League trade ledger:** a complete, searchable record of approved league trades |
 | Web v4.x | **League context:** extra information shown beside the verdict, plus testing of the v5 candidate against v4.4 |
-| **Web v5.0 + Ruleset v5.0** | Approved, evidence-backed valuation changes become official |
+| **Web v5.0 + Ruleset v5.0** | Approved, evidence-backed valuation changes become official. Also planned: the trade boxes show what each team **gives** (display only) |
 
 **Numbering:** major releases (v2.0, v3.0, v4.0) change how data is stored or add a new way of using the site. Minor releases (such as v2.1) add features on top. Fixes are recorded as maintenance. Web Releases use two-part numbers. v1.5.0 kept its three-part name.
 
@@ -123,6 +123,7 @@ The earlier `.docx` roadmap and roadmap graphic in `docs/roadmap/` are kept for 
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v2.1]]
 - [[Web Release v2.0]]
 - [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]

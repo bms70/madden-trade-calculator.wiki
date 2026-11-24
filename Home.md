@@ -4,7 +4,7 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 
 ## Current Release
 
-**Web Release:** v2.0 (League mode)  
+**Web Release:** v2.1 (Commissioner team editing)  
 **Ruleset:** v4.4
 
 ## Project Documentation
@@ -23,8 +23,11 @@ Current, previous, and planned Web Releases, Ruleset mappings, major changes, an
 ### [[Development]]
 GitHub workflow, current development targets, testing, release governance, and repository organization.
 
+### [[Web Release v2.1]]
+The current release: the Commissioner tab can set each team to Human or CPU and give it an owner label.
+
 ### [[Web Release v2.0]]
-The current release: League mode. Enter your league by name, submit trades between real league teams, and each league's Commissioner reviews them. Practice mode stays for trying trades.
+League mode. Enter your league by name, submit trades between real league teams, and each league's Commissioner reviews them. Practice mode stays for trying trades.
 
 ### [[Web Release v1.5.0]]
 The previous release: Ruleset v4.4 with revalued Draft Picks, smoother player value curves, tighter verdicts, and the Fairness Score.

@@ -281,7 +281,15 @@ The name shown for side B in Practice mode (**CPU Team Receives**), and the side
 
 ## Human Team / CPU Team (league)
 
-A league team is **USER** (human-run) or **CPU**, taken from the league's Snallabot export. A trade between two human teams is flagged for the commissioner.
+A league team is **USER** (human-run) or **CPU**. It is first taken from the league's Snallabot export, and the commissioner can change it in the Teams panel (v2.1). A trade between two human teams is flagged for the commissioner.
+
+## Owner Label
+
+A short note naming who runs a team (for example a gamertag), set by the commissioner in the Teams panel. Only visible in the Commissioner area.
+
+## Teams Panel
+
+The Commissioner area's collapsible list of the league's teams, grouped by division, where each team's Human / CPU setting and owner label are edited. Changes save automatically (v2.1).
 
 ## Submit to League
 
@@ -427,7 +435,8 @@ Examples include:
 - v1.3.0
 - v1.4.0
 - v1.5.0
-- v2.0 (current)
+- v2.0
+- v2.1 (current)
 
 A Web Release may change application functionality without changing the valuation Ruleset.
 

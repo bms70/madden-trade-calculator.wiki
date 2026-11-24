@@ -297,7 +297,7 @@ This allows application features, user experience, storage, administration, and 
 
 Current production documentation identifies:
 
-**Web Release:** v2.0  
+**Web Release:** v2.1  
 **Ruleset:** v4.4
 
 The canonical Ruleset v4.4 specification remains the current valuation authority until a future governed Ruleset is formally approved and released.
@@ -311,6 +311,7 @@ The canonical Ruleset v4.4 specification remains the current valuation authority
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v2.1]]
 - [[Web Release v2.0]]
 - [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]

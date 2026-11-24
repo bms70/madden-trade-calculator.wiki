@@ -1,7 +1,7 @@
 # Web Release v2.0
 
 **Ruleset:** v4.4 (unchanged)  
-**Status:** Current production (released November 22, 2026)  
+**Status:** Previous release (released November 22, 2026; followed by [[Web Release v2.1]] on November 24, 2026)  
 **Release theme:** League mode  
 **Ruleset impact:** None. Every value and verdict is calculated exactly as in [[Web Release v1.5.0]].
 
