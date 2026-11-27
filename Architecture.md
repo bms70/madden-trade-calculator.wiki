@@ -12,7 +12,7 @@ The primary design principle is:
 
 The current production baseline is:
 
-**Web Release:** v3.1  
+**Web Release:** v4.0  
 **Ruleset:** v4.4
 
 The web application is a responsive single-page application hosted on GitHub Pages. It is backed by Supabase (PostgreSQL and Edge Functions) for league data, trade records and protected operations.
@@ -26,7 +26,8 @@ The production application provides:
 - **Submit to league,** logging the trade as Unreviewed.
 - **League Trade History,** with review-status badges and frozen evaluations.
 - **Draft-pick ownership (v3.0):** each Draft Pick in League mode names the pick being traded ("Whose pick"), and submitted trades move picks to their new teams.
-- **A Commissioner area per league,** with a review queue, Mark reviewed / Correct / Reverse, team editing (v2.1), draft picks and export review (v3.0), and an audit log.
+- **League context FYI (v4.0):** each team's Win-now / Bubble / Rebuilding posture from the current export, with warnings, saved with each submission. Information only.
+- **A Commissioner area per league,** with a review queue, Mark reviewed / Correct / Reverse, team editing (v2.1), draft picks and export review (v3.0), league activity (v4.0), and an audit log.
 - **Light and Dark mode.**
 
 Ruleset v4.4 is the authority for trade valuation and verdict behavior.
@@ -182,6 +183,7 @@ Each league's **Commissioner** area is separate from normal calculator use and r
 - **Teams (v2.1):** set each team to USER (human) or CPU and give it an owner label. Changes save automatically and are audited as `TEAM_UPDATED`, with before and after values. The team pickers and human-to-human flags follow at once. Owner labels never reach the public team list.
 - **Draft picks (v3.0):** who owns each pick (7 rounds, current draft and the next two). Move a pick by hand (audited `PICK_OWNERSHIP_CHANGED`), and **Draft complete** to roll the years forward (`DRAFT_COMPLETED`).
 - **Exports (v3.0):** the newest Snallabot exports with their health; **Mark current** (`SNAPSHOT_MARKED_CURRENT`).
+- **League activity (v4.0):** moves between exports that no submitted trade explains, involving a human team; **Mark handled** with a note (`ROSTER_MOVE_HANDLED`). Traded players not linked to a Madden player, or not seen in game; **Link** (`TRADE_PLAYER_LINKED`). A posture warning is also a queue flag.
 - **Audit log:** every action in the league.
 
 The commissioner's name is self-reported audit metadata, not verified identity.
@@ -235,7 +237,7 @@ The persistence layer provides:
 
 - The browser can't read the trade tables directly. It reads through functions that need the **league name**: league lookup, the team list, league trade history and trade revisions.
 - **Submitting** goes through the `accept-trade` Edge Function. It validates the snapshot and league fields, then logs the trade, revision 0 and its assets in one database operation.
-- **Commissioner sign-in, session checks, review actions, team editing, draft picks, exports and the audit log** go through `commissioner-login`, `commissioner-session-check`, `review-trade`, `commissioner-teams` (v2.1), `commissioner-picks` and `commissioner-snapshots` (v3.0), and `commissioner-audit-log`.
+- **Commissioner sign-in, session checks, review actions, team editing, draft picks, exports and the audit log** go through `commissioner-login`, `commissioner-session-check`, `review-trade`, `commissioner-teams` (v2.1), `commissioner-picks` and `commissioner-snapshots` (v3.0), `commissioner-activity` (v4.0), and `commissioner-audit-log`.
 - **Pick choices** for the trade form come from a league-name read function, like the team list.
 - **Snallabot** sends exports to the `snallabot-import` function, authorized by a secret in its URL.
 - **Multi-row writes** (submit, review, correct, reverse) each run inside a single database function, so they succeed or fail together. From v3.0 that includes checking and moving the trade's draft picks: a refused pick leaves no trade behind.
@@ -258,6 +260,7 @@ Every review action, every owner change and every pre-league move creates a reta
 
 **Actions:**
 - **Review:** `TRADE_REVIEWED`, `TRADE_CORRECTED`, `TRADE_REVERSED`.
+- **Commissioner league data:** `PICK_OWNERSHIP_CHANGED`, `DRAFT_COMPLETED`, `SNAPSHOT_MARKED_CURRENT` (v3.0); `ROSTER_MOVE_HANDLED`, `TRADE_PLAYER_LINKED` (v4.0).
 - **Owner changes:** `LEAGUE_CREATED`, `LEAGUE_RENAMED`, `LEAGUE_STATUS_CHANGED`, `COMMISSIONER_PASSWORD_SET`, `IMPORT_SECRET_ROTATED`, `TEAM_UPDATED`.
 - **History move:** `PRE_LEAGUE_MIGRATION`.
 - **Kept from v1.x:** `TRADE_DELETED`, for deletions made with the old Admin.
@@ -353,14 +356,17 @@ Added commissioner team editing: the Commissioner Teams panel, the `commissioner
 
 Added draft-pick ownership and snapshot review: `draft_picks` and `pick_moves`, pick checks and moves inside submit and review, the "Whose pick" field, the `commissioner-picks` and `commissioner-snapshots` functions, and the Draft picks and Exports panels. The trade snapshot (`web_release` v3.0) adds `pick_id` to each asset.
 
-## Current Production: Web Release v3.1
+## Web Release v3.1
 
 Draft picks are entered by Timing, Round and the actual Pick number (current draft) or Early / Mid / Late (future). The calculator builds the same Ruleset v4.4 pick label from those answers, so valuation is unchanged; the trade snapshot (`web_release` v3.1) adds `pick_number`.
 
+## Current Production: Web Release v4.0
+
+Added the League context FYI and League activity: `trades.posture` (the posture shown, saved outside the frozen evaluation), `roster_move_reviews`, the `league_posture_inputs` read, the commissioner activity functions, and the `commissioner-activity` Edge Function. The trade snapshot (`web_release` v4.0) is otherwise unchanged; the submission adds `posture`.
+
 ## Future Development
 
-- **Web v3.x:** pick players from real rosters, filled in from the league's Snallabot exports.
-- **Web v4.0:** the league trade ledger.
+- **Web v4.x:** possibly picking players from real rosters, and more league context.
 - **Web v5.0:** ships with Ruleset v5.0.
 
 See [[Ruleset v5.0 Roadmap]].
@@ -390,6 +396,7 @@ Those artifacts remain version-controlled in the repository.
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v4.0]]
 - [[Web Release v3.1]]
 - [[Web Release v3.0]]
 - [[Web Release v2.1]]

@@ -2,7 +2,7 @@
 
 The Madden League Trade Calculator evaluates Player and Draft Pick packages using the current governed Ruleset.
 
-**Current Web Release:** v3.1  
+**Current Web Release:** v4.0  
 **Current Ruleset:** v4.4
 
 ## Open the Calculator
@@ -117,6 +117,19 @@ If your league tracks draft picks, a Draft Pick in League mode also has **Whose 
 - It lists the picks the **giving team** owns for that round and year: **own** for its own pick, or **via KC** for a pick it got from another team.
 - If only one fits, it's chosen for you. If the team owns none, the field says so.
 - **Submit to league** waits until every pick is chosen.
+
+---
+
+## League Context (FYI, Web v4.0)
+
+In League mode, once both teams are chosen, a **League context (FYI)** box appears below the trade.
+
+- Each team gets a label from its record: **Win-now** (.600 or better), **Bubble**, or **Rebuilding** (.400 or worse). A tie counts as half a win.
+- The strength (*too early*, *slight*, *moderate*, *strong*) grows the further the record is from .500 and as the season goes on: nothing in weeks 1–3, full strength by week 9.
+- A human team gets a warning if it's **Win-now but giving up players for draft picks**, or **Rebuilding but taking on veterans** (29 or older) while giving up picks or young players.
+- Records come from the league's current export. If it's behind, type the right W-L-T, or the week, into the box.
+
+It's **information only**: it never changes a value or the verdict. What the box shows is saved with your submission.
 
 ---
 
@@ -238,6 +251,7 @@ Use **Submit to league** once a trade has been **agreed** in the league.
 - Any verdict can be submitted. A trade that isn't FAIR gets a warning in the form and is flagged for the commissioner. Submitting doesn't change the verdict.
 - The same trade between the same two teams can't be submitted twice in a row by accident.
 - **Draft picks in the trade move to their new teams** as soon as it's logged. If the commissioner reverses the trade, they move back.
+- The **League context** shown is saved with the trade (Web v4.0).
 
 Practice mode never saves anything.
 
@@ -254,7 +268,7 @@ Each entry shows the trade number, date, who submitted it, the verdict and Fairn
 - **Corrected:** the commissioner fixed the values. Select **View Trade**, then **Show original submission** to see what was first submitted and the reason for the change.
 - **Pre-league:** logged before league mode.
 
-Select **View Trade** for the full record: every asset's inputs and value, Raw and Adjusted Values, Adjusted Gap, evaluation path, protection tier, Required Target, FAIR Maximum, all Trade Intelligence reads, and the Suggested Correction.
+Select **View Trade** for the full record: every asset's inputs and value, Raw and Adjusted Values, Adjusted Gap, evaluation path, protection tier, Required Target, FAIR Maximum, all Trade Intelligence reads, the Suggested Correction, and (from Web v4.0) the League context at submission.
 
 Records are **frozen**: they show what the calculator decided at the time, and they don't change if the calculator or Ruleset changes later. Trade History is read-only. Reversed trades aren't listed.
 
@@ -266,12 +280,24 @@ The **Commissioner** tab is for each league's commissioner. It needs League mode
 
 1. Enter the password and select **Sign in**. The session lasts **30 minutes** and only works for this league. After 5 wrong passwords, sign-in is blocked for 15 minutes.
 2. Enter **your name** at the top. It's recorded with every action.
-3. The **Review queue** lists Unreviewed trades, oldest first. Flags point out what to check: a verdict that isn't FAIR, a trade between two human teams, or a possible duplicate.
+3. The **Review queue** lists Unreviewed trades, oldest first. Flags point out what to check: a verdict that isn't FAIR, a trade between two human teams, a possible duplicate, or a League context warning (Web v4.0).
 4. For each trade:
    - **Mark reviewed**, with an optional comment.
    - **Correct:** opens the trade in the calculator. Fix the assets (the verdict re-runs), enter a reason, and select **Save correction**. The original submission is kept.
    - **Reverse**, with a reason: removes the trade from Trade History. Nothing is erased; it stays in the audit log.
 5. **All trades** lists every trade, so reviewed trades can still be corrected or reversed. The **Audit log** shows every action.
+6. Select **Sign out** when finished. Reloading the page also signs out.
+
+The name entered is self-reported, not verified identity. Leagues and commissioner passwords are managed by the site owner.
+
+### League activity (Web v4.0)
+
+The **League activity** panel compares the newest exports, for example *"2 to check"*.
+
+- **Needs a look:** a player who changed teams with no submitted trade, involving a human team. Get the trade submitted, or add an optional note and select **Mark handled**. Handled moves are listed under **Handled**, with **Undo**.
+- **Trades to check:** a traded player the site couldn't match to a Madden player, or who never showed up on the new team. Select **Choose player**, pick the right one from both teams' players, then **Link**.
+- **Other moves** (collapsed): logged trades, CPU trades, signings, releases and practice-squad moves.
+- Each action needs your name and is recorded in the audit log.
 
 ### Teams (Web v2.1)
 
@@ -296,9 +322,6 @@ The **Draft picks** panel shows who owns each pick, for example *"current draft 
 ### Exports (Web v3.0)
 
 The **Exports** panel lists the newest Snallabot exports: season and week, when it arrived, rosters, players, free agents, and **Healthy** or what's wrong. Select **Mark current** on the export the league is on (audited).
-6. Select **Sign out** when finished. Reloading the page also signs out.
-
-The name entered is self-reported, not verified identity. Leagues and commissioner passwords are managed by the site owner.
 
 ---
 
@@ -321,6 +344,7 @@ Calculations use full internal precision. Displayed values are rounded for reada
 - [[Home]]
 - [[Ruleset Overview]]
 - [[Glossary]]
+- [[Web Release v4.0]]
 - [[Web Release v3.1]]
 - [[Web Release v3.0]]
 - [[Web Release v2.1]]

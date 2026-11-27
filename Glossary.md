@@ -510,13 +510,17 @@ The planned normalization layer intended to keep future league integration from 
 
 The planned future normalized historical record of completed league transactions.
 
-Web Release v2.0 league Trade History is a step toward it, not the completed League Transaction Ledger (planned for Web v4.0).
+It links each league trade to the real players in the Snallabot exports. Since Web v4.0 the commissioner's **League activity** panel shows moves it can't explain and players it couldn't link.
 
 ## League Context
 
-Future descriptive league-aware information such as roster, scarcity, Draft-capital, or historical-market context.
+Descriptive league-aware information shown beside the verdict. The first piece is the **trade posture FYI** (Web v4.0); roster, scarcity, Draft-capital or historical-market context may follow.
 
 League Context does not automatically change official valuation.
+
+## Trade Posture
+
+A team's situation from its record: **Win-now** (.600 or better), **Bubble**, or **Rebuilding** (.400 or worse), with a strength that grows from week 4 to full at week 9. Shown as an FYI in League mode since Web v4.0, with warnings for human teams selling while winning or buying veterans while rebuilding. It doesn't change values; Ruleset v5.0 may give it a governed effect.
 
 ## Historical Calibration
 

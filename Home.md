@@ -4,7 +4,7 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 
 ## Current Release
 
-**Web Release:** v3.1 (Simpler draft-pick entry)  
+**Web Release:** v4.0 (League activity and trade posture FYI)  
 **Ruleset:** v4.4
 
 ## Project Documentation
@@ -23,8 +23,11 @@ Current, previous, and planned Web Releases, Ruleset mappings, major changes, an
 ### [[Development]]
 GitHub workflow, current development targets, testing, release governance, and repository organization.
 
+### [[Web Release v4.0]]
+The current release: a League context (FYI) box shows each team's Win-now / Bubble / Rebuilding situation, with warnings, and the Commissioner tab adds League activity.
+
 ### [[Web Release v3.1]]
-The current release: add a Draft Pick by Timing, Round, and the actual Pick number (or Early / Mid / Late for future picks).
+Add a Draft Pick by Timing, Round, and the actual Pick number (or Early / Mid / Late for future picks).
 
 ### [[Web Release v3.0]]
 Draft picks follow trades. Choose **Whose pick** in League mode, and submitted trades move picks to their new teams. The Commissioner tab adds Draft picks and Exports.
@@ -42,7 +45,7 @@ The previous release: Ruleset v4.4 with revalued Draft Picks, smoother player va
 An earlier release: accepted-trade logging, Trade History, protected Admin and Audit Log, User Team / CPU Team terminology, Light/Dark mode, and release validation.
 
 ### [[Ruleset v5.0 Roadmap]]
-The plan from here to Ruleset v5.0 and Web v5.0: league mode (v2.0), draft-pick ownership (v3.0), picking real players (v3.x), the league trade ledger (v4.0), league context including team-situation (trade posture) information, historical calibration, and shadow testing before v5.0.
+The plan from here to Ruleset v5.0 and Web v5.0: league mode (v2.0), draft-pick ownership (v3.0), league activity and the trade posture FYI (v4.0), picking real players and more league context (v4.x), historical calibration, and shadow testing before v5.0.
 
 ### [[Architecture]]
 Technical design for the calculator, Trade Records, frozen historical evaluations, persistence, administration, Audit Records, and future league integration.

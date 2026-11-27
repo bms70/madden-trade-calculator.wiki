@@ -10,9 +10,32 @@ A Ruleset version changes the governed trade-evaluation framework.
 
 ## Current Production Baseline
 
-### Web Release v3.1 | Ruleset v4.4
+### Web Release v4.0 | Ruleset v4.4
 
 **Status:** Current production baseline (released November 27, 2026)  
+**Release theme:** League activity and trade posture FYI  
+**Ruleset impact:** None.
+
+#### Highlights
+
+- **League context (FYI)** in League mode: each team is **Win-now** (.600+), **Bubble** or **Rebuilding** (.400 or worse) from the current export's record, with a strength that builds from week 4 to full at week 9. Records and the week can be corrected.
+- Warnings when a human team **sells while winning** or **buys veterans while rebuilding**. Information only; saved with each submission, shown in Trade History, and flagged in the review queue.
+- Commissioner **League activity**: unlogged moves to check (Mark handled, with a note), traded players to link, and other moves.
+
+#### Validation
+
+- Automated suites all PASS (Ruleset regression 64 / 64, 37 new database checks). `valuation.js` unchanged.
+- Live launch check: **COMPLETE** (release-owner sign-off).
+
+Full details: [[Web Release v4.0]], `docs/releases/RELEASE_NOTES_v4.0.md` and `docs/validation/VALIDATION_v4.0.md`.
+
+---
+
+## Previous Releases
+
+### Web Release v3.1 | Ruleset v4.4
+
+**Status:** Previous release (released November 27, 2026)  
 **Release theme:** Simpler draft-pick entry  
 **Ruleset impact:** None.
 
@@ -30,8 +53,6 @@ A Ruleset version changes the governed trade-evaluation framework.
 Full details: [[Web Release v3.1]], `docs/releases/RELEASE_NOTES_v3.1.md` and `docs/validation/VALIDATION_v3.1.md`.
 
 ---
-
-## Previous Releases
 
 ### Web Release v3.0 | Ruleset v4.4
 
@@ -231,16 +252,15 @@ These releases were planned in November 2026. **Ruleset v4.4 stays the valuation
 | **Web v2.1** | v4.4 | **Released November 24, 2026.** Commissioner team editing on screen (human / CPU, owner label). |
 | **Web v3.0** | v4.4 | **Released November 27, 2026.** Draft-pick ownership: picks follow submitted trades ("Whose pick"); Commissioner Draft picks and Exports panels. |
 | **Web v3.1** | v4.4 | **Released November 27, 2026.** Draft picks entered by Timing, Round and Pick number (Early / Mid / Late for future picks). |
-| Web v3.x | v4.4 | **Pick from real rosters.** Choosing a player fills in his details from the league's Snallabot exports. Every field stays editable. |
-| **Web v4.0** | v4.4 | **League trade ledger.** A searchable record of approved league trades. |
-| Web v4.x | v4.4 | **League context.** Extra information beside the verdict, including a team-situation (trade posture) FYI. The v5 candidate is also tested alongside v4.4. |
+| **Web v4.0** | v4.4 | **Released November 27, 2026.** League context (FYI) with trade posture; Commissioner League activity (unlogged moves, trade player links). |
+| Web v4.x | v4.4 | **More league context and testing.** Possibly picking players from real rosters, plus other context beside the verdict. The v5 candidate is also tested alongside v4.4. |
 | **Web v5.0** | **v5.0** | **Ruleset v5.0.** Approved, evidence-backed valuation changes become official. Also planned: each box shows what that team **gives** (headings User Team / CPU Team, or the team names), a display change only. |
 
 Plans can change. Release notes for each version are published when it ships.
 
 ### Ruleset v5.0
 
-Ruleset v5.0 is future development and is separate from Web Release v3.1. It ships together with **Web Release v5.0**.
+Ruleset v5.0 is future development and is separate from Web Release v4.0. It ships together with **Web Release v5.0**.
 
 The roadmap covers league integration, a trade ledger, league context, historical calibration, shadow testing, and finally an evidence-backed Ruleset.
 
@@ -268,7 +288,8 @@ Examples:
 - v2.1
 - v3.0
 - v3.1
-- planned: v4.0, v5.0
+- v4.0
+- planned: v5.0
 
 From November 2026, Web Releases use **two-part numbers** (v2.0, not v2.0.0). v1.5.0 keeps its name.
 

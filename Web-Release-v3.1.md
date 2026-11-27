@@ -1,7 +1,7 @@
 # Web Release v3.1
 
 **Ruleset:** v4.4 (unchanged)  
-**Status:** Current production (released November 27, 2026)  
+**Status:** Previous release (released November 27, 2026). Current: [[Web Release v4.0]]  
 **Release theme:** Simpler draft-pick entry  
 **Ruleset impact:** None. Every value and verdict is calculated exactly as in [[Web Release v3.0]].
 

@@ -28,9 +28,8 @@ Ruleset v5.0 and **Web Release v5.0 ship together**. The web releases along the 
 | **Web v2.1** | **Released.** Commissioner team editing on screen |
 | **Web v3.0** | **Released.** Draft-pick ownership: picks follow submitted trades; Commissioner Draft picks and Exports |
 | **Web v3.1** | **Released.** Simpler draft-pick entry: Timing, Round, then Pick number or Early / Mid / Late |
-| Web v3.x | **Pick from real rosters:** choose a player to fill in his details from the league's exports |
-| **Web v4.0** | **League trade ledger:** a complete, searchable record of approved league trades |
-| Web v4.x | **League context:** extra information shown beside the verdict, plus testing of the v5 candidate against v4.4 |
+| **Web v4.0** | **Released.** League context (FYI) with each team's trade posture; Commissioner League activity |
+| Web v4.x | More league context (possibly picking real players), plus testing of the v5 candidate against v4.4 |
 | **Web v5.0 + Ruleset v5.0** | Approved, evidence-backed valuation changes become official. Also planned: the trade boxes show what each team **gives** (display only) |
 
 **Numbering:** major releases (v2.0, v3.0, v4.0) change how data is stored or add a new way of using the site. Minor releases (such as v2.1) add features on top. Fixes are recorded as maintenance. Web Releases use two-part numbers. v1.5.0 kept its three-part name.
@@ -65,9 +64,9 @@ Ruleset v5.0 is expected to consider **where each team stands**: contending, on 
 - A CPU team that's winning won't give up its starters as easily.
 - A human owner whose trade cuts against their team's situation, like selling off starters while undefeated, gets a warning, plus a small amount of protection built into the evaluation.
 
-**Before Ruleset v5.0**, posture appears only as **information next to the verdict (FYI)**. It doesn't change any official value or verdict until v5.0 is approved.
+**Before Ruleset v5.0**, posture appears only as **information next to the verdict (FYI)**. It doesn't change any official value or verdict until v5.0 is approved. **Since Web v4.0** the FYI is live (see [[Web Release v4.0]]), and the posture shown is saved with each trade as evidence for v5.0.
 
-The exact posture rules are governed and are not published here, just like the other combined formulas.
+How much posture will count in Ruleset v5.0 is governed and isn't published here, just like the other combined formulas.
 
 ---
 
@@ -79,8 +78,8 @@ The exact posture rules are governed and are not published here, just like the o
 | **1** | League data foundation, data source, access rules *(done)* | — |
 | **2** | League mode *(Web v2.0)*, draft-pick ownership and export review *(Web v3.0)* | Web v2.0, v3.0 |
 | **3** | League-aware calculator: pick real players (owned picks done in v3.0) | Web v3.x |
-| **4** | League trade ledger *(groundwork built behind the scenes; on-site screens later)* | Web v4.0 |
-| **5** | League context beside the verdict (including the posture FYI) | Web v4.x |
+| **4** | League trade ledger *(built; commissioner League activity in Web v4.0) (done)* | Web v4.0 |
+| **5** | League context beside the verdict *(posture FYI live in Web v4.0; more to come)* | Web v4.0, v4.x |
 | **6** | Historical calibration: find repeatable gaps in v4.4 using league history | Web v4.x (Commissioner tools) |
 | **7** | v5.0 model proposal: each candidate change is kept, retuned, added, or rejected, based on evidence | — |
 | **8** | Shadow mode: the v5 candidate runs alongside v4.4 without changing official results | Web v4.x |

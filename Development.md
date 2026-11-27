@@ -8,10 +8,10 @@ The goal is to keep application development traceable while preserving the disti
 
 ## Current Baseline
 
-**Web Release:** v3.1  
+**Web Release:** v4.0  
 **Ruleset:** v4.4
 
-Web Release v3.0 (draft-pick ownership and snapshot review) is released (see [[Web Release v3.0]]), on top of v2.1 and v2.0 League mode. It changed the site, the database and the trade snapshot, but not valuation: `valuation.js` is still the frozen v4.4 baseline. The production baseline should remain stable while new development is underway.
+Web Release v4.0 (league activity and the trade posture FYI) is released (see [[Web Release v4.0]]), on top of v3.x draft picks and v2.x League mode. Each changed the site, the database and the trade snapshot, but not valuation: `valuation.js` is still the frozen v4.4 baseline. The production baseline should remain stable while new development is underway.
 
 ---
 
@@ -27,9 +27,11 @@ Web Release v3.0 (draft-pick ownership and snapshot review) is released (see [[W
 
 **Web v3.1 shipped on November 27, 2026:** draft picks entered by Timing, Round and Pick number (Early / Mid / Late for future picks), with values unchanged.
 
-**Behind the scenes (no release):** every Snallabot export is saved as player, free-agent and standings history; league trades form a ledger linked to real players; roster moves between exports flag unlogged trades. The site owner reads these with SQL commands.
+**Web v4.0 shipped on November 27, 2026:** the League context (FYI) box with trade posture, saved with each submission, and the Commissioner League activity panel.
 
-**Next:** picking real players from the exports (Web v3.x) is on hold; v5.0 evidence builds with each export.
+**Behind the scenes:** every Snallabot export is saved as player, free-agent and standings history; league trades form a ledger linked to real players. Since v4.0 the commissioner sees unlogged moves and unlinked players on screen.
+
+**Next:** Ruleset v5.0 work (historical calibration, the candidate model, shadow testing). Picking real players from the exports is on hold; v5.0 evidence, including the stored postures, builds with each export.
 
 Open v1.5.0 follow-up: desktop Excel recalculation sign-off for the v4.4 reference workbook (LibreOffice parity is 16 / 16 PASS).
 
@@ -43,9 +45,8 @@ The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 | **v2.1** | **Released.** Commissioner team editing on screen |
 | **v3.0** | **Released.** Draft-pick ownership (picks follow trades) and Commissioner export review |
 | **v3.1** | **Released.** Simpler draft-pick entry |
-| v3.x | Pick real players to fill in their details; every field stays editable |
-| **v4.0** | League trade ledger |
-| v4.x | League context (including the trade-posture FYI), calibration tools, shadow testing |
+| **v4.0** | **Released.** League context (trade posture FYI) and Commissioner League activity |
+| v4.x | Possibly picking real players, more league context, calibration tools, shadow testing |
 | **v5.0** | Ships with Ruleset v5.0 |
 
 The earlier "simple login system" idea is settled. Members won't have logins: they reach a league by typing its name. Each league's Commissioner area is protected separately, and only the Commissioner imports league data.
@@ -125,6 +126,13 @@ Dependencies are tracked using GitHub issue relationships such as:
 This helps keep foundational work ahead of features that depend on it.
 
 ---
+
+## Completed v4.0 Workstreams
+
+- Database: `trades.posture`, `roster_move_reviews`, `league_posture_inputs`, `submit_league_trade` with the posture, commissioner roster-move, handled, ledger-issue, candidate and link functions
+- Edge Function `commissioner-activity`; `accept-trade` validates and stores the posture
+- League context (FYI) box, posture in Trade History, queue flag; Commissioner League activity panel
+- Snapshot `web_release` v4.0; `accept-trade` accepts v3.1 and v4.0 (v3.1 to be removed after launch)
 
 ## Completed v3.1 Workstreams
 
@@ -331,6 +339,7 @@ Before a Web Release is considered complete:
 - [[Using the Calculator]]
 - [[Ruleset Overview]]
 - [[Releases]]
+- [[Web Release v4.0]]
 - [[Web Release v3.1]]
 - [[Web Release v3.0]]
 - [[Web Release v2.1]]
