@@ -4,7 +4,7 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 
 ## Current Release
 
-**Web Release:** v3.0 (Draft-pick ownership and snapshot review)  
+**Web Release:** v3.1 (Simpler draft-pick entry)  
 **Ruleset:** v4.4
 
 ## Project Documentation
@@ -23,8 +23,11 @@ Current, previous, and planned Web Releases, Ruleset mappings, major changes, an
 ### [[Development]]
 GitHub workflow, current development targets, testing, release governance, and repository organization.
 
+### [[Web Release v3.1]]
+The current release: add a Draft Pick by Timing, Round, and the actual Pick number (or Early / Mid / Late for future picks).
+
 ### [[Web Release v3.0]]
-The current release: draft picks follow trades. Choose **Whose pick** in League mode, and submitted trades move picks to their new teams. The Commissioner tab adds Draft picks and Exports.
+Draft picks follow trades. Choose **Whose pick** in League mode, and submitted trades move picks to their new teams. The Commissioner tab adds Draft picks and Exports.
 
 ### [[Web Release v2.1]]
 The Commissioner tab can set each team to Human or CPU and give it an owner label.

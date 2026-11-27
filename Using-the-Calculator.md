@@ -2,7 +2,7 @@
 
 The Madden League Trade Calculator evaluates Player and Draft Pick packages using the current governed Ruleset.
 
-**Current Web Release:** v3.0  
+**Current Web Release:** v3.1  
 **Current Ruleset:** v4.4
 
 ## Open the Calculator
@@ -100,15 +100,15 @@ QB, EDGE, CB, WR, OT, DT, TE, S, LB, HB, IOL, FB, K, P
 
 ## Adding a Draft Pick
 
-Set **Asset type** to **Draft Pick**, then choose:
+Set **Asset type** to **Draft Pick**, then answer in order:
 
-- **Pick** — an exact current pick (1.01 through 1.32, Early/Mid/Late 2nd and 3rd, 4th through 7th) or a future first-round projection (Future Early, Mid, Late, or Unknown 1st)
-- **Timing** — the list only shows timings that fit the pick:
-  - Exact slots 1.01–1.32 are this year's picks: **Current draft** only
-  - Future 1sts: **Next year** or **Two years away**
-  - Rounds 2–7: Current draft, Next year, or Two years away
-
-Changing the pick corrects the timing automatically.
+1. **Timing:** Current draft, Next year, or Two years away.
+2. **Round:** 1 to 7.
+3. **Current draft:** choose the **Pick number** (1–32), the actual pick as Madden shows it. The card shows it as, for example, **Pick 2.14**.
+   - 1st round: valued at that exact slot.
+   - 2nd and 3rd round: picks 1–10 count as **Early**, 11–21 **Mid**, 22–32 **Late**.
+   - Rounds 4–7: one value per round.
+4. **Next year or Two years away:** choose where the pick is **Projected**, Early, Mid or Late. The 1st round also has **Unknown**, for when nobody can tell how that team will do. Rounds 4–7 need only the round.
 
 ### Whose pick (League mode, Web v3.0)
 
@@ -127,7 +127,7 @@ If your league tracks draft picks, a Draft Pick in League mode also has **Whose 
 | Years in league | Neutral — no early-career boost. Not Year 0. |
 | Years left | Neutral contract control (treated as 1 year) |
 | Either role | No role adjustment |
-| Draft timing | Current draft (Next year for a Future 1st) |
+| New Draft Pick | Current draft, Round 1, Pick 1 (change Timing, Round and Pick number as needed) |
 | Cap hit | Treated as **$0M** |
 
 > **Tip:** a blank cap hit counts as the cheapest possible contract, which raises the Player's value. Enter the real cap hit when you know it.
@@ -321,6 +321,7 @@ Calculations use full internal precision. Displayed values are rounded for reada
 - [[Home]]
 - [[Ruleset Overview]]
 - [[Glossary]]
+- [[Web Release v3.1]]
 - [[Web Release v3.0]]
 - [[Web Release v2.1]]
 - [[Web Release v2.0]]

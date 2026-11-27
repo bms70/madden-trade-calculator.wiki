@@ -160,6 +160,14 @@ Ruleset v4.4 uses a smooth yearly discount:
 
 Exact first-round slots (1.01–1.32) are Current draft only. Future 1sts are Next year or Two years away.
 
+## Pick Number
+
+The actual pick in the current draft (1–32), entered as Madden shows it (Web v3.1). Shown with its round, for example **Pick 2.14**. A 1st-round pick is valued at that slot; a 2nd or 3rd-round pick counts as Early (1–10), Mid (11–21) or Late (22–32).
+
+## Projected (Early / Mid / Late)
+
+How a future pick (Next year or Two years away) is entered: where that team's pick is expected to land. The 1st round also has **Unknown**. Rounds 4–7 have one value, so they need only the round (Web v3.1).
+
 ## Whose Pick
 
 The League-mode field (Web v3.0) that names which actual pick is being traded: one of the giving team's picks for that round and year, shown as **own** or **via** the team it came from. When a trade is submitted, the chosen picks move to their new teams.

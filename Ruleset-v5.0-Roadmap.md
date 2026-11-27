@@ -27,6 +27,7 @@ Ruleset v5.0 and **Web Release v5.0 ship together**. The web releases along the 
 | **Web v2.0** | **Released.** League mode: enter your league's name, build a trade between real league teams, and submit it to the Commissioner for review |
 | **Web v2.1** | **Released.** Commissioner team editing on screen |
 | **Web v3.0** | **Released.** Draft-pick ownership: picks follow submitted trades; Commissioner Draft picks and Exports |
+| **Web v3.1** | **Released.** Simpler draft-pick entry: Timing, Round, then Pick number or Early / Mid / Late |
 | Web v3.x | **Pick from real rosters:** choose a player to fill in his details from the league's exports |
 | **Web v4.0** | **League trade ledger:** a complete, searchable record of approved league trades |
 | Web v4.x | **League context:** extra information shown beside the verdict, plus testing of the v5 candidate against v4.4 |
@@ -85,7 +86,7 @@ The exact posture rules are governed and are not published here, just like the o
 | **8** | Shadow mode: the v5 candidate runs alongside v4.4 without changing official results | Web v4.x |
 | **9** | Ruleset v5.0 and Web v5.0 release | Web v5.0 |
 
-Candidate changes being considered for v5.0 include trade posture, a value for long snappers, durability, position-specific aging, development trajectory, and cap efficiency. Every candidate has to earn its place with evidence. None of them loosen the protection on premium assets such as elite young QBs, young stars, rookies, and high firsts.
+Candidate changes being considered for v5.0 include trade posture, a value for every 2nd and 3rd-round pick (instead of Early / Mid / Late), a value for long snappers, durability, position-specific aging, development trajectory, and cap efficiency. Every candidate has to earn its place with evidence. None of them loosen the protection on premium assets such as elite young QBs, young stars, rookies, and high firsts.
 
 ---
 

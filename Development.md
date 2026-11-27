@@ -8,7 +8,7 @@ The goal is to keep application development traceable while preserving the disti
 
 ## Current Baseline
 
-**Web Release:** v3.0  
+**Web Release:** v3.1  
 **Ruleset:** v4.4
 
 Web Release v3.0 (draft-pick ownership and snapshot review) is released (see [[Web Release v3.0]]), on top of v2.1 and v2.0 League mode. It changed the site, the database and the trade snapshot, but not valuation: `valuation.js` is still the frozen v4.4 baseline. The production baseline should remain stable while new development is underway.
@@ -25,6 +25,8 @@ Web Release v3.0 (draft-pick ownership and snapshot review) is released (see [[W
 
 **Web v3.0 shipped on November 27, 2026:** draft-pick ownership (picks move with submitted trades, "Whose pick") and Commissioner Draft picks and Exports panels.
 
+**Web v3.1 shipped on November 27, 2026:** draft picks entered by Timing, Round and Pick number (Early / Mid / Late for future picks), with values unchanged.
+
 **Behind the scenes (no release):** every Snallabot export is saved as player, free-agent and standings history; league trades form a ledger linked to real players; roster moves between exports flag unlogged trades. The site owner reads these with SQL commands.
 
 **Next:** picking real players from the exports (Web v3.x) is on hold; v5.0 evidence builds with each export.
@@ -40,6 +42,7 @@ The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 | **v2.0** | **Released.** League mode: enter the league name, submit trades for Commissioner review, protected Commissioner area for each league |
 | **v2.1** | **Released.** Commissioner team editing on screen |
 | **v3.0** | **Released.** Draft-pick ownership (picks follow trades) and Commissioner export review |
+| **v3.1** | **Released.** Simpler draft-pick entry |
 | v3.x | Pick real players to fill in their details; every field stays editable |
 | **v4.0** | League trade ledger |
 | v4.x | League context (including the trade-posture FYI), calibration tools, shadow testing |
@@ -122,6 +125,12 @@ Dependencies are tracked using GitHub issue relationships such as:
 This helps keep foundational work ahead of features that depend on it.
 
 ---
+
+## Completed v3.1 Workstreams
+
+- Pick entry: Timing → Round → Pick number (current) or Early / Mid / Late (future), built onto the v4.4 pick labels
+- Snapshot `web_release` v3.1 with `pick_number`; "Pick 2.14" in the calculator and Trade History
+- `accept-trade` and `review-trade` accept v3.1
 
 ## Completed v3.0 Workstreams
 
@@ -322,6 +331,7 @@ Before a Web Release is considered complete:
 - [[Using the Calculator]]
 - [[Ruleset Overview]]
 - [[Releases]]
+- [[Web Release v3.1]]
 - [[Web Release v3.0]]
 - [[Web Release v2.1]]
 - [[Web Release v2.0]]

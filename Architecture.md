@@ -12,7 +12,7 @@ The primary design principle is:
 
 The current production baseline is:
 
-**Web Release:** v3.0  
+**Web Release:** v3.1  
 **Ruleset:** v4.4
 
 The web application is a responsive single-page application hosted on GitHub Pages. It is backed by Supabase (PostgreSQL and Edge Functions) for league data, trade records and protected operations.
@@ -349,9 +349,13 @@ Practice mode stopped logging. Existing trades moved into the main league as Pre
 
 Added commissioner team editing: the Commissioner Teams panel, the `commissioner-teams` function, and two service-role database functions. `accept-trade` stopped accepting v1.5.0, and version tags were added to scripts and styles.
 
-## Current Production: Web Release v3.0
+## Web Release v3.0
 
 Added draft-pick ownership and snapshot review: `draft_picks` and `pick_moves`, pick checks and moves inside submit and review, the "Whose pick" field, the `commissioner-picks` and `commissioner-snapshots` functions, and the Draft picks and Exports panels. The trade snapshot (`web_release` v3.0) adds `pick_id` to each asset.
+
+## Current Production: Web Release v3.1
+
+Draft picks are entered by Timing, Round and the actual Pick number (current draft) or Early / Mid / Late (future). The calculator builds the same Ruleset v4.4 pick label from those answers, so valuation is unchanged; the trade snapshot (`web_release` v3.1) adds `pick_number`.
 
 ## Future Development
 
@@ -386,6 +390,7 @@ Those artifacts remain version-controlled in the repository.
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v3.1]]
 - [[Web Release v3.0]]
 - [[Web Release v2.1]]
 - [[Web Release v2.0]]
