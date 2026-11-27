@@ -12,7 +12,7 @@ The primary design principle is:
 
 The current production baseline is:
 
-**Web Release:** v2.1  
+**Web Release:** v3.0  
 **Ruleset:** v4.4
 
 The web application is a responsive single-page application hosted on GitHub Pages. It is backed by Supabase (PostgreSQL and Edge Functions) for league data, trade records and protected operations.
@@ -25,7 +25,8 @@ The production application provides:
 - **Results:** trade evaluation, Fairness Score, Trade Intelligence and Suggested Correction.
 - **Submit to league,** logging the trade as Unreviewed.
 - **League Trade History,** with review-status badges and frozen evaluations.
-- **A Commissioner area per league,** with a review queue, Mark reviewed / Correct / Reverse, team editing (v2.1) and an audit log.
+- **Draft-pick ownership (v3.0):** each Draft Pick in League mode names the pick being traded ("Whose pick"), and submitted trades move picks to their new teams.
+- **A Commissioner area per league,** with a review queue, Mark reviewed / Correct / Reverse, team editing (v2.1), draft picks and export review (v3.0), and an audit log.
 - **Light and Dark mode.**
 
 Ruleset v4.4 is the authority for trade valuation and verdict behavior.
@@ -38,10 +39,10 @@ Ruleset v4.4 is the authority for trade valuation and verdict behavior.
 | `styles.css` | Styling, responsive layout, Light/Dark palettes, league bar, badges, Commissioner area |
 | `theme.js` | Light/Dark preference restore and apply |
 | `valuation.js` | Governed Ruleset v4.4 valuation engine (frozen at the `ruleset-v4.4-baseline` tag) |
-| `league-mode.js` | Practice / League switch, league bar, team pickers, display-only team names, league submission |
+| `league-mode.js` | Practice / League switch, league bar, team pickers, display-only team names, league submission, pick choices ("Whose pick") |
 | `calculator-ui.js` | Calculator state, rendering, Trade Intelligence, the trade snapshot, duplicate protection, Submit to league |
 | `trade-history.js` | The entered league's read-only Trade History, badges, original submissions |
-| `commissioner.js` | Commissioner sign-in, review queue, review actions, correction mode, Teams panel, audit log |
+| `commissioner.js` | Commissioner sign-in, review queue, review actions, correction mode, Teams, Draft picks and Exports panels, audit log |
 | `storage.js` | Browser-to-backend integration (`MaddenStorage`) |
 | `supabase-config.js` | Public Supabase browser configuration |
 | `supabase/` | Database migrations and Edge Functions |
@@ -179,6 +180,8 @@ Each league's **Commissioner** area is separate from normal calculator use and r
 - **Reverse:** a required reason sets REVERSED and logically removes the trade. Nothing is erased.
 - **All trades:** every active trade, so reviewed trades can still be corrected or reversed.
 - **Teams (v2.1):** set each team to USER (human) or CPU and give it an owner label. Changes save automatically and are audited as `TEAM_UPDATED`, with before and after values. The team pickers and human-to-human flags follow at once. Owner labels never reach the public team list.
+- **Draft picks (v3.0):** who owns each pick (7 rounds, current draft and the next two). Move a pick by hand (audited `PICK_OWNERSHIP_CHANGED`), and **Draft complete** to roll the years forward (`DRAFT_COMPLETED`).
+- **Exports (v3.0):** the newest Snallabot exports with their health; **Mark current** (`SNAPSHOT_MARKED_CURRENT`).
 - **Audit log:** every action in the league.
 
 The commissioner's name is self-reported audit metadata, not verified identity.
@@ -209,6 +212,7 @@ Only the site owner manages leagues. There is no owner screen on the website. Th
 - Create, rename or archive a league
 - Rotate the Snallabot import secret
 - Move trades without a league into a league as **Pre-league**
+- Set up draft-pick tracking, apply picks from trades logged before it, and set a pick's owner
 
 These functions can only be run from the dashboard. The website and the Edge Functions are refused. Every owner change is recorded in the league's audit log as **site owner**.
 
@@ -223,16 +227,18 @@ The persistence layer provides:
 - Trade UUIDs and identity-generated Trade Numbers
 - Revisions per trade, and normalized assets per revision
 - League and team tables, and commissioner login attempts
-- Raw Snallabot export snapshots, with the full bodies of the newest five kept
+- Raw Snallabot export snapshots, with the full bodies of the newest five kept, plus player, free-agent and standings history from every export
+- Draft picks and every pick move (trade, reversal, correction, commissioner, site owner)
 - Logical removal through `deleted_at`, so Trade Numbers are never reused
 
 ## Access Model
 
 - The browser can't read the trade tables directly. It reads through functions that need the **league name**: league lookup, the team list, league trade history and trade revisions.
 - **Submitting** goes through the `accept-trade` Edge Function. It validates the snapshot and league fields, then logs the trade, revision 0 and its assets in one database operation.
-- **Commissioner sign-in, session checks, review actions, team editing and the audit log** go through `commissioner-login`, `commissioner-session-check`, `review-trade`, `commissioner-teams` (v2.1) and `commissioner-audit-log`.
+- **Commissioner sign-in, session checks, review actions, team editing, draft picks, exports and the audit log** go through `commissioner-login`, `commissioner-session-check`, `review-trade`, `commissioner-teams` (v2.1), `commissioner-picks` and `commissioner-snapshots` (v3.0), and `commissioner-audit-log`.
+- **Pick choices** for the trade form come from a league-name read function, like the team list.
 - **Snallabot** sends exports to the `snallabot-import` function, authorized by a secret in its URL.
-- **Multi-row writes** (submit, review, correct, reverse) each run inside a single database function, so they succeed or fail together.
+- **Multi-row writes** (submit, review, correct, reverse) each run inside a single database function, so they succeed or fail together. From v3.0 that includes checking and moving the trade's draft picks: a refused pick leaves no trade behind.
 
 Migrations and functions are version-controlled under `supabase/`.
 
@@ -339,13 +345,17 @@ Added League mode:
 
 Practice mode stopped logging. Existing trades moved into the main league as Pre-league.
 
-## Current Production: Web Release v2.1
+## Web Release v2.1
 
 Added commissioner team editing: the Commissioner Teams panel, the `commissioner-teams` function, and two service-role database functions. `accept-trade` stopped accepting v1.5.0, and version tags were added to scripts and styles.
 
+## Current Production: Web Release v3.0
+
+Added draft-pick ownership and snapshot review: `draft_picks` and `pick_moves`, pick checks and moves inside submit and review, the "Whose pick" field, the `commissioner-picks` and `commissioner-snapshots` functions, and the Draft picks and Exports panels. The trade snapshot (`web_release` v3.0) adds `pick_id` to each asset.
+
 ## Future Development
 
-- **Web v3.0:** league imports normalized from the stored Snallabot snapshots, so players can be picked from real rosters.
+- **Web v3.x:** pick players from real rosters, filled in from the league's Snallabot exports.
 - **Web v4.0:** the league trade ledger.
 - **Web v5.0:** ships with Ruleset v5.0.
 
@@ -376,6 +386,7 @@ Those artifacts remain version-controlled in the repository.
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v3.0]]
 - [[Web Release v2.1]]
 - [[Web Release v2.0]]
 - [[Web Release v1.5.0]]

@@ -8,10 +8,10 @@ The goal is to keep application development traceable while preserving the disti
 
 ## Current Baseline
 
-**Web Release:** v2.1  
+**Web Release:** v3.0  
 **Ruleset:** v4.4
 
-Web Release v2.1 (Commissioner team editing) is released (see [[Web Release v2.1]]), on top of v2.0 League mode ([[Web Release v2.0]]). It changed the site, the database and the trade snapshot, but not valuation: `valuation.js` is still the frozen v4.4 baseline. The production baseline should remain stable while new development is underway.
+Web Release v3.0 (draft-pick ownership and snapshot review) is released (see [[Web Release v3.0]]), on top of v2.1 and v2.0 League mode. It changed the site, the database and the trade snapshot, but not valuation: `valuation.js` is still the frozen v4.4 baseline. The production baseline should remain stable while new development is underway.
 
 ---
 
@@ -23,7 +23,11 @@ Web Release v2.1 (Commissioner team editing) is released (see [[Web Release v2.1
 
 **Web v2.1 shipped on November 24, 2026:** Commissioner team editing. It also stopped accepting trades from the old v1.5.0 page.
 
-**Next:** **Web v3.0**, league imports from the stored Snallabot exports.
+**Web v3.0 shipped on November 27, 2026:** draft-pick ownership (picks move with submitted trades, "Whose pick") and Commissioner Draft picks and Exports panels.
+
+**Behind the scenes (no release):** every Snallabot export is saved as player, free-agent and standings history; league trades form a ledger linked to real players; roster moves between exports flag unlogged trades. The site owner reads these with SQL commands.
+
+**Next:** picking real players from the exports (Web v3.x) is on hold; v5.0 evidence builds with each export.
 
 Open v1.5.0 follow-up: desktop Excel recalculation sign-off for the v4.4 reference workbook (LibreOffice parity is 16 / 16 PASS).
 
@@ -35,7 +39,7 @@ The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 |---|---|
 | **v2.0** | **Released.** League mode: enter the league name, submit trades for Commissioner review, protected Commissioner area for each league |
 | **v2.1** | **Released.** Commissioner team editing on screen |
-| **v3.0** | League imports through Snallabot; Commissioner-maintained draft-pick ownership |
+| **v3.0** | **Released.** Draft-pick ownership (picks follow trades) and Commissioner export review |
 | v3.x | Pick real players to fill in their details; every field stays editable |
 | **v4.0** | League trade ledger |
 | v4.x | League context (including the trade-posture FYI), calibration tools, shadow testing |
@@ -118,6 +122,13 @@ Dependencies are tracked using GitHub issue relationships such as:
 This helps keep foundational work ahead of features that depend on it.
 
 ---
+
+## Completed v3.0 Workstreams
+
+- Database: `draft_picks`, `pick_moves`, `trade_assets.pick_id`; pick checks and moves inside `submit_league_trade` and `review_league_trade`; `league_pick_choices`; commissioner and owner pick and export functions
+- Edge Functions `commissioner-picks` and `commissioner-snapshots`
+- "Whose pick" in League mode; Commissioner Draft picks and Exports panels
+- Snapshot `web_release` v3.0 with `pick_id`; `accept-trade` accepts v2.0, v2.1 and v3.0 (v2.x to be removed after launch)
 
 ## Completed v2.1 Workstreams
 
@@ -227,7 +238,7 @@ Web v2.0 adds:
 
 - `node tests/web-league-mode.test.js`: the page scripts in a fake DOM, including the snapshot check against the baseline.
 - `node --experimental-strip-types tests/web-functions.test.mjs`: Edge Function logic.
-- Four Python database suites (`tests/web-v2.0-db.test.py`, `tests/web-v2.0-owner-toolkit.test.py`, `tests/web-v2.1-teams.test.py`, `tests/snallabot-import-db.test.py`). They run against a scratch Postgres, never the live project.
+- Python database suites (`tests/web-v2.0-db.test.py`, `tests/web-v2.0-owner-toolkit.test.py`, `tests/web-v2.1-teams.test.py`, `tests/web-v3.0-picks-db.test.py`, `tests/snallabot-import-db.test.py`, plus the import history, ledger, team ID and free-agent suites). They run against a scratch Postgres, never the live project.
 
 Release-level validation should confirm that unchanged Ruleset behavior remains unchanged.
 
@@ -311,6 +322,7 @@ Before a Web Release is considered complete:
 - [[Using the Calculator]]
 - [[Ruleset Overview]]
 - [[Releases]]
+- [[Web Release v3.0]]
 - [[Web Release v2.1]]
 - [[Web Release v2.0]]
 - [[Web Release v1.5.0]]

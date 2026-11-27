@@ -160,6 +160,18 @@ Ruleset v4.4 uses a smooth yearly discount:
 
 Exact first-round slots (1.01–1.32) are Current draft only. Future 1sts are Next year or Two years away.
 
+## Whose Pick
+
+The League-mode field (Web v3.0) that names which actual pick is being traded: one of the giving team's picks for that round and year, shown as **own** or **via** the team it came from. When a trade is submitted, the chosen picks move to their new teams.
+
+## Current Draft Year
+
+The next draft the league will hold (for example 2028 during the 2027 season). **Current draft** timing means this year's picks; **Next year** and **Two years away** are the two after it. The commissioner moves it forward with **Draft complete**.
+
+## Draft Complete
+
+The Commissioner action (Web v3.0) used after the draft: the used picks are retired, next year becomes the current draft, and a new year of picks is added, each team owning its own.
+
 ## Draft-Only Trade
 
 A trade containing Draft Picks without Players.
@@ -290,6 +302,14 @@ A short note naming who runs a team (for example a gamertag), set by the commiss
 ## Teams Panel
 
 The Commissioner area's collapsible list of the league's teams, grouped by division, where each team's Human / CPU setting and owner label are edited. Changes save automatically (v2.1).
+
+## Draft Picks Panel
+
+The Commissioner area's collapsible list of who owns each pick, by draft year and round, where a pick can be moved by hand for a trade made outside the calculator (Web v3.0).
+
+## Exports Panel
+
+The Commissioner area's list of the newest Snallabot exports with their health. **Mark current** records which export the league is on (Web v3.0).
 
 ## Submit to League
 

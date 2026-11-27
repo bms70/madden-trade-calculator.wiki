@@ -4,7 +4,7 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 
 ## Current Release
 
-**Web Release:** v2.1 (Commissioner team editing)  
+**Web Release:** v3.0 (Draft-pick ownership and snapshot review)  
 **Ruleset:** v4.4
 
 ## Project Documentation
@@ -23,8 +23,11 @@ Current, previous, and planned Web Releases, Ruleset mappings, major changes, an
 ### [[Development]]
 GitHub workflow, current development targets, testing, release governance, and repository organization.
 
+### [[Web Release v3.0]]
+The current release: draft picks follow trades. Choose **Whose pick** in League mode, and submitted trades move picks to their new teams. The Commissioner tab adds Draft picks and Exports.
+
 ### [[Web Release v2.1]]
-The current release: the Commissioner tab can set each team to Human or CPU and give it an owner label.
+The Commissioner tab can set each team to Human or CPU and give it an owner label.
 
 ### [[Web Release v2.0]]
 League mode. Enter your league by name, submit trades between real league teams, and each league's Commissioner reviews them. Practice mode stays for trying trades.
@@ -36,7 +39,7 @@ The previous release: Ruleset v4.4 with revalued Draft Picks, smoother player va
 An earlier release: accepted-trade logging, Trade History, protected Admin and Audit Log, User Team / CPU Team terminology, Light/Dark mode, and release validation.
 
 ### [[Ruleset v5.0 Roadmap]]
-The plan from here to Ruleset v5.0 and Web v5.0: league mode (v2.0), league imports (v3.0), the league trade ledger (v4.0), league context including team-situation (trade posture) information, historical calibration, and shadow testing before v5.0.
+The plan from here to Ruleset v5.0 and Web v5.0: league mode (v2.0), draft-pick ownership (v3.0), picking real players (v3.x), the league trade ledger (v4.0), league context including team-situation (trade posture) information, historical calibration, and shadow testing before v5.0.
 
 ### [[Architecture]]
 Technical design for the calculator, Trade Records, frozen historical evaluations, persistence, administration, Audit Records, and future league integration.

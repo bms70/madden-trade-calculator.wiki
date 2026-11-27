@@ -2,7 +2,7 @@
 
 The Madden League Trade Calculator evaluates Player and Draft Pick packages using the current governed Ruleset.
 
-**Current Web Release:** v2.1  
+**Current Web Release:** v3.0  
 **Current Ruleset:** v4.4
 
 ## Open the Calculator
@@ -109,6 +109,14 @@ Set **Asset type** to **Draft Pick**, then choose:
   - Rounds 2–7: Current draft, Next year, or Two years away
 
 Changing the pick corrects the timing automatically.
+
+### Whose pick (League mode, Web v3.0)
+
+If your league tracks draft picks, a Draft Pick in League mode also has **Whose pick**:
+
+- It lists the picks the **giving team** owns for that round and year: **own** for its own pick, or **via KC** for a pick it got from another team.
+- If only one fits, it's chosen for you. If the team owns none, the field says so.
+- **Submit to league** waits until every pick is chosen.
 
 ---
 
@@ -229,6 +237,7 @@ Use **Submit to league** once a trade has been **agreed** in the league.
 - The trade is logged right away as **Unreviewed**, and the status line shows its number, for example *"Logged as trade #12, Unreviewed."*
 - Any verdict can be submitted. A trade that isn't FAIR gets a warning in the form and is flagged for the commissioner. Submitting doesn't change the verdict.
 - The same trade between the same two teams can't be submitted twice in a row by accident.
+- **Draft picks in the trade move to their new teams** as soon as it's logged. If the commissioner reverses the trade, they move back.
 
 Practice mode never saves anything.
 
@@ -274,6 +283,19 @@ The **Teams** panel sits above the Review queue and starts collapsed, showing ho
 - Owner labels are only visible in the Commissioner area.
 
 The site owner can also reload teams from Snallabot. That overwrites these settings with Snallabot's, so the site owner will tell you when it happens.
+
+### Draft picks (Web v3.0)
+
+The **Draft picks** panel shows who owns each pick, for example *"current draft 2028 · 4 picks moved"*.
+
+- Choose a **draft year** and **round**. Each line shows a team's pick and who owns it now; moved picks are underlined.
+- Picks move automatically with submitted trades. Change an owner here **only for a trade made outside the calculator**. It saves when you choose, needs your name, and is recorded as **Pick moved**.
+- **Draft complete:** after the draft, select it and confirm. The used picks are retired, next year becomes the current draft, and a new year is added. A hint appears when the newest export shows a new season.
+- When you correct a trade with picks, **Whose pick** keeps each choice. A reversal or correction is refused if one of its picks has been traded again since; undo the later trade first.
+
+### Exports (Web v3.0)
+
+The **Exports** panel lists the newest Snallabot exports: season and week, when it arrived, rosters, players, free agents, and **Healthy** or what's wrong. Select **Mark current** on the export the league is on (audited).
 6. Select **Sign out** when finished. Reloading the page also signs out.
 
 The name entered is self-reported, not verified identity. Leagues and commissioner passwords are managed by the site owner.
@@ -299,6 +321,7 @@ Calculations use full internal precision. Displayed values are rounded for reada
 - [[Home]]
 - [[Ruleset Overview]]
 - [[Glossary]]
+- [[Web Release v3.0]]
 - [[Web Release v2.1]]
 - [[Web Release v2.0]]
 - [[Web Release v1.5.0]]

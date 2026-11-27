@@ -2,7 +2,7 @@
 
 **Future Ruleset:** v5.0  
 **Current Production Ruleset:** v4.4  
-**Status:** Phases 0 and 1 complete. Phase 2 league mode shipped as **Web v2.0** (November 22, 2026); league imports (Web v3.0) are next
+**Status:** Phases 0 and 1 complete. Phase 2 shipped as **Web v2.0** (league mode, November 22, 2026) and **Web v3.0** (draft-pick ownership, November 27, 2026). Behind the scenes, every Snallabot export is now saved as history for v5.0 research
 
 Ruleset v5.0 is the long-term program for turning the Madden League Trade Calculator from a standalone trade evaluator into a league-aware system, backed by league data and evidence-based valuation research.
 
@@ -26,8 +26,8 @@ Ruleset v5.0 and **Web Release v5.0 ship together**. The web releases along the 
 |---|---|
 | **Web v2.0** | **Released.** League mode: enter your league's name, build a trade between real league teams, and submit it to the Commissioner for review |
 | **Web v2.1** | **Released.** Commissioner team editing on screen |
-| **Web v3.0** | **League imports:** the Commissioner imports rosters from the league's Madden franchise |
-| Web v3.x | **Pick from real rosters:** choose a player to fill in his details automatically |
+| **Web v3.0** | **Released.** Draft-pick ownership: picks follow submitted trades; Commissioner Draft picks and Exports |
+| Web v3.x | **Pick from real rosters:** choose a player to fill in his details from the league's exports |
 | **Web v4.0** | **League trade ledger:** a complete, searchable record of approved league trades |
 | Web v4.x | **League context:** extra information shown beside the verdict, plus testing of the v5 candidate against v4.4 |
 | **Web v5.0 + Ruleset v5.0** | Approved, evidence-backed valuation changes become official. Also planned: the trade boxes show what each team **gives** (display only) |
@@ -51,7 +51,9 @@ Ruleset v5.0 and **Web Release v5.0 ship together**. The web releases along the 
 
 The league plays **Madden 27 with cross-play**. The Madden Companion App's roster export has been unreliable this year, so league data will come through **Snallabot**, the free Discord bot the league uses, which can send franchise data to the calculator. The Companion App remains a backup.
 
-Imported data includes teams, rosters, standings, and player details such as OVR, age, position, development trait, cap hit, contract years, and years in the league. Draft-pick ownership is not part of the export, so the Commissioner maintains it.
+Imported data includes teams, rosters, standings, and player details such as OVR, age, position, development trait, cap hit, contract years, and years in the league. Draft-pick ownership is not part of the export. Since Web v3.0 it's tracked by the calculator itself: picks move with submitted trades, and the Commissioner fixes trades made outside the calculator.
+
+Since November 2026, every export is also saved as history (players, free agents and standings, week by week), and league trades are kept as a ledger linked to the real players. This is the evidence base for Ruleset v5.0.
 
 ---
 
@@ -74,9 +76,9 @@ The exact posture rules are governed and are not published here, just like the o
 |---|---|---|
 | **0** | Freeze the v4.4 baseline so v5 work can't touch the live calculator *(done)* | — |
 | **1** | League data foundation, data source, access rules *(done)* | — |
-| **2** | League mode *(shipped as Web v2.0)*, then league imports | Web v2.0, v3.0 |
-| **3** | League-aware calculator: pick real teams, players, and owned picks | Web v3.x |
-| **4** | League trade ledger | Web v4.0 |
+| **2** | League mode *(Web v2.0)*, draft-pick ownership and export review *(Web v3.0)* | Web v2.0, v3.0 |
+| **3** | League-aware calculator: pick real players (owned picks done in v3.0) | Web v3.x |
+| **4** | League trade ledger *(groundwork built behind the scenes; on-site screens later)* | Web v4.0 |
 | **5** | League context beside the verdict (including the posture FYI) | Web v4.x |
 | **6** | Historical calibration: find repeatable gaps in v4.4 using league history | Web v4.x (Commissioner tools) |
 | **7** | v5.0 model proposal: each candidate change is kept, retuned, added, or rejected, based on evidence | — |
