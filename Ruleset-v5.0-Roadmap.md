@@ -30,7 +30,7 @@ Ruleset v5.0 and **Web Release v5.0 ship together**. The web releases along the 
 | **Web v3.1** | **Released.** Simpler draft-pick entry: Timing, Round, then Pick number or Early / Mid / Late |
 | **Web v4.0** | **Released.** League context (FYI) with each team's trade posture; Commissioner League activity |
 | Web v4.x | More league context (possibly picking real players), plus testing of the v5 candidate against v4.4 |
-| **Web v5.0 + Ruleset v5.0** | Approved, evidence-backed valuation changes become official. Also planned: the trade boxes show what each team **gives** (display only) |
+| **Web v5.0 + Ruleset v5.0** | Approved, evidence-backed valuation changes become official. Also planned: the trade boxes show what each team **gives** (display only), an **Owner mode** for the site owner (setting up and running leagues), and a feedback button (shown as *Coming soon* at first) |
 
 **Numbering:** major releases (v2.0, v3.0, v4.0) change how data is stored or add a new way of using the site. Minor releases (such as v2.1) add features on top. Fixes are recorded as maintenance. Web Releases use two-part numbers. v1.5.0 kept its three-part name.
 
@@ -62,7 +62,7 @@ Since November 2026, every export is also saved as history (players, free agents
 Ruleset v5.0 is expected to consider **where each team stands**: contending, on the bubble, or rebuilding, based on its record and the point in the season. Examples:
 
 - A CPU team that's winning won't give up its starters as easily.
-- A human owner whose trade cuts against their team's situation, like selling off starters while undefeated, gets a warning, plus a small amount of protection built into the evaluation.
+- A human owner whose trade with a **CPU team** cuts against their team's situation, like selling off starters while undefeated, gets a warning, plus a small amount of protection built into the evaluation. Between two human teams posture adds no protection: if one owner gets the better of another, that's part of the game. The FYI warning still shows.
 
 **Before Ruleset v5.0**, posture appears only as **information next to the verdict (FYI)**. It doesn't change any official value or verdict until v5.0 is approved. **Since Web v4.0** the FYI is live (see [[Web Release v4.0]]), and the posture shown is saved with each trade as evidence for v5.0.
 
@@ -85,7 +85,7 @@ How much posture will count in Ruleset v5.0 is governed and isn't published here
 | **8** | Shadow mode: the v5 candidate runs alongside v4.4 without changing official results | Web v4.x |
 | **9** | Ruleset v5.0 and Web v5.0 release | Web v5.0 |
 
-Candidate changes being considered for v5.0 include trade posture, a value for every 2nd and 3rd-round pick (instead of Early / Mid / Late), a value for long snappers, durability, position-specific aging, development trajectory, and cap efficiency. Every candidate has to earn its place with evidence. None of them loosen the protection on premium assets such as elite young QBs, young stars, rookies, and high firsts.
+The changes planned for v5.0 are trade posture, a value for every 2nd and 3rd-round pick (instead of Early / Mid / Late), a value for long snappers, durability (from the injury rating), aging that depends on position, and cap efficiency (a smooth curve instead of tiers). Development trajectory was considered and dropped: v4.4 already rewards young players. Starting values are set by judgment and checked in shadow mode against v4.4 before approval. Calibration uses trades between human and CPU teams only; trades between two humans are left out. None of them loosen the protection on premium assets such as elite young QBs, young stars, rookies, and high firsts.
 
 ---
 

@@ -47,7 +47,7 @@ The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 | **v3.1** | **Released.** Simpler draft-pick entry |
 | **v4.0** | **Released.** League context (trade posture FYI) and Commissioner League activity |
 | v4.x | Possibly picking real players, more league context, calibration tools, shadow testing |
-| **v5.0** | Ships with Ruleset v5.0 |
+| **v5.0** | Ships with Ruleset v5.0; also the "gives" layout, Owner mode (site owner, Sign in with GitHub) and a feedback button (*Coming soon* at first) |
 
 The earlier "simple login system" idea is settled. Members won't have logins: they reach a league by typing its name. Each league's Commissioner area is protected separately, and only the Commissioner imports league data.
 
