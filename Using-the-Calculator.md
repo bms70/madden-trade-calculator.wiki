@@ -315,6 +315,7 @@ The site owner can also reload teams from Snallabot. That overwrites these setti
 The **Draft picks** panel shows who owns each pick, for example *"current draft 2028 · 4 picks moved"*.
 
 - Choose a **team** and a **draft** (or **All drafts**). Each draft year is a column with rounds 1st to 7th running down and the **owner** beside each: first the team's **own picks** (traded ones highlighted), then the **picks it got from other teams** (for example *"6th from KC"*).
+- **Send a pick:** the row at the top moves one pick quickly. Choose the **Draft**, **Round** and **Pick of** (the team it originally belonged to); it shows who owns it **now**. Choose the **New owner** and select **Send**.
 - Picks move automatically with submitted trades. Change an owner here **only for a trade made outside the calculator**. It saves when you choose, needs your name, and is recorded as **Pick moved**.
 - **Draft complete:** after the draft, select it and confirm. The used picks are retired, next year becomes the current draft, and a new year is added. A hint appears when the newest export shows a new season.
 - When you correct a trade with picks, **Whose pick** keeps each choice. A reversal or correction is refused if one of its picks has been traded again since; undo the later trade first.
