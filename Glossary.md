@@ -313,7 +313,7 @@ The Commissioner area's collapsible list of the league's teams, grouped by divis
 
 ## Draft Picks Panel
 
-The Commissioner area's collapsible list of who owns each pick, by draft year and round, where a pick can be moved by hand for a trade made outside the calculator (Web v3.0).
+The Commissioner area's collapsible list of who owns each pick, by team (its own picks and the ones it got from others), where a pick can be moved by hand for a trade made outside the calculator (Web v3.0).
 
 ## Exports Panel
 

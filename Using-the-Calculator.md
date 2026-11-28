@@ -247,7 +247,7 @@ Use **Submit to league** once a trade has been **agreed** in the league.
 2. Build the trade and check the verdict.
 3. Select **Submit to league**, enter **your name** (remembered next time) and an optional **note**, then select **Submit**.
 
-- The trade is logged right away as **Unreviewed**, and the status line shows its number, for example *"Logged as trade #12, Unreviewed."*
+- The trade is logged right away as **Unreviewed**. A line above the button confirms it, for example *"✓ Trade #12 went through"*. If it didn't, the line says **The trade did not go through** and nothing was saved. If the connection drops mid-submit, the page checks Trade History and tells you whether the trade was logged, so you don't submit it twice.
 - Any verdict can be submitted. A trade that isn't FAIR gets a warning in the form and is flagged for the commissioner. Submitting doesn't change the verdict.
 - The same trade between the same two teams can't be submitted twice in a row by accident.
 - **Draft picks in the trade move to their new teams** as soon as it's logged. If the commissioner reverses the trade, they move back.
@@ -314,7 +314,7 @@ The site owner can also reload teams from Snallabot. That overwrites these setti
 
 The **Draft picks** panel shows who owns each pick, for example *"current draft 2028 · 4 picks moved"*.
 
-- Choose a **draft year** and **round**. Each line shows a team's pick and who owns it now; moved picks are underlined.
+- Choose a **team** and a **draft** (or **All drafts**). The panel lists the team's **own picks** with who holds each one now, then the **picks it got from other teams**. Moved picks are underlined.
 - Picks move automatically with submitted trades. Change an owner here **only for a trade made outside the calculator**. It saves when you choose, needs your name, and is recorded as **Pick moved**.
 - **Draft complete:** after the draft, select it and confirm. The used picks are retired, next year becomes the current draft, and a new year is added. A hint appears when the newest export shows a new season.
 - When you correct a trade with picks, **Whose pick** keeps each choice. A reversal or correction is refused if one of its picks has been traded again since; undo the later trade first.
