@@ -83,6 +83,21 @@ A Player with an OVR of 60 or lower has no trade value.
 - **Years left** on the contract — whole number, **1 or more** (enter 1 for a final-year contract; 0 can't be entered)
 - **Years in league**
 - **Current role** and **Projected role** (Starter or Backup)
+- **Injury rating** (League mode, optional, Web v4.5): filled by the player picker. It doesn't change today's verdict; it's being tested for the next ruleset.
+
+### Who counts as a starter
+
+A player is a **Starter** if he holds one of these depth-chart spots: QB1, RB1, FB1, WR1, WR2, TE1, LT1, LG1, C1, RG1, RT1, LEDG1, REDG1, DT1, DT2, WILL1, MIKE1, SAM1, CB1, CB2, FS1, SS1, K1, P1, LS1. Everyone else is a **Backup**.
+
+### Pick a player (League mode, Web v4.5)
+
+Once both teams are chosen, each player row has **Pick a player**. Start typing a name and choose him from the list.
+
+- The list shows the players of the team **giving** the player, from the league's latest export: active roster, plus **IR** and practice squad (**PS**), tagged.
+- It fills name, position, OVR, age, dev trait, cap hit, years left, years in league and injury rating. **Choose the two roles yourself.**
+- Every field stays editable. A field you change after picking is marked **edited**, and the commissioner sees which fields were changed.
+- Long snappers aren't listed yet: the current ruleset doesn't value them.
+- Practice mode has no picker: type the fields as before.
 
 ### Rookies
 
@@ -280,7 +295,7 @@ The **Commissioner** tab is for each league's commissioner. It needs League mode
 
 1. Enter the password and select **Sign in**. The session lasts **30 minutes** and only works for this league. After 5 wrong passwords, sign-in is blocked for 15 minutes.
 2. Enter **your name** at the top. It's recorded with every action.
-3. The **Review queue** lists Unreviewed trades, oldest first. Flags point out what to check: a verdict that isn't FAIR, a trade between two human teams, a possible duplicate, or a League context warning (Web v4.0).
+3. The **Review queue** lists Unreviewed trades, oldest first. Flags point out what to check: a verdict that isn't FAIR, a trade between two human teams, a possible duplicate, a League context warning (Web v4.0), a picked player whose fields were changed (**Hand-edited**, Web v4.5), or a trade the Ruleset v5.0 candidate judges differently (**v5 differs**, Web v4.5).
 4. For each trade:
    - **Mark reviewed**, with an optional comment.
    - **Correct:** opens the trade in the calculator. Fix the assets (the verdict re-runs), enter a reason, and select **Save correction**. The original submission is kept.
@@ -289,6 +304,16 @@ The **Commissioner** tab is for each league's commissioner. It needs League mode
 6. Select **Sign out** when finished. Reloading the page also signs out.
 
 The name entered is self-reported, not verified identity. Leagues and commissioner passwords are managed by the site owner.
+
+### Shadow (Web v4.5)
+
+The **Shadow** panel tests the **Ruleset v5.0 candidate** against the current ruleset before the league adopts it. Members never see it.
+
+- It lists trades where the two disagree: a different verdict, or the candidate moving the balance by 2 points or more. **All trades** shows the rest; trades between two human teams are hidden unless ticked.
+- Each line shows both verdicts and what drove the difference. **Details** shows each asset's value under both.
+- Make a call on each disagreement: **v4.4 right**, **v5.0 right** or **Neither**, with an optional note. The tally counts toward the approval check (15 human-vs-CPU trades).
+- **Recompute** values a trade that has no result yet (trades from before Web v4.5). Saving a correction recomputes that trade automatically, and an earlier call no longer counts.
+- Each action needs your name and is recorded in the audit log.
 
 ### League activity (Web v4.0)
 

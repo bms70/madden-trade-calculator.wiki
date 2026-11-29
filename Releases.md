@@ -10,9 +10,32 @@ A Ruleset version changes the governed trade-evaluation framework.
 
 ## Current Production Baseline
 
+### Web Release v4.5 | Ruleset v4.4
+
+**Status:** Current production baseline (released November 29, 2026)  
+**Release theme:** Player picker and Ruleset v5.0 shadow testing  
+**Ruleset impact:** None for members. Ruleset v4.4 stays official; the Ruleset v5.0 candidate runs alongside it for the commissioner only.
+
+#### Highlights
+
+- **Pick a player** in League mode: choose a player from the team giving him, from the league's latest export (roster, IR, practice squad). Every field but the roles is filled; every field stays editable, and changed fields are marked **edited** for the commissioner.
+- **Injury rating** (optional, League mode): filled by the picker; it doesn't change today's verdict.
+- Commissioner **Shadow** panel: where the Ruleset v5.0 candidate and v4.4 disagree, what drove it, and a call on each trade (v4.4 right / v5.0 right / neither), counting toward the approval check.
+
+#### Validation
+
+- Automated suites all PASS (Ruleset regression 64 / 64, v5.0 candidate 87 / 87, 74 new database checks). `valuation.js` unchanged.
+- Live launch check: **PENDING** (release-owner sign-off).
+
+Full details: [[Web Release v4.5]], `docs/releases/RELEASE_NOTES_v4.5.md` and `docs/validation/VALIDATION_v4.5.md`.
+
+---
+
+## Previous Releases
+
 ### Web Release v4.0 | Ruleset v4.4
 
-**Status:** Current production baseline (released November 27, 2026)  
+**Status:** Previous release (released November 27, 2026)  
 **Release theme:** League activity and trade posture FYI  
 **Ruleset impact:** None.
 
@@ -30,8 +53,6 @@ A Ruleset version changes the governed trade-evaluation framework.
 Full details: [[Web Release v4.0]], `docs/releases/RELEASE_NOTES_v4.0.md` and `docs/validation/VALIDATION_v4.0.md`.
 
 ---
-
-## Previous Releases
 
 ### Web Release v3.1 | Ruleset v4.4
 

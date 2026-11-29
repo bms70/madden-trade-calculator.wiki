@@ -4,7 +4,7 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 
 ## Current Release
 
-**Web Release:** v4.0 (League activity and trade posture FYI)  
+**Web Release:** v4.5 (Player picker and Ruleset v5.0 shadow testing)  
 **Ruleset:** v4.4
 
 ## Project Documentation
@@ -23,8 +23,11 @@ Current, previous, and planned Web Releases, Ruleset mappings, major changes, an
 ### [[Development]]
 GitHub workflow, current development targets, testing, release governance, and repository organization.
 
+### [[Web Release v4.5]]
+The current release: in League mode, **Pick a player** fills a player from the league's latest export (every field stays editable), there's an optional injury rating, and commissioners see how the Ruleset v5.0 candidate would have judged each trade.
+
 ### [[Web Release v4.0]]
-The current release: a League context (FYI) box shows each team's Win-now / Bubble / Rebuilding situation, with warnings, and the Commissioner tab adds League activity.
+A League context (FYI) box shows each team's Win-now / Bubble / Rebuilding situation, with warnings, and the Commissioner tab adds League activity.
 
 ### [[Web Release v3.1]]
 Add a Draft Pick by Timing, Round, and the actual Pick number (or Early / Mid / Late for future picks).
@@ -45,7 +48,7 @@ The previous release: Ruleset v4.4 with revalued Draft Picks, smoother player va
 An earlier release: accepted-trade logging, Trade History, protected Admin and Audit Log, User Team / CPU Team terminology, Light/Dark mode, and release validation.
 
 ### [[Ruleset v5.0 Roadmap]]
-The plan from here to Ruleset v5.0 and Web v5.0: league mode (v2.0), draft-pick ownership (v3.0), league activity and the trade posture FYI (v4.0), the player picker and shadow testing of the v5.0 candidate (v4.1), then Ruleset v5.0 and Web v5.0 together.
+The plan from here to Ruleset v5.0 and Web v5.0: league mode (v2.0), draft-pick ownership (v3.0), league activity and the trade posture FYI (v4.0), the player picker and shadow testing of the v5.0 candidate (v4.5), then Ruleset v5.0 and Web v5.0 together.
 
 ### [[Architecture]]
 Technical design for the calculator, Trade Records, frozen historical evaluations, persistence, administration, Audit Records, and future league integration.
