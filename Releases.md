@@ -253,7 +253,7 @@ These releases were planned in November 2026. **Ruleset v4.4 stays the valuation
 | **Web v3.0** | v4.4 | **Released November 27, 2026.** Draft-pick ownership: picks follow submitted trades ("Whose pick"); Commissioner Draft picks and Exports panels. |
 | **Web v3.1** | v4.4 | **Released November 27, 2026.** Draft picks entered by Timing, Round and Pick number (Early / Mid / Late for future picks). |
 | **Web v4.0** | v4.4 | **Released November 27, 2026.** League context (FYI) with trade posture; Commissioner League activity (unlogged moves, trade player links). |
-| Web v4.x | v4.4 | **More league context and testing.** Possibly picking players from real rosters, plus other context beside the verdict. The v5 candidate is also tested alongside v4.4. |
+| Web v4.1 | v4.4 | **Shadow mode and the player picker.** The v5.0 candidate runs next to v4.4 without changing official results; choosing a player fills in his details from the league's exports (every field stays editable). |
 | **Web v5.0** | **v5.0** | **Ruleset v5.0.** Approved, evidence-backed valuation changes become official. Also planned: each box shows what that team **gives** (headings User Team / CPU Team, or the team names), a display change only; an **Owner mode** for the site owner (new league setup, running leagues, repairs, oversight); and a feedback button, shown as *Coming soon* at first. |
 
 Plans can change. Release notes for each version are published when it ships.

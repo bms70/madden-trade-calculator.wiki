@@ -77,15 +77,15 @@ How much posture will count in Ruleset v5.0 is governed and isn't published here
 | **0** | Freeze the v4.4 baseline so v5 work can't touch the live calculator *(done)* | — |
 | **1** | League data foundation, data source, access rules *(done)* | — |
 | **2** | League mode *(Web v2.0)*, draft-pick ownership and export review *(Web v3.0)* | Web v2.0, v3.0 |
-| **3** | League-aware calculator: pick real players (owned picks done in v3.0) | Web v3.x |
+| **3** | League-aware calculator: owned picks *(done in v3.0)*; pick real players *(coming in Web v4.1)* | Web v3.0, v4.1 |
 | **4** | League trade ledger *(built; commissioner League activity in Web v4.0) (done)* | Web v4.0 |
 | **5** | League context beside the verdict *(posture FYI live in Web v4.0; more to come)* | Web v4.0, v4.x |
-| **6** | Historical calibration: find repeatable gaps in v4.4 using league history | Web v4.x (Commissioner tools) |
-| **7** | v5.0 model proposal: each candidate change is kept, retuned, added, or rejected, based on evidence | — |
-| **8** | Shadow mode: the v5 candidate runs alongside v4.4 without changing official results | Web v4.x |
+| **6** | Historical calibration: find repeatable gaps in v4.4 using league history *(trade replay done Nov 2026; league-wide player history after the first offseason)* | — |
+| **7** | v5.0 model proposal: each candidate change is kept, retuned, added, or rejected, based on evidence *(done Nov 2026)* | — |
+| **8** | Shadow mode: the v5 candidate runs alongside v4.4 without changing official results *(next)* | Web v4.1 |
 | **9** | Ruleset v5.0 and Web v5.0 release | Web v5.0 |
 
-The changes planned for v5.0 are trade posture, a value for every 2nd and 3rd-round pick (instead of Early / Mid / Late), a value for long snappers, durability (from the injury rating), aging that depends on position, and cap efficiency (a smooth curve instead of tiers). Development trajectory was considered and dropped: v4.4 already rewards young players. Starting values are set by judgment and checked in shadow mode against v4.4 before approval. Calibration uses trades between human and CPU teams only; trades between two humans are left out. None of them loosen the protection on premium assets such as elite young QBs, young stars, rookies, and high firsts.
+The changes planned for v5.0 are trade posture, a value for every 2nd and 3rd-round pick (instead of Early / Mid / Late), a value for long snappers, durability (from the injury rating), aging that depends on position, and cap efficiency (a smooth curve instead of tiers). Development trajectory was considered and dropped: v4.4 already rewards young players. The proposal also steadies the verdict rules, so a like-for-like swap at the same position, or a point or two in a small trade, can't flip a verdict. Starting values are set by judgment and checked in shadow mode against v4.4 before approval. Calibration uses trades between human and CPU teams only; trades between two humans are left out. None of them loosen the protection on premium assets such as elite young QBs, young stars, rookies, and high firsts.
 
 ---
 

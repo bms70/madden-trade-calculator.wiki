@@ -31,7 +31,9 @@ Web Release v4.0 (league activity and the trade posture FYI) is released (see [[
 
 **Behind the scenes:** every Snallabot export is saved as player, free-agent and standings history; league trades form a ledger linked to real players. Since v4.0 the commissioner sees unlogged moves and unlinked players on screen.
 
-**Next:** Ruleset v5.0 work (historical calibration, the candidate model, shadow testing). Picking real players from the exports is on hold; v5.0 evidence, including the stored postures, builds with each export.
+**v5.0 progress (Nov 2026):** the trade replay found no v4.4 errors in the logged trades, and the Ruleset v5.0 proposal is agreed (`docs/roadmap/v5/V5_PHASE7_PROPOSAL.md`).
+
+**Next:** **Web v4.1**: shadow mode (the v5.0 candidate runs next to v4.4 without changing official results) and the **player picker** (choosing a player fills in his details from the league's exports; every field stays editable).
 
 Open v1.5.0 follow-up: desktop Excel recalculation sign-off for the v4.4 reference workbook (LibreOffice parity is 16 / 16 PASS).
 
@@ -46,7 +48,7 @@ The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 | **v3.0** | **Released.** Draft-pick ownership (picks follow trades) and Commissioner export review |
 | **v3.1** | **Released.** Simpler draft-pick entry |
 | **v4.0** | **Released.** League context (trade posture FYI) and Commissioner League activity |
-| v4.x | Possibly picking real players, more league context, calibration tools, shadow testing |
+| v4.1 | Shadow mode for the v5.0 candidate and the player picker |
 | **v5.0** | Ships with Ruleset v5.0; also the "gives" layout, Owner mode (site owner, Sign in with GitHub) and a feedback button (*Coming soon* at first) |
 
 The earlier "simple login system" idea is settled. Members won't have logins: they reach a league by typing its name. Each league's Commissioner area is protected separately, and only the Commissioner imports league data.
