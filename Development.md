@@ -8,10 +8,10 @@ The goal is to keep application development traceable while preserving the disti
 
 ## Current Baseline
 
-**Web Release:** v4.0  
-**Ruleset:** v4.4
+**Web Release:** v5.0  
+**Ruleset:** v5.0 (Ruleset v4.4 runs in shadow)
 
-Web Release v4.0 (league activity and the trade posture FYI) is released (see [[Web Release v4.0]]), on top of v3.x draft picks and v2.x League mode. Each changed the site, the database and the trade snapshot, but not valuation: `valuation.js` is still the frozen v4.4 baseline. The production baseline should remain stable while new development is underway.
+Web Release v5.0 (released November 29, 2026; see [[Web Release v5.0]]) made Ruleset v5.0 official. `valuation-v5.js` is the v5.0 engine. `valuation.js` stays the frozen v4.4 baseline: it runs in shadow on every trade and serves any league switched back to v4.4. `ruleset.js` picks the engine from each league's official ruleset.
 
 ---
 
@@ -33,11 +33,13 @@ Web Release v4.0 (league activity and the trade posture FYI) is released (see [[
 
 **v5.0 progress (Nov 2026):** the trade replay found no v4.4 errors in the logged trades, and the Ruleset v5.0 proposal is agreed (`docs/roadmap/v5/V5_PHASE7_PROPOSAL.md`).
 
-**Next:** **Web v4.1**: shadow mode (the v5.0 candidate runs next to v4.4 without changing official results) and the **player picker** (choosing a player fills in his details from the league's exports; every field stays editable).
+**Web v4.5 shipped on November 29, 2026:** shadow mode for the v5.0 candidate and the League-mode player picker.
 
-Open v1.5.0 follow-up: desktop Excel recalculation sign-off for the v4.4 reference workbook (LibreOffice parity is 16 / 16 PASS).
+**Web v5.0 shipped on November 29, 2026:** Ruleset v5.0 official with v4.4 in shadow permanently (per-league switch back in Owner mode), the "gives" layout, a bigger desktop page, Owner mode (Sign in with GitHub) and a Feedback button (switched off). The Excel workbook is retired, so the v1.5.0 desktop Excel sign-off no longer applies.
 
-The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`. Ruleset v4.4 remains the governing valuation framework until a future Ruleset completes its validation and release gates.
+**Next:** watch the Shadow calls through the season. After the draft, the contract curve refits itself. Phase 6, part 2 (league-wide calibration from a full season of history) informs the next ruleset.
+
+The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 
 ## Planned Web Releases
 
@@ -48,8 +50,8 @@ The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 | **v3.0** | **Released.** Draft-pick ownership (picks follow trades) and Commissioner export review |
 | **v3.1** | **Released.** Simpler draft-pick entry |
 | **v4.0** | **Released.** League context (trade posture FYI) and Commissioner League activity |
-| v4.1 | Shadow mode for the v5.0 candidate and the player picker |
-| **v5.0** | Ships with Ruleset v5.0; also the "gives" layout, Owner mode (site owner, Sign in with GitHub) and a feedback button (*Coming soon* at first) |
+| **v4.5** | **Released** (planned as v4.1). Shadow mode for the v5.0 candidate and the player picker |
+| **v5.0** | **Released.** Ruleset v5.0 (v4.4 in shadow); the "gives" layout; Owner mode (site owner, Sign in with GitHub); a feedback button (*Coming soon* at first) |
 
 The earlier "simple login system" idea is settled. Members won't have logins: they reach a league by typing its name. Each league's Commissioner area is protected separately, and only the Commissioner imports league data.
 
@@ -69,7 +71,7 @@ Versioning: Web Releases use two-part numbers (v2.0, not v2.0.0). A **major** re
 | `fix/<topic>` | Maintenance on the live release | `main`, then into any open `release/` branch |
 | `v5/ruleset-v5.0` | The Ruleset v5.0 release itself | `main` |
 
-The v5 candidate model is built as a separate engine that runs alongside v4.4 in shadow mode. `valuation.js` stays exactly as frozen until the Ruleset v5.0 release. Before any release merges, the baseline files are checked against the manifest.
+The v5 model was built as a separate engine (`valuation-v5.js`) that ran alongside v4.4 in shadow mode and became official in Web v5.0. `valuation.js` stays exactly as frozen: it's the v4.4 engine that now runs in shadow. Before any release merges, the baseline files are checked against the manifest.
 
 ---
 

@@ -20,17 +20,19 @@ The web application is a responsive single-page application hosted on GitHub Pag
 The production application provides:
 
 - **A Practice / League switch.** Practice evaluates trades without saving anything. League mode is entered by typing the league's name.
-- **Tabs:** Calculator, How to Use, Rules, Trade History and Commissioner.
+- **Tabs:** Calculator, How to Use, Rules, Trade History, Commissioner, and Owner (site owner only, after GitHub sign-in).
 - **Trade building:** Player and Draft Pick entry, up to six assets per side, between two league teams in League mode.
 - **Results:** trade evaluation, Fairness Score, Trade Intelligence and Suggested Correction.
 - **Submit to league,** logging the trade as Unreviewed.
 - **League Trade History,** with review-status badges and frozen evaluations.
 - **Draft-pick ownership (v3.0):** each Draft Pick in League mode names the pick being traded ("Whose pick"), and submitted trades move picks to their new teams.
-- **League context FYI (v4.0):** each team's Win-now / Bubble / Rebuilding posture from the current export, with warnings, saved with each submission. Information only.
+- **League context (v4.0):** each team's Win-now / Bubble / Rebuilding posture from the current export, with warnings, saved with each submission. Under Ruleset v5.0 it counts in trades between a human team and a CPU team.
+- **Player picker (v4.5):** fills a player from the league's latest export; edits are flagged.
+- **Two rulesets (v5.0):** each league has an official ruleset (v5.0 by default), and the other runs in shadow on every trade. Each box shows what a team gives. A Feedback button ships switched off.
 - **A Commissioner area per league,** with a review queue, Mark reviewed / Correct / Reverse, team editing (v2.1), draft picks and export review (v3.0), league activity (v4.0), and an audit log.
 - **Light and Dark mode.**
 
-Ruleset v4.4 is the authority for trade valuation and verdict behavior.
+Ruleset v5.0 is the authority for trade valuation and verdict behavior, with Ruleset v4.4 in shadow (and official in any league the owner switches back).
 
 ## Source Layout
 
@@ -39,18 +41,22 @@ Ruleset v4.4 is the authority for trade valuation and verdict behavior.
 | `index.html` | Page structure; loads stylesheets and scripts in order |
 | `styles.css` | Styling, responsive layout, Light/Dark palettes, league bar, badges, Commissioner area |
 | `theme.js` | Light/Dark preference restore and apply |
-| `valuation.js` | Governed Ruleset v4.4 valuation engine (frozen at the `ruleset-v4.4-baseline` tag) |
+| `valuation.js` | Ruleset v4.4 valuation engine (frozen at the `ruleset-v4.4-baseline` tag; runs in shadow) |
+| `valuation-v5.js` | Ruleset v5.0 valuation engine (official) |
+| `ruleset.js` | Chooses the official engine for the entered league; the other runs in shadow |
+| `owner.js` | Owner mode: GitHub sign-in, leagues and their ruleset, Commissioner access, setup, curve, repairs, audit log, feedback inbox |
+| `feedback.js` | The Feedback button and form (switched off until the owner turns it on) |
 | `league-mode.js` | Practice / League switch, league bar, team pickers, display-only team names, league submission, pick choices ("Whose pick") |
 | `calculator-ui.js` | Calculator state, rendering, Trade Intelligence, the trade snapshot, duplicate protection, Submit to league |
 | `trade-history.js` | The entered league's read-only Trade History, badges, original submissions |
-| `commissioner.js` | Commissioner sign-in, review queue, review actions, correction mode, Teams, Draft picks and Exports panels, audit log |
+| `commissioner.js` | Commissioner sign-in (or owner access), review queue, review actions, correction mode, Teams, Draft picks, Exports, League activity and Shadow panels, audit log |
 | `storage.js` | Browser-to-backend integration (`MaddenStorage`) |
 | `supabase-config.js` | Public Supabase browser configuration |
 | `supabase/` | Database migrations and Edge Functions |
 
 Local scripts and `styles.css` load with a version tag (`?v=…`) that is bumped with every Web Release, so browsers don't mix cached old scripts with a new page.
 
-Script load order: Supabase client, `supabase-config.js`, `storage.js`, `theme.js`, `valuation.js`, `league-mode.js`, `calculator-ui.js`, `trade-history.js`, `commissioner.js`.
+Script load order: Supabase client, `supabase-config.js`, `storage.js`, `theme.js`, `valuation.js`, `valuation-v5.js`, `league-mode.js`, `ruleset.js`, `calculator-ui.js`, `trade-history.js`, `commissioner.js`, `owner.js`, `feedback.js`.
 
 ---
 
@@ -66,7 +72,7 @@ The valuation layer determines:
 - FAIR evaluation, the verdict and the Fairness Score
 - Suggested Correction and Trade Intelligence
 
-This layer is governed by the active Ruleset. League mode, Trade History, review and imports must not silently modify it. `valuation.js` is byte-for-byte the v4.4 baseline until Ruleset v5.0.
+This layer is governed by the active Ruleset. League mode, Trade History, review and imports must not silently modify it. `valuation.js` stays byte-for-byte the v4.4 baseline; Ruleset v5.0 lives in `valuation-v5.js`, with its contract curve as league data (refit after each draft).
 
 ---
 
@@ -206,7 +212,7 @@ Protected operations never rely on hiding interface controls; the backend enforc
 
 # Site-Owner Layer
 
-Only the site owner manages leagues. There is no owner screen on the website. The owner runs one-line SQL functions in the Supabase dashboard:
+Only the site owner manages leagues. From Web v5.0 this is **Owner mode** on the website. The owner signs in with GitHub, and only the GitHub user ID in the owner entry is accepted. The `owner` function checks the sign-in and starts an owner session: the browser keeps a token, and the database keeps only its hash. The session ends after 30 days without use, on sign out, or on sign out everywhere. The database checks it on every action. Owner mode reuses the SQL functions below, so the dashboard still works as a fallback:
 
 - Overview of leagues and teams
 - Load or refresh teams from the latest Snallabot export, and fix a single team
@@ -216,7 +222,7 @@ Only the site owner manages leagues. There is no owner screen on the website. Th
 - Move trades without a league into a league as **Pre-league**
 - Set up draft-pick tracking, apply picks from trades logged before it, and set a pick's owner
 
-These functions can only be run from the dashboard. The website and the Edge Functions are refused. Every owner change is recorded in the league's audit log as **site owner**.
+Owner mode also switches a league's official ruleset, and opens any league's Commissioner area without the password (as **Site owner**). It covers the contract curve (compare, refit, fit the shape too), an audit log across leagues, and the feedback inbox. The SQL functions themselves can only be run from the dashboard; the website reaches them only through an owner session. Every owner change is recorded in the league's audit log as **site owner**.
 
 ---
 
@@ -283,7 +289,7 @@ Trade UUIDs, Trade Numbers and Audit Event UUIDs are stable identifiers. A rever
 
 **Enter League**  
 ↓  
-**Trade Inputs → Ruleset v4.4 Valuation Engine → Evaluation**  
+**Trade Inputs → Official Ruleset Engine (v5.0; v4.4 in shadow) → Evaluation**  
 ↓  
 **Submit to league**  
 ↓  
