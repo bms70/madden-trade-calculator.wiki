@@ -316,7 +316,7 @@ The name entered is self-reported, not verified identity. Leagues and commission
 
 The **Shadow** panel compares the league's official ruleset with the other one, which runs on every trade in the background (from Web v5.0, Ruleset v4.4 runs in shadow while v5.0 is official, permanently, as a safety net). Members never see it.
 
-- It lists trades where the two disagree: a different verdict, or the candidate moving the balance by 2 points or more. **All trades** shows the rest; trades between two human teams are hidden unless ticked.
+- It lists trades where the two disagree: a different verdict, or the shadow ruleset moving the balance by 2 points or more. **All trades** shows the rest; trades between two human teams are hidden unless ticked.
 - Each line shows both verdicts and what drove the difference. **Details** shows each asset's value under both.
 - Make a call on each disagreement: **v4.4 right**, **v5.0 right** or **Neither**, with an optional note. The tally shows whether the official ruleset is holding up; if it isn't, the site owner can switch the league back.
 - **Recompute** values a trade that has no result yet (trades from before Web v4.5). Saving a correction recomputes that trade automatically, and an earlier call no longer counts.

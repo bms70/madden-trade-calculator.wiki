@@ -12,8 +12,8 @@ The primary design principle is:
 
 The current production baseline is:
 
-**Web Release:** v4.0  
-**Ruleset:** v4.4
+**Web Release:** v5.0  
+**Ruleset:** v5.0 (Ruleset v4.4 runs in shadow)
 
 The web application is a responsive single-page application hosted on GitHub Pages. It is backed by Supabase (PostgreSQL and Edge Functions) for league data, trade records and protected operations.
 
@@ -84,7 +84,7 @@ The calculator collects the inputs the valuation engine needs and presents the r
 - Package presentation and Adjusted Values
 - The verdict and Trade Analysis
 
-Internally the two sides are **A** and **B**. In Practice mode they're shown as **User Team** and **CPU Team**. In League mode, side A is **Your team** (the submitting team) and side B is the **Other team**, and the chosen team names replace "User Team" / "CPU Team" on screen.
+Internally the two sides are **A** and **B**, and each side is what that team **receives**. From Web v5.0 the page shows each box as what a team **gives**, so the left box (headed **USER TEAM GIVES**, or team A's name in League mode) holds side B's assets, and the right box (**CPU TEAM GIVES**, or team B's name) holds side A's. The number over each box is the value of what that team gives. In League mode team A is the submitting team. This is display only: the engine, the snapshot and stored trades still use sides A and B.
 
 **Display only.** The engine writes "User Team" / "CPU Team" into its text. League mode swaps in team names when displaying it, but the stored snapshot keeps the engine's text, so every record is exactly what the Ruleset produced.
 
@@ -324,7 +324,7 @@ League history is descriptive. Trade Records and imported league data must not a
 - Retune Trade Intelligence
 - Create new valuation rules
 
-Historical evidence may support future research, but changing the valuation engine requires a separately approved Ruleset change (Ruleset v5.0).
+Historical evidence may support future research, but changing the valuation engine requires a separately approved Ruleset change (as Ruleset v5.0 was).
 
 ---
 
@@ -366,14 +366,22 @@ Added draft-pick ownership and snapshot review: `draft_picks` and `pick_moves`, 
 
 Draft picks are entered by Timing, Round and the actual Pick number (current draft) or Early / Mid / Late (future). The calculator builds the same Ruleset v4.4 pick label from those answers, so valuation is unchanged; the trade snapshot (`web_release` v3.1) adds `pick_number`.
 
-## Current Production: Web Release v4.0
+## Web Release v4.0
 
 Added the League context FYI and League activity: `trades.posture` (the posture shown, saved outside the frozen evaluation), `roster_move_reviews`, the `league_posture_inputs` read, the commissioner activity functions, and the `commissioner-activity` Edge Function. The trade snapshot (`web_release` v4.0) is otherwise unchanged; the submission adds `posture`.
 
+## Web Release v4.5
+
+Added the League-mode player picker (fills a player from the latest export; hand edits are flagged), the optional injury rating, the contract curve as league data, and shadow mode: the Ruleset v5.0 candidate valued every trade beside v4.4 without changing official results (`trades.shadow`, the `commissioner-shadow` function and the Shadow panel).
+
+## Current Production: Web Release v5.0
+
+Ruleset v5.0 became official, with v4.4 in shadow permanently. Each league has an official ruleset (`leagues.official_ruleset`), and `ruleset.js` loads both engines and picks the official one; corrections keep the trade's own ruleset. Also added: the "gives" layout, a bigger desktop page, Owner mode (GitHub sign-in, the `owner` function and owner sessions) and the Feedback button (switched off). `accept-trade` accepts only Web Release v5.0, with the league's official ruleset.
+
 ## Future Development
 
-- **Web v4.x:** possibly picking players from real rosters, and more league context.
-- **Web v5.0:** ships with Ruleset v5.0.
+- **Next ruleset:** Phase 6, part 2 (league-wide calibration from a full season of history), with the current ruleset in shadow.
+- **Feedback** turned on when the owner is ready.
 
 See [[Ruleset v5.0 Roadmap]].
 

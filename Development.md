@@ -131,6 +131,20 @@ This helps keep foundational work ahead of features that depend on it.
 
 ---
 
+## Completed v5.0 Workstreams
+
+- Rulesets: `valuation-v5.js` as v5.0, `ruleset.js` adapter, `leagues.official_ruleset`, shadow for whichever ruleset isn't official, corrections by the trade's own ruleset
+- Layout: the "gives" boxes, the bigger desktop page, the starter definition, How to Use and the Rules tab for v5.0
+- Owner mode: GitHub sign-in, owner sessions, the `owner` function, Commissioner access in any league, the ruleset switch, setup, Manage, contract curve, repairs, audit log, feedback inbox
+- Feedback button and `submit_feedback` (switched off)
+- Snapshot `web_release` v5.0; after launch `accept-trade` accepts only v5.0 (cleanup #82)
+
+## Completed v4.5 Workstreams
+
+- Player picker and injury rating; contract curve as league data
+- Shadow mode: the v5.0 candidate stored in `trades.shadow`, `commissioner-shadow`, the Shadow panel with calls and Recompute
+- Snapshot `web_release` v4.5
+
 ## Completed v4.0 Workstreams
 
 - Database: `trades.posture`, `roster_move_reviews`, `league_posture_inputs`, `submit_league_trade` with the posture, commissioner roster-move, handled, ledger-issue, candidate and link functions
@@ -251,15 +265,16 @@ Run the automated Ruleset regression from the repository root:
 
 ```
 node tests/ruleset-v4.4.test.js
+node tests/ruleset-v5.0-candidate.test.js
 ```
 
-It loads `valuation.js` unchanged and must report every check as PASS.
+The first loads `valuation.js` unchanged and checks it against the baseline; the second covers the Ruleset v5.0 engine. Both must report every check as PASS.
 
 Web v2.0 adds:
 
 - `node tests/web-league-mode.test.js`: the page scripts in a fake DOM, including the snapshot check against the baseline.
 - `node --experimental-strip-types tests/web-functions.test.mjs`: Edge Function logic.
-- Python database suites (`tests/web-v2.0-db.test.py`, `tests/web-v2.0-owner-toolkit.test.py`, `tests/web-v2.1-teams.test.py`, `tests/web-v3.0-picks-db.test.py`, `tests/snallabot-import-db.test.py`, plus the import history, ledger, team ID and free-agent suites). They run against a scratch Postgres, never the live project.
+- Python database suites (`tests/web-v2.0-db.test.py`, `tests/web-v2.0-owner-toolkit.test.py`, `tests/web-v2.1-teams.test.py`, `tests/web-v3.0-picks-db.test.py`, `tests/snallabot-import-db.test.py`, `tests/web-v4.0-db.test.py`, `tests/web-v4.5-db.test.py`, `tests/web-v5.0-owner-db.test.py`, `tests/web-v5.0-owner2-db.test.py`, plus the import history, ledger, team ID and free-agent suites). They run against a scratch Postgres, never the live project.
 
 Release-level validation should confirm that unchanged Ruleset behavior remains unchanged.
 

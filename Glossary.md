@@ -289,15 +289,15 @@ The name members type to enter a league. Case and extra spaces don't matter. The
 
 ## Your Team / Other Team
 
-The two teams chosen in League mode. Your team (the submitting team) is side A, on the left; the other team is side B, on the right. Their names replace "User Team" / "CPU Team" on screen only.
+The two teams chosen in League mode. Your team (the submitting team) is team A, on the left; the other team is team B, on the right. From Web v5.0 each box is headed by the team that **gives** those assets, so your box holds what you give (engine side B). The names replace "User Team" / "CPU Team" on screen only.
 
 ## User Team
 
-The name shown for side A in Practice mode (**User Team Receives**), and the side name stored in the engine's text.
+The left team in Practice mode (**USER TEAM GIVES** from Web v5.0; **User Team Receives** before), and the name of side A in the engine's text.
 
 ## CPU Team
 
-The name shown for side B in Practice mode (**CPU Team Receives**), and the side name stored in the engine's text.
+The right team in Practice mode (**CPU TEAM GIVES** from Web v5.0; **CPU Team Receives** before), and the name of side B in the engine's text.
 
 ## Human Team / CPU Team (league)
 
@@ -464,7 +464,12 @@ Examples include:
 - v1.4.0
 - v1.5.0
 - v2.0
-- v2.1 (current)
+- v2.1
+- v3.0
+- v3.1
+- v4.0
+- v4.5
+- v5.0 (current)
 
 A Web Release may change application functionality without changing the valuation Ruleset.
 
@@ -472,7 +477,7 @@ A Web Release may change application functionality without changing the valuatio
 
 The governed trade-valuation and evaluation framework.
 
-The current production Ruleset is **v4.4**.
+The current production Ruleset is **v5.0**, with **v4.4** running in shadow (and official in any league switched back).
 
 ## Canonical Ruleset
 
@@ -496,19 +501,19 @@ The current governed and validated application/Ruleset pairing used as the autho
 
 ---
 
-# Future Architecture Terms
+# League Data and Research Terms
 
 ## League Data Foundation
 
-The planned future model for structured League, Team, Player, Draft Asset, and Transaction information.
+The model for structured League, Team, Player, Draft Asset, and Transaction information, built through Web v2.0–v4.5.
 
 ## Source-Independent Import Layer
 
-The planned normalization layer intended to keep future league integration from depending permanently on one data source.
+The normalization layer (import history) that keeps league integration from depending permanently on one data source. Snallabot is the current source.
 
 ## League Transaction Ledger
 
-The planned future normalized historical record of completed league transactions.
+The normalized historical record of completed league transactions.
 
 It links each league trade to the real players in the Snallabot exports. Since Web v4.0 the commissioner's **League activity** panel shows moves it can't explain and players it couldn't link.
 
@@ -516,15 +521,15 @@ It links each league trade to the real players in the Snallabot exports. Since W
 
 Descriptive league-aware information shown beside the verdict. The first piece is the **trade posture FYI** (Web v4.0); roster, scarcity, Draft-capital or historical-market context may follow.
 
-League Context does not automatically change official valuation.
+League Context does not change official valuation, except trade posture under Ruleset v5.0 in a trade between a human team and a CPU team.
 
 ## Trade Posture
 
-A team's situation from its record: **Win-now** (.600 or better), **Bubble**, or **Rebuilding** (.400 or worse), with a strength that grows from week 4 to full at week 9. Shown as an FYI in League mode since Web v4.0, with warnings for human teams selling while winning or buying veterans while rebuilding. It doesn't change values; Ruleset v5.0 may give it a governed effect.
+A team's situation from its record: **Win-now** (.600 or better), **Bubble**, or **Rebuilding** (.400 or worse), with a strength that grows from week 4 to full at week 9. Shown as an FYI in League mode since Web v4.0, with warnings for human teams selling while winning or buying veterans while rebuilding. Under Ruleset v5.0 it counts in a trade between a human team and a CPU team (see **Trade Posture** under Ruleset v5.0 Terms); otherwise it's information only.
 
 ## Historical Calibration
 
-Future analysis of completed league transactions intended to identify repeatable model gaps rather than isolated trade outcomes.
+Analysis of completed league transactions to identify repeatable model gaps rather than isolated trade outcomes. Part 1 (trade replay) informed Ruleset v5.0; part 2 (league-wide history over a full season) informs the next ruleset.
 
 ## Candidate Ruleset
 
@@ -532,9 +537,9 @@ A proposed future Ruleset that is still undergoing analysis and validation and d
 
 ## Shadow Mode
 
-A future validation approach in which the official production Ruleset and a candidate Ruleset evaluate the same transactions in parallel.
+A validation approach in which the official production Ruleset and another Ruleset evaluate the same transactions in parallel. It tested the v5.0 candidate in Web v4.5, and from Web v5.0 the previous ruleset runs in shadow permanently (see **Shadow** under Ruleset v5.0 Terms).
 
-The candidate does not govern official trades during Shadow Mode.
+The ruleset in shadow does not govern official trades.
 
 ---
 
