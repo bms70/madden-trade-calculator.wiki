@@ -1,12 +1,11 @@
 # Ruleset v5.0 Roadmap
 
-**Future Ruleset:** v5.0  
-**Current Production Ruleset:** v4.4  
-**Status:** Phases 0 and 1 complete. Phase 2 shipped as **Web v2.0** (league mode, November 22, 2026) and **Web v3.0** (draft-pick ownership, November 27, 2026). Behind the scenes, every Snallabot export is now saved as history for v5.0 research
+**Ruleset:** v5.0, **released** with [[Web Release v5.0]]  
+**Status:** Complete through Phase 9. Ruleset v5.0 is official, and Ruleset v4.4 runs beside it in shadow permanently, as the safety net. The remaining research (Phase 6, part 2: league-wide calibration from a full season of history) informs future rulesets.
 
 Ruleset v5.0 is the long-term program for turning the Madden League Trade Calculator from a standalone trade evaluator into a league-aware system, backed by league data and evidence-based valuation research.
 
-Ruleset v5.0 is **not** the current production Ruleset. Ruleset v4.4 remains the governing valuation framework until a v5 candidate completes development, validation, approval, and release.
+Ruleset v5.0 became the production Ruleset with Web Release v5.0. Instead of waiting for a separate approval gate, it shipped with Ruleset v4.4 running in shadow on every trade. The commissioner's calls on disagreements show whether v5.0 is holding up, and the site owner can switch a league back to v4.4 without a new release.
 
 ---
 

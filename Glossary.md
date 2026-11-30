@@ -558,6 +558,56 @@ Archived material should remain separate from active development.
 
 ---
 
+# Ruleset v5.0 Terms
+
+Entries above that say "Ruleset v4.4" apply to Ruleset v5.0 too, unless a term below changes them.
+
+## Official Ruleset
+
+The ruleset a league's members see, **v5.0** by default from Web Release v5.0. The site owner can switch a league to **v4.4** and back in Owner mode. Each trade keeps the ruleset it was submitted under.
+
+## Shadow
+
+The other ruleset, which runs on every League trade in the background. Its result is stored for the commissioner's **Shadow** panel, and members never see it. With v5.0 official, v4.4 runs in shadow permanently.
+
+## Usual Pay
+
+What players of a given position, OVR and experience (rookie or veteran) usually earn in the league. It's taken from the league's own export as a smooth curve and refreshed once a season, after the draft. Under v5.0 a player's **Contract** value compares his cap hit with it: a bargain is worth up to about 5% more, and an overpay up to about 5% less.
+
+## Durability
+
+A small reduction from the **injury rating**: none at 88 or higher, down to 8% at 75 or lower.
+
+## Aging Start
+
+The age at which a player's value starts to decline. Under v5.0 it depends on position: HB 28; WR, CB, S, LB, EDGE and FB 30; OT, IOL, TE, DT and QB 31; K, P and LS 33. It's one year later for 80+ OVR.
+
+## Trade Posture
+
+A team's situation from its record and the week: **Win-now**, **Bubble** or **Rebuilding**. Under v5.0, in a trade between a human team and a CPU team, a Win-now CPU team's starters cost more, and a warned human team's receipts count less. Otherwise it's information only.
+
+## Like-for-Like Swap
+
+A Player trade where the two selected Players play the same position and are within 5% of each other. Under v5.0 it uses the 5% Adjusted Gap path, with no acquisition premium.
+
+## Point Tolerance
+
+The 1.5 adjusted-value points of give on each side of the FAIR range under v5.0. It keeps one late pick from swinging a small trade.
+
+## Gives
+
+From Web Release v5.0, each box on the calculator shows what that team **gives**. The engine still values what each team receives, and stored trades are unchanged.
+
+## Owner Mode
+
+The site owner's area (sign in with GitHub). It covers every league and its official ruleset, Commissioner access in any league, new league setup, the contract curve, repairs, an audit log across leagues, and the feedback inbox.
+
+## Feedback
+
+A form on the calculator that sends a bug, idea or other note to the site owner. It ships switched off (*Coming soon*).
+
+---
+
 # Related Wiki Pages
 
 - [[Home]]
@@ -565,6 +615,7 @@ Archived material should remain separate from active development.
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v5.0]]
 - [[Web Release v2.0]]
 - [[Web Release v1.5.0]]
 - [[Web Release v1.4.0]]

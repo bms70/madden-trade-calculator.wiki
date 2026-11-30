@@ -10,9 +10,45 @@ A Ruleset version changes the governed trade-evaluation framework.
 
 ## Current Production Baseline
 
+### Web Release v5.0 | Ruleset v5.0
+
+**Status:** Current production baseline  
+**Release theme:** Ruleset v5.0, the "gives" layout and a bigger desktop page, and Owner mode  
+**Ruleset impact:** **Yes.** New trades are judged by Ruleset v5.0. Ruleset v4.4 runs beside it in shadow on every trade, and a league can be switched back to it. Trades already logged keep their ruleset.
+
+#### Highlights
+
+- **Ruleset v5.0:**
+  - contract value against the league's usual pay (no cap tiers)
+  - aging by position
+  - durability from the injury rating
+  - late 1sts closer to early 2nds, with 2nds and 3rds valued by pick
+  - long snappers valued
+  - posture in trades with a CPU team
+  - like-for-like swaps and 1.5 points of give in the FAIR range
+- Each box shows what that team **gives**. A bigger desktop page. **Who counts as a starter?** on every player card.
+- **Owner mode** for the site owner (sign in with GitHub):
+  - every league and its ruleset switch
+  - Commissioner access in any league
+  - new league setup and management, the contract curve and repairs
+  - an audit log across leagues and the feedback inbox
+- **Feedback** button, *Coming soon* until the owner turns it on.
+- The **Excel workbook is retired**.
+
+#### Validation
+
+- Automated suites all PASS: Ruleset v4.4 regression 64 / 64, Ruleset v5.0 89 / 89, browser 281 / 281, Edge Functions 219 / 219, and 105 new database checks. `valuation.js` (v4.4) is unchanged.
+- Live launch check: **PENDING** (release-owner sign-off).
+
+Full details: [[Web Release v5.0]], `docs/releases/RELEASE_NOTES_v5.0.md` and `docs/validation/VALIDATION_v5.0.md`.
+
+---
+
+## Previous Releases
+
 ### Web Release v4.5 | Ruleset v4.4
 
-**Status:** Current production baseline (released November 29, 2026)  
+**Status:** Previous release (released November 29, 2026)  
 **Release theme:** Player picker and Ruleset v5.0 shadow testing  
 **Ruleset impact:** None for members. Ruleset v4.4 stays official; the Ruleset v5.0 candidate runs alongside it for the commissioner only.
 
@@ -30,8 +66,6 @@ A Ruleset version changes the governed trade-evaluation framework.
 Full details: [[Web Release v4.5]], `docs/releases/RELEASE_NOTES_v4.5.md` and `docs/validation/VALIDATION_v4.5.md`.
 
 ---
-
-## Previous Releases
 
 ### Web Release v4.0 | Ruleset v4.4
 
@@ -265,7 +299,7 @@ Historical artifacts remain archived rather than being reused as current release
 
 ## Planned Releases
 
-These releases were planned in November 2026. **Ruleset v4.4 stays the valuation authority for every release until v5.0.** The releases before v5.0 add league features without changing how trades are valued.
+These releases were planned in November 2026. **Ruleset v4.4 was the valuation authority for every release until v5.0.** The releases before v5.0 added league features without changing how trades are valued.
 
 | Release | Ruleset | Planned theme |
 |---|---|---|
@@ -274,18 +308,14 @@ These releases were planned in November 2026. **Ruleset v4.4 stays the valuation
 | **Web v3.0** | v4.4 | **Released November 27, 2026.** Draft-pick ownership: picks follow submitted trades ("Whose pick"); Commissioner Draft picks and Exports panels. |
 | **Web v3.1** | v4.4 | **Released November 27, 2026.** Draft picks entered by Timing, Round and Pick number (Early / Mid / Late for future picks). |
 | **Web v4.0** | v4.4 | **Released November 27, 2026.** League context (FYI) with trade posture; Commissioner League activity (unlogged moves, trade player links). |
-| Web v4.1 | v4.4 | **Shadow mode and the player picker.** The v5.0 candidate runs next to v4.4 without changing official results; choosing a player fills in his details from the league's exports (every field stays editable). |
-| **Web v5.0** | **v5.0** | **Ruleset v5.0.** Approved, evidence-backed valuation changes become official. Also planned: each box shows what that team **gives** (headings User Team / CPU Team, or the team names), a display change only; an **Owner mode** for the site owner (new league setup, running leagues, repairs, oversight); and a feedback button, shown as *Coming soon* at first. |
+| **Web v4.5** | v4.4 | **Released November 29, 2026** (planned as v4.1). **Shadow mode and the player picker.** The v5.0 candidate runs next to v4.4 without changing official results; choosing a player fills in his details from the league's exports (every field stays editable). |
+| **Web v5.0** | **v5.0** | **Released.** **Ruleset v5.0.** Valuation changes tested in shadow mode become official, with v4.4 kept in shadow. Also: each box shows what that team **gives** (headings User Team / CPU Team, or the team names), a display change only; an **Owner mode** for the site owner (new league setup, running leagues, repairs, oversight); and a feedback button, shown as *Coming soon* at first. |
 
 Plans can change. Release notes for each version are published when it ships.
 
 ### Ruleset v5.0
 
-Ruleset v5.0 is future development and is separate from Web Release v4.0. It ships together with **Web Release v5.0**.
-
-The roadmap covers league integration, a trade ledger, league context, historical calibration, shadow testing, and finally an evidence-backed Ruleset.
-
-Ruleset v5.0 is not the current production Ruleset. It only becomes official once its development, validation, and release gates are complete.
+Ruleset v5.0 shipped with **Web Release v5.0**. It was proposed from the league's logged trades and exports, tested in shadow mode against v4.4, and adopted with v4.4 kept running in shadow permanently as a safety net (instead of waiting for a separate approval gate).
 
 See [[Ruleset v5.0 Roadmap]].
 

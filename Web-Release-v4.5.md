@@ -1,7 +1,7 @@
 # Web Release v4.5
 
 **Ruleset:** v4.4 (official, unchanged) · Ruleset v5.0 candidate in shadow testing  
-**Status:** Current production (released November 29, 2026)  
+**Status:** Previous release (released November 29, 2026); followed by [[Web Release v5.0]]  
 **Release theme:** Player picker and Ruleset v5.0 shadow testing  
 **Ruleset impact:** None for members. Every value and verdict members see is calculated exactly as in [[Web Release v4.0]].
 

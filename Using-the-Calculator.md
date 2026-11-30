@@ -2,8 +2,8 @@
 
 The Madden League Trade Calculator evaluates Player and Draft Pick packages using the current governed Ruleset.
 
-**Current Web Release:** v4.0  
-**Current Ruleset:** v4.4
+**Current Web Release:** v5.0  
+**Current Ruleset:** v5.0 (a league can be switched back to v4.4; the header shows which one it uses)
 
 ## Open the Calculator
 
@@ -15,11 +15,11 @@ The application has five tabs:
 
 - **Calculator** — build and evaluate a trade
 - **How to Use** — the in-app version of this guide
-- **Rules** — the Ruleset v4.4 member guide
+- **Rules** — the Ruleset v5.0 member guide
 - **Trade History** — your league's logged trades
 - **Commissioner** — the league commissioner's review area
 
-The header also has a **Dark mode / Light mode** toggle and a **Clear trade** button. Above the calculator is the **Practice / League** switch.
+The header also has a **Dark mode / Light mode** toggle and a **Clear trade** button. Above the calculator is the **Practice / League** switch. Below it is a **Feedback** button; it reads *Coming soon* until the site owner turns it on.
 
 ---
 
@@ -34,7 +34,7 @@ Once both teams are chosen, the headings, the verdict line and Trade Analysis sh
 
 ## Quick Start
 
-1. Add assets under the team that **receives** them.
+1. Add assets under the team that **gives them up**.
 2. Choose **Player** or **Draft Pick** for each asset.
 3. Complete the fields for that asset.
 4. Review the Adjusted Values and the verdict.
@@ -45,17 +45,19 @@ Once both teams are chosen, the headings, the verdict line and Trade Analysis sh
 
 ## Build the Trade
 
-The calculator has two sides:
+The calculator has two boxes (Web v5.0):
 
-- **User Team Receives**
-- **CPU Team Receives**
+- **User Team Gives** (left; your team in League mode)
+- **CPU Team Gives** (right; the other team)
 
-Read each side as *"What does this team get?"*
+Read each box as *"What does this team give up?"*
 
 **Example:** the User Team sends a quarterback to the CPU Team for two Draft Picks.
 
-- Put both **Draft Picks** under **User Team Receives**.
-- Put the **quarterback** under **CPU Team Receives**.
+- Put the **quarterback** under **User Team Gives**.
+- Put both **Draft Picks** under **CPU Team Gives**.
+
+In League mode the boxes use the team names, for example **DALLAS COWBOYS GIVES**. Before Web v5.0 each box showed what the team received; only the display changed, so trades already logged are unaffected.
 
 Each side supports up to **six assets**. The counter on each side (for example, `3 / 6`) shows how many slots are used, and **+ Add asset** is disabled once a side is full.
 
@@ -83,11 +85,11 @@ A Player with an OVR of 60 or lower has no trade value.
 - **Years left** on the contract — whole number, **1 or more** (enter 1 for a final-year contract; 0 can't be entered)
 - **Years in league**
 - **Current role** and **Projected role** (Starter or Backup)
-- **Injury rating** (League mode, optional, Web v4.5): filled by the player picker. It doesn't change today's verdict; it's being tested for the next ruleset.
+- **Injury rating** (optional; filled by the player picker in League mode): under Ruleset v5.0 a rating below 88 lowers the player's value a little, down to 8% less at 75 or below. Blank means no change.
 
 ### Who counts as a starter
 
-A player is a **Starter** if he holds one of these depth-chart spots: QB1, RB1, FB1, WR1, WR2, TE1, LT1, LG1, C1, RG1, RT1, LEDG1, REDG1, DT1, DT2, WILL1, MIKE1, SAM1, CB1, CB2, FS1, SS1, K1, P1, LS1. Everyone else is a **Backup**.
+Every player card has a **Who counts as a starter?** hint. A player is a **Starter** if he holds one of these depth-chart spots: QB1, RB1, FB1, WR1, WR2, TE1, LT1, LG1, C1, RG1, RT1, LEDG1, REDG1, DT1, DT2, WILL1, MIKE1, SAM1, CB1, CB2, FS1, SS1, K1, P1, LS1. Everyone else is a **Backup**.
 
 ### Pick a player (League mode, Web v4.5)
 
@@ -96,7 +98,7 @@ Once both teams are chosen, each player row has **Pick a player**. Start typing 
 - The list shows the players of the team **giving** the player, from the league's latest export: active roster, plus **IR** and practice squad (**PS**), tagged.
 - It fills name, position, OVR, age, dev trait, cap hit, years left, years in league and injury rating. **Choose the two roles yourself.**
 - Every field stays editable. A field you change after picking is marked **edited**, and the commissioner sees which fields were changed.
-- Long snappers aren't listed yet: the current ruleset doesn't value them.
+- Long snappers are listed when the league uses Ruleset v5.0 (which values them).
 - Practice mode has no picker: type the fields as before.
 
 ### Rookies
@@ -121,7 +123,7 @@ Set **Asset type** to **Draft Pick**, then answer in order:
 2. **Round:** 1 to 7.
 3. **Current draft:** choose the **Pick number** (1–32), the actual pick as Madden shows it. The card shows it as, for example, **Pick 2.14**.
    - 1st round: valued at that exact slot.
-   - 2nd and 3rd round: picks 1–10 count as **Early**, 11–21 **Mid**, 22–32 **Late**.
+   - 2nd and 3rd round: valued at that exact pick under Ruleset v5.0; under v4.4, picks 1–10 count as **Early**, 11–21 **Mid**, 22–32 **Late**.
    - Rounds 4–7: one value per round.
 4. **Next year or Two years away:** choose where the pick is **Projected**, Early, Mid or Late. The 1st round also has **Unknown**, for when nobody can tell how that team will do. Rounds 4–7 need only the round.
 
@@ -135,7 +137,7 @@ If your league tracks draft picks, a Draft Pick in League mode also has **Whose 
 
 ---
 
-## League Context (FYI, Web v4.0)
+## League Context (Web v4.0; counts from Ruleset v5.0)
 
 In League mode, once both teams are chosen, a **League context (FYI)** box appears below the trade.
 
@@ -144,7 +146,7 @@ In League mode, once both teams are chosen, a **League context (FYI)** box appea
 - A human team gets a warning if it's **Win-now but giving up players for draft picks**, or **Rebuilding but taking on veterans** (29 or older) while giving up picks or young players.
 - Records come from the league's current export. If it's behind, type the right W-L-T, or the week, into the box.
 
-It's **information only**: it never changes a value or the verdict. What the box shows is saved with your submission.
+**Ruleset v5.0:** in a trade between a human team and a CPU team, a **Win-now** CPU team's starters cost more (up to about 13%), and what a **warned** human team receives counts a little less (up to about 5%). Between two human teams, and under Ruleset v4.4, it's information only. What the box shows is saved with your submission.
 
 ---
 
@@ -153,12 +155,13 @@ It's **information only**: it never changes a value or the verdict. What the box
 | Left blank | What the calculator does |
 |---|---|
 | Years in league | Neutral — no early-career boost. Not Year 0. |
-| Years left | Neutral contract control (treated as 1 year) |
+| Years left | Treated as 1 year: a contract in its final year (no control premium) |
 | Either role | No role adjustment |
 | New Draft Pick | Current draft, Round 1, Pick 1 (change Timing, Round and Pick number as needed) |
-| Cap hit | Treated as **$0M** |
+| Cap hit | Ruleset v5.0: the **usual pay** for that player (so does $0). Ruleset v4.4: **$0M** |
+| Injury rating | No durability change |
 
-> **Tip:** a blank cap hit counts as the cheapest possible contract, which raises the Player's value. Enter the real cap hit when you know it.
+> **Tip:** enter the real cap hit when you know it. Under v5.0 a bargain is worth a little more and an overpay a little less than the usual pay.
 
 ---
 
@@ -166,9 +169,9 @@ It's **information only**: it never changes a value or the verdict. What the box
 
 The top of the Calculator shows:
 
-- **User Team Adjusted** — the Adjusted Value of what the User Team receives
+- **User Team Gives** — the Adjusted Value of what the User Team gives up (left)
 - **The verdict** — with the **Fairness Score** (0–100) underneath and, when the trade is not FAIR, which team it favors
-- **CPU Team Adjusted** — the Adjusted Value of what the CPU Team receives
+- **CPU Team Gives** — the Adjusted Value of what the CPU Team gives up (right)
 
 Each asset card also shows that asset's **Individual Value**.
 
@@ -191,6 +194,8 @@ Raw Value can look balanced while Adjusted Value shows that one package is stron
 | **LEAGUE-BREAKING** | 15% or more outside |
 
 Distance is measured from the nearest edge of the FAIR range, so a team getting a bargain and a team overpaying are judged the same way.
+
+Under Ruleset v5.0 the FAIR range has **1.5 points of give** on each side, which matters in small trades and hardly at all in big ones.
 
 The **Fairness Score** is 100 inside the FAIR range and drops off smoothly the further outside it the trade lands (about 84 at 5% outside, about 21 at 15% outside).
 
@@ -224,6 +229,8 @@ The verdict tells you what the calculator decided. Trade Analysis helps explain 
 
 **Exact Player-value tie:** when the top Players on each side are exactly equal, protection tier does not break the tie. The trade uses the 5% Adjusted Gap test instead.
 
+**Like-for-like swap** (Ruleset v5.0): when the top Players play the same position and are within 5% of each other, it's a straight swap: no premium, and the 5% Adjusted Gap test applies.
+
 **No eligible Player on either side:** the 5% Adjusted Gap test applies.
 
 **Draft-only trades:** the team getting the stronger pick can trigger **1.15x**, **1.08x**, **1.04x**, or **1.00x** protection, with a 5% acceptance window. 1.01–1.03 protection depends on which pick it is, not just its value.
@@ -234,7 +241,7 @@ See [[Ruleset Overview]] for the full explanation.
 
 ## Common Mistakes
 
-- Entering assets on the side **sending** them instead of **receiving** them.
+- Entering assets under the team **receiving** them instead of the team **giving** them (the boxes changed in Web v5.0).
 - Leaving required Player information blank.
 - Leaving Years in league blank when you mean Year 0.
 - Leaving cap hit blank and getting an inflated Player value.
@@ -291,27 +298,27 @@ Records are **frozen**: they show what the calculator decided at the time, and t
 
 ## Commissioner
 
-The **Commissioner** tab is for each league's commissioner. It needs League mode and that league's commissioner password.
+The **Commissioner** tab is for each league's commissioner. It needs League mode and that league's commissioner password. (The site owner, signed in to Owner mode, gets in without it; those actions are recorded as the site owner.)
 
 1. Enter the password and select **Sign in**. The session lasts **30 minutes** and only works for this league. After 5 wrong passwords, sign-in is blocked for 15 minutes.
 2. Enter **your name** at the top. It's recorded with every action.
-3. The **Review queue** lists Unreviewed trades, oldest first. Flags point out what to check: a verdict that isn't FAIR, a trade between two human teams, a possible duplicate, a League context warning (Web v4.0), a picked player whose fields were changed (**Hand-edited**, Web v4.5), or a trade the Ruleset v5.0 candidate judges differently (**v5 differs**, Web v4.5).
+3. The **Review queue** lists Unreviewed trades, oldest first. Flags point out what to check: a verdict that isn't FAIR, a trade between two human teams, a possible duplicate, a League context warning (Web v4.0), a picked player whose fields were changed (**Hand-edited**, Web v4.5), or a trade the ruleset in shadow judges differently (**v4.4 differs** or **v5.0 differs**).
 4. For each trade:
    - **Mark reviewed**, with an optional comment.
-   - **Correct:** opens the trade in the calculator. Fix the assets (the verdict re-runs), enter a reason, and select **Save correction**. The original submission is kept.
+   - **Correct:** opens the trade in the calculator. Fix the assets (the verdict re-runs under the ruleset the trade was submitted with), enter a reason, and select **Save correction**. The original submission is kept.
    - **Reverse**, with a reason: removes the trade from Trade History. Nothing is erased; it stays in the audit log.
 5. **All trades** lists every trade, so reviewed trades can still be corrected or reversed. The **Audit log** shows every action.
 6. Select **Sign out** when finished. Reloading the page also signs out.
 
 The name entered is self-reported, not verified identity. Leagues and commissioner passwords are managed by the site owner.
 
-### Shadow (Web v4.5)
+### Shadow (Web v4.5; both rulesets from Web v5.0)
 
-The **Shadow** panel tests the **Ruleset v5.0 candidate** against the current ruleset before the league adopts it. Members never see it.
+The **Shadow** panel compares the league's official ruleset with the other one, which runs on every trade in the background (from Web v5.0, Ruleset v4.4 runs in shadow while v5.0 is official, permanently, as a safety net). Members never see it.
 
 - It lists trades where the two disagree: a different verdict, or the candidate moving the balance by 2 points or more. **All trades** shows the rest; trades between two human teams are hidden unless ticked.
 - Each line shows both verdicts and what drove the difference. **Details** shows each asset's value under both.
-- Make a call on each disagreement: **v4.4 right**, **v5.0 right** or **Neither**, with an optional note. The tally counts toward the approval check (15 human-vs-CPU trades).
+- Make a call on each disagreement: **v4.4 right**, **v5.0 right** or **Neither**, with an optional note. The tally shows whether the official ruleset is holding up; if it isn't, the site owner can switch the league back.
 - **Recompute** values a trade that has no result yet (trades from before Web v4.5). Saving a correction recomputes that trade automatically, and an earlier call no longer counts.
 - Each action needs your name and is recorded in the audit log.
 
@@ -370,6 +377,8 @@ Calculations use full internal precision. Displayed values are rounded for reada
 - [[Home]]
 - [[Ruleset Overview]]
 - [[Glossary]]
+- [[Web Release v5.0]]
+- [[Web Release v4.5]]
 - [[Web Release v4.0]]
 - [[Web Release v3.1]]
 - [[Web Release v3.0]]
