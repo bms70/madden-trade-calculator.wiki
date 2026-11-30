@@ -303,7 +303,7 @@ This allows application features, user experience, storage, administration, and 
 
 Current production documentation identifies:
 
-**Web Release:** v5.0  
+**Web Release:** v5.1  
 **Ruleset:** v5.0 (Ruleset v4.4 runs in shadow)
 
 The canonical Ruleset v5.0 specification is the current valuation authority. Ruleset v4.4 remains the authority for any league switched back to it and for trades logged under it.

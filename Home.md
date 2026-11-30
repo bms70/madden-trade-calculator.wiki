@@ -4,7 +4,7 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 
 ## Current Release
 
-**Web Release:** v5.0 (Ruleset v5.0, "gives" layout, Owner mode)  
+**Web Release:** v5.1 (automatic draft rollover, members' draft picks, league feedback)  
 **Ruleset:** v5.0 (Ruleset v4.4 runs in shadow)
 
 ## Project Documentation
@@ -23,11 +23,14 @@ Current, previous, and planned Web Releases, Ruleset mappings, major changes, an
 ### [[Development]]
 GitHub workflow, current development targets, testing, release governance, and repository organization.
 
+### [[Web Release v5.1]]
+The current release: the draft rolls over by itself after the draft, commissioners are warned when Snallabot exports fall behind, members see the draft picks their two teams own, Trade History says whose pick each traded pick was, and members can send feedback to their league's commissioner. No ruleset change.
+
 ### [[Web Release v5.0]]
-The current release: Ruleset v5.0 becomes official (contract value against the league's usual pay, aging by position, durability, per-pick 2nd and 3rd values, long snappers, posture in trades with a CPU team), each box shows what a team **gives**, a bigger desktop page, and Owner mode for the site owner. The Excel workbook is retired.
+The previous release: Ruleset v5.0 became official (contract value against the league's usual pay, aging by position, durability, per-pick 2nd and 3rd values, long snappers, posture in trades with a CPU team), each box shows what a team **gives**, a bigger desktop page, and Owner mode for the site owner. The Excel workbook is retired.
 
 ### [[Web Release v4.5]]
-The previous release: in League mode, **Pick a player** fills a player from the league's latest export (every field stays editable), there's an optional injury rating, and commissioners see how the Ruleset v5.0 candidate would have judged each trade.
+An earlier release: in League mode, **Pick a player** fills a player from the league's latest export (every field stays editable), there's an optional injury rating, and commissioners see how the Ruleset v5.0 candidate would have judged each trade.
 
 ### [[Web Release v4.0]]
 A League context (FYI) box shows each team's Win-now / Bubble / Rebuilding situation, with warnings, and the Commissioner tab adds League activity.

@@ -10,9 +10,34 @@ A Ruleset version changes the governed trade-evaluation framework.
 
 ## Current Production Baseline
 
+### Web Release v5.1 | Ruleset v5.0
+
+**Status:** Current production baseline (released November 29, 2026)  
+**Release theme:** The draft rolls over by itself, stale-export warnings, members' draft picks, whose pick it was, league feedback  
+**Ruleset impact:** **None.** Ruleset v5.0 stays official, with v4.4 in shadow. Values, verdicts and stored trades are unchanged.
+
+#### Highlights
+
+- **The draft rolls over by itself** once a complete Snallabot export shows the new draft class on rosters. The contract curve refits from that export. **Draft complete** still works.
+- **Stale-export warning** for commissioners and the site owner after 72 hours without a complete export (changeable per league).
+- **Draft picks these two teams own** under the trade in League mode.
+- **Trade History** names whose pick each traded pick was.
+- **League feedback:** members can send feedback to their league's commissioner. Feedback is switched on.
+- The Owner league list shows each league's **Shadow tally** and current draft.
+
+#### Validation
+
+- Automated suites all PASS: Ruleset v4.4 regression 64 / 64, Ruleset v5.0 89 / 89, browser 306 / 306, Edge Functions 242 / 242, and 51 new database checks. `valuation.js` (v4.4) is unchanged.
+
+Full details: [[Web Release v5.1]], `docs/releases/RELEASE_NOTES_v5.1.md` and `docs/validation/VALIDATION_v5.1.md`.
+
+---
+
+## Previous Releases
+
 ### Web Release v5.0 | Ruleset v5.0
 
-**Status:** Current production baseline  
+**Status:** Previous release (released November 29, 2026)  
 **Release theme:** Ruleset v5.0, the "gives" layout and a bigger desktop page, and Owner mode  
 **Ruleset impact:** **Yes.** New trades are judged by Ruleset v5.0. Ruleset v4.4 runs beside it in shadow on every trade, and a league can be switched back to it. Trades already logged keep their ruleset.
 
@@ -38,13 +63,9 @@ A Ruleset version changes the governed trade-evaluation framework.
 #### Validation
 
 - Automated suites all PASS: Ruleset v4.4 regression 64 / 64, Ruleset v5.0 89 / 89, browser 281 / 281, Edge Functions 219 / 219, and 105 new database checks. `valuation.js` (v4.4) is unchanged.
-- Live launch check: **PENDING** (release-owner sign-off).
+- Launched November 29, 2026.
 
 Full details: [[Web Release v5.0]], `docs/releases/RELEASE_NOTES_v5.0.md` and `docs/validation/VALIDATION_v5.0.md`.
-
----
-
-## Previous Releases
 
 ### Web Release v4.5 | Ruleset v4.4
 
@@ -309,7 +330,8 @@ These releases were planned in November 2026. **Ruleset v4.4 was the valuation a
 | **Web v3.1** | v4.4 | **Released November 27, 2026.** Draft picks entered by Timing, Round and Pick number (Early / Mid / Late for future picks). |
 | **Web v4.0** | v4.4 | **Released November 27, 2026.** League context (FYI) with trade posture; Commissioner League activity (unlogged moves, trade player links). |
 | **Web v4.5** | v4.4 | **Released November 29, 2026** (planned as v4.1). **Shadow mode and the player picker.** The v5.0 candidate runs next to v4.4 without changing official results; choosing a player fills in his details from the league's exports (every field stays editable). |
-| **Web v5.0** | **v5.0** | **Released.** **Ruleset v5.0.** Valuation changes tested in shadow mode become official, with v4.4 kept in shadow. Also: each box shows what that team **gives** (headings User Team / CPU Team, or the team names), a display change only; an **Owner mode** for the site owner (new league setup, running leagues, repairs, oversight); and a feedback button, shown as *Coming soon* at first. |
+| **Web v5.0** | **v5.0** | **Released November 29, 2026.** **Ruleset v5.0.** Valuation changes tested in shadow mode become official, with v4.4 kept in shadow. Also: each box shows what that team **gives** (headings User Team / CPU Team, or the team names), a display change only; an **Owner mode** for the site owner (new league setup, running leagues, repairs, oversight); and a feedback button, shown as *Coming soon* at first. |
+| **Web v5.1** | v5.0 | **Released November 29, 2026.** Automatic draft rollover, stale-export warning, members' draft picks, whose pick it was in Trade History, league feedback for commissioners, Shadow tally in Owner mode. |
 
 Plans can change. Release notes for each version are published when it ships.
 
@@ -340,7 +362,9 @@ Examples:
 - v3.0
 - v3.1
 - v4.0
-- planned: v5.0
+- v4.5
+- v5.0
+- v5.1
 
 From November 2026, Web Releases use **two-part numbers** (v2.0, not v2.0.0). v1.5.0 keeps its name.
 
@@ -357,7 +381,7 @@ Examples:
 - v4.1
 - v4.2
 - v4.4
-- future v5.0
+- v5.0
 
 This allows application functionality to improve without falsely implying that the league's valuation rules changed.
 

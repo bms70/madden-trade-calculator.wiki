@@ -178,7 +178,11 @@ The next draft the league will hold (for example 2028 during the 2027 season). *
 
 ## Draft Complete
 
-The Commissioner action (Web v3.0) used after the draft: the used picks are retired, next year becomes the current draft, and a new year of picks is added, each team owning its own.
+The Commissioner action (Web v3.0) used after the draft: the used picks are retired, next year becomes the current draft, and a new year of picks is added, each team owning its own. From Web v5.1 it also happens **automatically** when a complete Snallabot export shows the new draft class on rosters (100 or more rostered players whose rookie year is the current draft year), once per draft, and the contract curve refits from that export.
+
+## Stale Export
+
+From Web v5.1: no complete Snallabot export within the league's warning time (72 hours unless the site owner changes it), or a newest export that arrived incomplete. The Commissioner tab and the Owner league list show a warning.
 
 ## Draft-Only Trade
 
@@ -609,7 +613,7 @@ The site owner's area (sign in with GitHub). It covers every league and its offi
 
 ## Feedback
 
-A form on the calculator that sends a bug, idea or other note to the site owner. It ships switched off (*Coming soon*).
+A form on the calculator that sends a bug, idea or other note. It shipped switched off in Web v5.0 (*Coming soon*) and is on from Web v5.1. In League mode it goes to **the site** (the site owner) or **this league's commissioner** (the Commissioner tab's Feedback panel); the site owner sees both.
 
 ---
 

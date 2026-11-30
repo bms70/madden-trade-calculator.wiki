@@ -19,7 +19,7 @@ The application has five tabs:
 - **Trade History** — your league's logged trades
 - **Commissioner** — the league commissioner's review area
 
-The header also has a **Dark mode / Light mode** toggle and a **Clear trade** button. Above the calculator is the **Practice / League** switch. Below it is a **Feedback** button; it reads *Coming soon* until the site owner turns it on.
+The header also has a **Dark mode / Light mode** toggle and a **Clear trade** button. Above the calculator is the **Practice / League** switch. Below it is a **Feedback** button (see [Feedback](#feedback-web-v51)).
 
 ---
 
@@ -134,6 +134,10 @@ If your league tracks draft picks, a Draft Pick in League mode also has **Whose 
 - It lists the picks the **giving team** owns for that round and year: **own** for its own pick, or **via KC** for a pick it got from another team.
 - If only one fits, it's chosen for you. If the team owns none, the field says so.
 - **Submit to league** waits until every pick is chosen.
+
+### Draft picks these two teams own (League mode, Web v5.1)
+
+Once both teams are chosen, **Draft picks these two teams own** (below the trade) lists each team's picks for the next three drafts, for example *"2029: 1st, 2nd via OMH"*. It's read-only; the commissioner keeps the full table.
 
 ---
 
@@ -292,6 +296,8 @@ Each entry shows the trade number, date, who submitted it, the verdict and Fairn
 
 Select **View Trade** for the full record: every asset's inputs and value, Raw and Adjusted Values, Adjusted Gap, evaluation path, protection tier, Required Target, FAIR Maximum, all Trade Intelligence reads, the Suggested Correction, and (from Web v4.0) the League context at submission.
 
+From Web v5.1, a traded pick also says whose pick it was, for example **Mid 2nd (2029, KC's pick)**. Trades logged before pick tracking show picks as before.
+
 Records are **frozen**: they show what the calculator decided at the time, and they don't change if the calculator or Ruleset changes later. Trade History is read-only. Reversed trades aren't listed.
 
 ---
@@ -301,7 +307,7 @@ Records are **frozen**: they show what the calculator decided at the time, and t
 The **Commissioner** tab is for each league's commissioner. It needs League mode and that league's commissioner password. (The site owner, signed in to Owner mode, gets in without it; those actions are recorded as the site owner.)
 
 1. Enter the password and select **Sign in**. The session lasts **30 minutes** and only works for this league. After 5 wrong passwords, sign-in is blocked for 15 minutes.
-2. Enter **your name** at the top. It's recorded with every action.
+2. Enter **your name** at the top. It's recorded with every action. A warning at the top (Web v5.1) means there's been no complete Snallabot export for 72 hours, or the newest one arrived incomplete: if the league has advanced, send a manual export from Snallabot.
 3. The **Review queue** lists Unreviewed trades, oldest first. Flags point out what to check: a verdict that isn't FAIR, a trade between two human teams, a possible duplicate, a League context warning (Web v4.0), a picked player whose fields were changed (**Hand-edited**, Web v4.5), or a trade the ruleset in shadow judges differently (**v4.4 differs** or **v5.0 differs**).
 4. For each trade:
    - **Mark reviewed**, with an optional comment.
@@ -349,8 +355,13 @@ The **Draft picks** panel shows who owns each pick, for example *"current draft 
 - Choose a **team** and a **draft** (or **All drafts**). Each draft year is a column with rounds 1st to 7th running down and the **owner** beside each: first the team's **own picks** (traded ones highlighted), then the **picks it got from other teams** (for example *"6th from KC"*).
 - **Send a pick:** the row at the top moves one pick quickly. Choose the **Draft**, **Round** and **Pick of** (the team it originally belonged to); it shows who owns it **now**. Choose the **New owner** and select **Send**.
 - Picks move automatically with submitted trades. Change an owner here **only for a trade made outside the calculator**. It saves when you choose, needs your name, and is recorded as **Pick moved**.
-- **Draft complete:** after the draft, select it and confirm. The used picks are retired, next year becomes the current draft, and a new year is added. A hint appears when the newest export shows a new season.
+- **Automatic rollover (Web v5.1):** when a complete Snallabot export shows the new draft class on rosters, the draft is marked complete by itself: the used picks are retired, next year becomes the current draft, a new year is added, and the contract curve refits from that export. The panel says *"Draft 2028 completed automatically from the export of ..."*, and the audit log records it.
+- **Draft complete:** the same thing by hand, for a league without exports or if the automatic rollover didn't happen. Select it and confirm.
 - When you correct a trade with picks, **Whose pick** keeps each choice. A reversal or correction is refused if one of its picks has been traded again since; undo the later trade first.
+
+### League feedback (Web v5.1)
+
+The **Feedback** panel lists what members sent to this league's commissioner, newest first: the type, when, who (if they gave a name), and whether they included the trade. Mark each **New**, **Seen** or **Done**, with an optional note. Each mark needs your name and is recorded in the audit log. The site owner sees it too.
 
 ### Exports (Web v3.0)
 
@@ -372,11 +383,18 @@ Calculations use full internal precision. Displayed values are rounded for reada
 
 ---
 
+## Feedback (Web v5.1)
+
+Select **Feedback** below the calculator to send a bug, an idea or anything else, with the trade if you like. In League mode, choose who it's for: **the site** (the site owner) or **this league's commissioner**. Practice mode sends to the site. The site owner sees both. You can send up to 5 a day from one browser.
+
+---
+
 ## Related Wiki Pages
 
 - [[Home]]
 - [[Ruleset Overview]]
 - [[Glossary]]
+- [[Web Release v5.1]]
 - [[Web Release v5.0]]
 - [[Web Release v4.5]]
 - [[Web Release v4.0]]

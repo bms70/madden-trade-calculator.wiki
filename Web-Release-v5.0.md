@@ -1,7 +1,7 @@
 # Web Release v5.0
 
 **Ruleset:** **v5.0** (official) · Ruleset v4.4 runs beside it in shadow  
-**Status:** Current production  
+**Status:** Previous release (released November 29, 2026; followed by [[Web Release v5.1]])  
 **Release theme:** Ruleset v5.0, the "gives" layout and a bigger desktop page, and Owner mode  
 **Ruleset impact:** **Yes.** New trades are judged by Ruleset v5.0. Trades already logged keep the ruleset they were submitted under.
 
@@ -65,7 +65,7 @@ Sign in with GitHub from the **Site owner** link at the bottom of the page. Only
   - Edge Functions 219 / 219
   - 105 new database checks for Owner mode and feedback
 - Ruleset v4.4 is byte-for-byte unchanged.
-- Live launch check: **PENDING** (release-owner sign-off).
+- Launched November 29, 2026.
 
 Records: `docs/releases/RELEASE_NOTES_v5.0.md`, `docs/validation/VALIDATION_v5.0.md`, `docs/rules/CANONICAL_RULESET_v5.0.md`.
 
@@ -76,5 +76,6 @@ Records: `docs/releases/RELEASE_NOTES_v5.0.md`, `docs/validation/VALIDATION_v5.0
 - [[Ruleset Overview]]
 - [[Using the Calculator]]
 - [[Releases]]
+- [[Web Release v5.1]]
 - [[Web Release v4.5]]
 - [[Ruleset v5.0 Roadmap]]

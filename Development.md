@@ -8,10 +8,10 @@ The goal is to keep application development traceable while preserving the disti
 
 ## Current Baseline
 
-**Web Release:** v5.0  
+**Web Release:** v5.1  
 **Ruleset:** v5.0 (Ruleset v4.4 runs in shadow)
 
-Web Release v5.0 (released November 29, 2026; see [[Web Release v5.0]]) made Ruleset v5.0 official. `valuation-v5.js` is the v5.0 engine. `valuation.js` stays the frozen v4.4 baseline: it runs in shadow on every trade and serves any league switched back to v4.4. `ruleset.js` picks the engine from each league's official ruleset.
+Web Release v5.1 (released November 29, 2026; see [[Web Release v5.1]]) added the automatic draft rollover, stale-export warnings, members' draft picks, pick origins in Trade History and league feedback, with no ruleset change. Web Release v5.0 made Ruleset v5.0 official. `valuation-v5.js` is the v5.0 engine. `valuation.js` stays the frozen v4.4 baseline: it runs in shadow on every trade and serves any league switched back to v4.4. `ruleset.js` picks the engine from each league's official ruleset.
 
 ---
 
@@ -37,7 +37,9 @@ Web Release v5.0 (released November 29, 2026; see [[Web Release v5.0]]) made Rul
 
 **Web v5.0 shipped on November 29, 2026:** Ruleset v5.0 official with v4.4 in shadow permanently (per-league switch back in Owner mode), the "gives" layout, a bigger desktop page, Owner mode (Sign in with GitHub) and a Feedback button (switched off). The Excel workbook is retired, so the v1.5.0 desktop Excel sign-off no longer applies.
 
-**Next:** watch the Shadow calls through the season. After the draft, the contract curve refits itself. Phase 6, part 2 (league-wide calibration from a full season of history) informs the next ruleset.
+**Web v5.1 shipped on November 29, 2026:** the draft rolls over by itself from the export's draft class, stale-export warnings, members' draft picks, whose pick it was in Trade History, league feedback for commissioners (Feedback switched on), and the Shadow tally in Owner mode.
+
+**Next:** watch the Shadow calls through the season. After the draft, check that the draft rolled over by itself and the contract curve refit. Phase 6, part 2 (league-wide calibration from a full season of history) informs the next ruleset.
 
 The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 
@@ -52,6 +54,7 @@ The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 | **v4.0** | **Released.** League context (trade posture FYI) and Commissioner League activity |
 | **v4.5** | **Released** (planned as v4.1). Shadow mode for the v5.0 candidate and the player picker |
 | **v5.0** | **Released.** Ruleset v5.0 (v4.4 in shadow); the "gives" layout; Owner mode (site owner, Sign in with GitHub); a feedback button (*Coming soon* at first) |
+| **v5.1** | **Released.** Automatic draft rollover, stale-export warning, members' draft picks, pick origins, league feedback, Owner Shadow tally |
 
 The earlier "simple login system" idea is settled. Members won't have logins: they reach a league by typing its name. Each league's Commissioner area is protected separately, and only the Commissioner imports league data.
 
@@ -130,6 +133,13 @@ Dependencies are tracked using GitHub issue relationships such as:
 This helps keep foundational work ahead of features that depend on it.
 
 ---
+
+## Completed v5.1 Workstreams
+
+- Database: `player_history.rookie_year` / `draft_round`, `draft_rollover_signal`, `maybe_draft_rollover` (Draft complete audited as SYSTEM, curve refit), `leagues.export_stale_hours`, `league_export_status`, `league_shadow_tally`, `trade_pick_origins`, league feedback (`feedback.audience`, `commissioner_feedback`, `commissioner_feedback_mark`)
+- Edge Functions: `commissioner-feedback` (new); Draft picks list adds the rollover notice and export status; Owner list adds the tally; `SET_STALE_HOURS`
+- Page: rollover notice, stale-export alert, Commissioner Feedback panel, members' draft picks, pick origins in Trade History, feedback audience, Owner card tally and warning
+- Snapshot `web_release` v5.1; after launch `accept-trade` accepts only v5.1
 
 ## Completed v5.0 Workstreams
 
@@ -274,7 +284,7 @@ Web v2.0 adds:
 
 - `node tests/web-league-mode.test.js`: the page scripts in a fake DOM, including the snapshot check against the baseline.
 - `node --experimental-strip-types tests/web-functions.test.mjs`: Edge Function logic.
-- Python database suites (`tests/web-v2.0-db.test.py`, `tests/web-v2.0-owner-toolkit.test.py`, `tests/web-v2.1-teams.test.py`, `tests/web-v3.0-picks-db.test.py`, `tests/snallabot-import-db.test.py`, `tests/web-v4.0-db.test.py`, `tests/web-v4.5-db.test.py`, `tests/web-v5.0-owner-db.test.py`, `tests/web-v5.0-owner2-db.test.py`, plus the import history, ledger, team ID and free-agent suites). They run against a scratch Postgres, never the live project.
+- Python database suites (`tests/web-v2.0-db.test.py`, `tests/web-v2.0-owner-toolkit.test.py`, `tests/web-v2.1-teams.test.py`, `tests/web-v3.0-picks-db.test.py`, `tests/snallabot-import-db.test.py`, `tests/web-v4.0-db.test.py`, `tests/web-v4.5-db.test.py`, `tests/web-v5.0-owner-db.test.py`, `tests/web-v5.0-owner2-db.test.py`, `tests/web-v5.1-db.test.py`, plus the import history, ledger, team ID and free-agent suites). They run against a scratch Postgres, never the live project.
 
 Release-level validation should confirm that unchanged Ruleset behavior remains unchanged.
 
