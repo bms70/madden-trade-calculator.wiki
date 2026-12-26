@@ -148,7 +148,7 @@ In League mode, once both teams are chosen, a **League context (FYI)** box appea
 - Each team gets a label from its record: **Win-now** (.600 or better), **Bubble**, or **Rebuilding** (.400 or worse). A tie counts as half a win.
 - The strength (*too early*, *slight*, *moderate*, *strong*) grows the further the record is from .500 and as the season goes on: nothing in weeks 1–3, full strength by week 9.
 - A human team gets a warning if it's **Win-now but giving up players for draft picks**, or **Rebuilding but taking on veterans** (29 or older) while giving up picks or young players.
-- Records come from the league's current export. If it's behind, type the right W-L-T, or the week, into the box.
+- Records come from the league's current export. After the season, each team's final record still counts, fading out by preseason week 3. If a record or the week is wrong, type the right one into the box.
 
 **Ruleset v5.0:** in a trade between a human team and a CPU team, a **Win-now** CPU team's starters cost more (up to about 13%), and what a **warned** human team receives counts a little less (up to about 5%). Between two human teams, and under Ruleset v4.4, it's information only. What the box shows is saved with your submission.
 
