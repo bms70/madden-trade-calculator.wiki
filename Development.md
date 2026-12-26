@@ -8,10 +8,10 @@ The goal is to keep application development traceable while preserving the disti
 
 ## Current Baseline
 
-**Web Release:** v5.1  
-**Ruleset:** v5.0 (Ruleset v4.4 runs in shadow)
+**Web Release:** v5.2  
+**Ruleset:** v5.1 (Ruleset v4.4 runs in shadow)
 
-Web Release v5.1 (released November 29, 2026; see [[Web Release v5.1]]) added the automatic draft rollover, stale-export warnings, members' draft picks, pick origins in Trade History and league feedback, with no ruleset change. Web Release v5.0 made Ruleset v5.0 official. `valuation-v5.js` is the v5.0 engine. `valuation.js` stays the frozen v4.4 baseline: it runs in shadow on every trade and serves any league switched back to v4.4. `ruleset.js` picks the engine from each league's official ruleset.
+Web Release v5.2 (released December 26, 2026; see [[Web Release v5.2]]) made Ruleset v5.1 official: cornerstones fade out by position. Web Release v5.1 added stale-export warnings, members' draft picks, pick origins in Trade History and league feedback, plus an automatic draft rollover that has since been switched off. Web Release v5.0 made Ruleset v5.0 official. `valuation-v5.js` is the v5.1 engine, and with its `cornerstone` switch off it gives v5.0, which still judges corrections of v5.0 trades. `valuation.js` stays the frozen v4.4 baseline: it runs in shadow on every trade and serves any league switched back to v4.4. `ruleset.js` picks the engine from each league's official ruleset.
 
 ---
 
@@ -39,7 +39,9 @@ Web Release v5.1 (released November 29, 2026; see [[Web Release v5.1]]) added th
 
 **Web v5.1 shipped on November 29, 2026:** the draft rolls over by itself from the export's draft class, stale-export warnings, members' draft picks, whose pick it was in Trade History, league feedback for commissioners (Feedback switched on), and the Shadow tally in Owner mode.
 
-**Next:** watch the Shadow calls through the season. After the draft, check that the draft rolled over by itself and the contract curve refit. Phase 6, part 2 (league-wide calibration from a full season of history) informs the next ruleset.
+**Web v5.2 shipped on December 26, 2026:** Ruleset v5.1 (cornerstone ages by position, with a two-year fade). The automatic draft rollover was switched off the same day, and import history now keeps draft pick numbers.
+
+**Next:** check the first offseason exports, including whether ratings drop at the ages v5.1 assumes. After the draft, select Draft complete, send an export, and check that the contract curve refit. Phase 6, part 2 (league-wide calibration from a full season of history) informs the next ruleset.
 
 The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 
@@ -55,6 +57,7 @@ The full plan is in [[Ruleset v5.0 Roadmap]], with detail in `docs/roadmap/v5/`.
 | **v4.5** | **Released** (planned as v4.1). Shadow mode for the v5.0 candidate and the player picker |
 | **v5.0** | **Released.** Ruleset v5.0 (v4.4 in shadow); the "gives" layout; Owner mode (site owner, Sign in with GitHub); a feedback button (*Coming soon* at first) |
 | **v5.1** | **Released.** Automatic draft rollover, stale-export warning, members' draft picks, pick origins, league feedback, Owner Shadow tally |
+| **v5.2** | **Released.** Ruleset v5.1: cornerstones fade out by position |
 
 The earlier "simple login system" idea is settled. Members won't have logins: they reach a league by typing its name. Each league's Commissioner area is protected separately, and only the Commissioner imports league data.
 
@@ -133,6 +136,13 @@ Dependencies are tracked using GitHub issue relationships such as:
 This helps keep foundational work ahead of features that depend on it.
 
 ---
+
+## Completed v5.2 Workstreams
+
+- Ruleset: the `cornerstone` change in `valuation-v5.js` (switches for v5.1, v5.0 and v4.4), `ruleset.js`
+- Database: v5.1 allowed and the default, v5.0 leagues moved to v5.1, owner switch between v5.1 and v4.4; `leagues.auto_draft_rollover` (off) and draft pick numbers in import history
+- Page: Franchise Cornerstones card on the Rules tab, "v5 right" Shadow call
+- Snapshot `web_release` v5.2; after launch `accept-trade` accepts only v5.2 (cleanup #96)
 
 ## Completed v5.1 Workstreams
 
@@ -278,13 +288,13 @@ node tests/ruleset-v4.4.test.js
 node tests/ruleset-v5.0-candidate.test.js
 ```
 
-The first loads `valuation.js` unchanged and checks it against the baseline; the second covers the Ruleset v5.0 engine. Both must report every check as PASS.
+The first loads `valuation.js` unchanged and checks it against the baseline; the second covers the Ruleset v5 engine (v5.1, v5.0 and v4.4 through its switches). Both must report every check as PASS.
 
 Web v2.0 adds:
 
 - `node tests/web-league-mode.test.js`: the page scripts in a fake DOM, including the snapshot check against the baseline.
 - `node --experimental-strip-types tests/web-functions.test.mjs`: Edge Function logic.
-- Python database suites (`tests/web-v2.0-db.test.py`, `tests/web-v2.0-owner-toolkit.test.py`, `tests/web-v2.1-teams.test.py`, `tests/web-v3.0-picks-db.test.py`, `tests/snallabot-import-db.test.py`, `tests/web-v4.0-db.test.py`, `tests/web-v4.5-db.test.py`, `tests/web-v5.0-owner-db.test.py`, `tests/web-v5.0-owner2-db.test.py`, `tests/web-v5.1-db.test.py`, plus the import history, ledger, team ID and free-agent suites). They run against a scratch Postgres, never the live project.
+- Python database suites (`tests/web-v2.0-db.test.py`, `tests/web-v2.0-owner-toolkit.test.py`, `tests/web-v2.1-teams.test.py`, `tests/web-v3.0-picks-db.test.py`, `tests/snallabot-import-db.test.py`, `tests/web-v4.0-db.test.py`, `tests/web-v4.5-db.test.py`, `tests/web-v5.0-owner-db.test.py`, `tests/web-v5.0-owner2-db.test.py`, `tests/web-v5.1-db.test.py`, `tests/web-v5.2-db.test.py`, `tests/manual-draft-rollover-db.test.py`, plus the import history, ledger, team ID and free-agent suites). They run against a scratch Postgres, never the live project.
 
 Release-level validation should confirm that unchanged Ruleset behavior remains unchanged.
 

@@ -20,7 +20,9 @@ The canonical Ruleset specification is the authoritative source for governed tra
 
 Current canonical specification:
 
-`docs/rules/CANONICAL_RULESET_v5.0.md`
+`docs/rules/CANONICAL_RULESET_v5.1.md`
+
+It changes cornerstones only. `docs/rules/CANONICAL_RULESET_v5.0.md` governs everything else, and trades logged under v5.0.
 
 `docs/rules/CANONICAL_RULESET_v4.4.md` still governs any league switched back to v4.4, trades logged under v4.4, and the v4.4 results in shadow.
 
@@ -50,7 +52,7 @@ Current application entry point:
 
 Application source (repository root):
 
-- `valuation-v5.js` — governed Ruleset v5.0 valuation implementation
+- `valuation-v5.js` — governed Ruleset v5.1 valuation implementation
 - `valuation.js` — Ruleset v4.4 valuation implementation (frozen baseline; shadow and switched-back leagues)
 - `ruleset.js` — picks the league's official engine
 - `league-mode.js` — Practice / League switch and league submission
@@ -206,13 +208,13 @@ The Wiki explains governed material but does not replace the repository artifact
 
 **Authority:** Canonical Ruleset
 
-`docs/rules/CANONICAL_RULESET_v5.0.md` (and `CANONICAL_RULESET_v4.4.md` for v4.4 leagues and trades)
+`docs/rules/CANONICAL_RULESET_v5.1.md`, with `CANONICAL_RULESET_v5.0.md` for everything v5.1 doesn't change (and `CANONICAL_RULESET_v4.4.md` for v4.4 leagues and trades)
 
 ## Actual Web Implementation
 
 **Authority:** Application source
 
-`index.html` and the root JavaScript and CSS files, with `valuation-v5.js` (Ruleset v5.0) and `valuation.js` (Ruleset v4.4) as the governed valuation implementations. Backend behavior: `supabase/`.
+`index.html` and the root JavaScript and CSS files, with `valuation-v5.js` (Ruleset v5.1) and `valuation.js` (Ruleset v4.4) as the governed valuation implementations. Backend behavior: `supabase/`.
 
 The implementation must remain aligned with the canonical Ruleset.
 
@@ -303,10 +305,10 @@ This allows application features, user experience, storage, administration, and 
 
 Current production documentation identifies:
 
-**Web Release:** v5.1  
-**Ruleset:** v5.0 (Ruleset v4.4 runs in shadow)
+**Web Release:** v5.2  
+**Ruleset:** v5.1 (Ruleset v4.4 runs in shadow)
 
-The canonical Ruleset v5.0 specification is the current valuation authority. Ruleset v4.4 remains the authority for any league switched back to it and for trades logged under it.
+The canonical Ruleset v5.1 specification, which builds on v5.0, is the current valuation authority. Ruleset v5.0 remains the authority for trades logged under it. Ruleset v4.4 remains the authority for any league switched back to it and for trades logged under it.
 
 ---
 
@@ -317,6 +319,7 @@ The canonical Ruleset v5.0 specification is the current valuation authority. Rul
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v5.2]]
 - [[Web Release v5.0]]
 - [[Web Release v4.5]]
 - [[Web Release v2.1]]

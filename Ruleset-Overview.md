@@ -1,12 +1,12 @@
 # Ruleset Overview
 
-The Madden League Trade Calculator uses **Ruleset v5.0** from [[Web Release v5.0]]. Ruleset v4.4 runs beside it in shadow, and a league can be switched back to it; where v4.4 differs, this page says so.
+The Madden League Trade Calculator uses **Ruleset v5.1** from [[Web Release v5.2]]. Ruleset v4.4 runs beside it in shadow, and a league can be switched back to it; where v4.4 differs, this page says so.
 
 This page provides a member-friendly overview of the current valuation framework. It is not a replacement for the canonical Ruleset specification.
 
 It matches the **Rules** tab in the calculator. As in the app, combined formulas and implementation code are intentionally not shown.
 
-**Current Web Release:** v5.0
+**Current Web Release:** v5.2
 
 ## Rules Authority
 
@@ -24,6 +24,12 @@ The canonical Ruleset specification stored in the repository is the authoritativ
 If this Wiki page ever conflicts with the canonical specification, the canonical specification governs.
 
 ---
+
+## What Changed in v5.1
+
+- **Cornerstones fade out by position** over two years, instead of losing everything at 27. Elite HBs keep more of it.
+
+Everything else carries forward from v5.0. Sections below marked v5.0 still apply.
 
 ## What Changed in v5.0
 
@@ -259,27 +265,43 @@ Required return:
 
 Qualification includes:
 
-- Age 26 or younger
 - 87+ OVR
 - Superstar or X-Factor
+- Young enough for his position (v5.1)
 
-Treatment includes:
+Treatment at full strength:
 
 - **1.25x** individual scarcity
 - **1.20x** acquisition requirement
+
+Both fade together by age, down to no bonus and the standard 1.10x:
+
+| Position | Full through | Two-thirds | One-third | Gone at |
+|---|---|---|---|---|
+| HB | 26 | 27 | 28 | 29 |
+| CB, WR, TE, S, EDGE | 27 | 28 | 29 | 30 |
+| OT, DT, IOL, LB | 28 | 29 | 30 | 31 |
+| QB | 29 | 30 | 31 | 32 |
+| FB, K, P, LS | 26 | – | – | 27 |
+
+**Elite HBs:** an HB rated above 90 keeps more of it, up to the OT ages at 95 or higher. If the rating drops, so does the protection.
+
+*v4.4 and v5.0:* full through age 26 and gone at 27, at every position.
 
 ### Elite QB
 
 Qualification includes:
 
 - QB
-- Age 26 or younger
 - 90+ OVR
 - Superstar or X-Factor
+- Age 31 or younger (v5.1)
 
 Required return:
 
-**1.30x**
+**1.30x** through age 29, fading at 30 and 31 to the standard 1.10x at 32.
+
+*v4.4 and v5.0:* age 26 or younger.
 
 ---
 
@@ -390,6 +412,6 @@ Rounding is for display only and does not determine the verdict.
 
 For authoritative rules and implementation requirements, refer to:
 
-`docs/rules/CANONICAL_RULESET_v5.0.md` (Ruleset v4.4: `docs/rules/CANONICAL_RULESET_v4.4.md`)
+`docs/rules/CANONICAL_RULESET_v5.1.md`, which builds on `docs/rules/CANONICAL_RULESET_v5.0.md` (Ruleset v4.4: `docs/rules/CANONICAL_RULESET_v4.4.md`)
 
 The Wiki is intended to explain the Ruleset. It does not replace the canonical specification.

@@ -1,7 +1,7 @@
 # Ruleset v5.0 Roadmap
 
 **Ruleset:** v5.0, **released** with [[Web Release v5.0]]  
-**Status:** Complete through Phase 9. Ruleset v5.0 is official, and Ruleset v4.4 runs beside it in shadow permanently, as the safety net. The remaining research (Phase 6, part 2: league-wide calibration from a full season of history) informs future rulesets.
+**Status:** Complete through Phase 9. Ruleset v5.0 became official, and Ruleset v5.1 ([[Web Release v5.2]]) followed on December 26, 2026 with cornerstone ages by position. Ruleset v4.4 runs beside it in shadow permanently, as the safety net. The remaining research (Phase 6, part 2: league-wide calibration from a full season of history) informs future rulesets.
 
 Ruleset v5.0 is the long-term program for turning the Madden League Trade Calculator from a standalone trade evaluator into a league-aware system, backed by league data and evidence-based valuation research.
 

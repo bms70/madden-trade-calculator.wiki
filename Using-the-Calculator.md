@@ -2,8 +2,8 @@
 
 The Madden League Trade Calculator evaluates Player and Draft Pick packages using the current governed Ruleset.
 
-**Current Web Release:** v5.0  
-**Current Ruleset:** v5.0 (a league can be switched back to v4.4; the header shows which one it uses)
+**Current Web Release:** v5.2  
+**Current Ruleset:** v5.1 (a league can be switched back to v4.4; the header shows which one it uses)
 
 ## Open the Calculator
 
@@ -15,7 +15,7 @@ The application has five tabs:
 
 - **Calculator** — build and evaluate a trade
 - **How to Use** — the in-app version of this guide
-- **Rules** — the Ruleset v5.0 member guide
+- **Rules** — the Ruleset v5.1 member guide
 - **Trade History** — your league's logged trades
 - **Commissioner** — the league commissioner's review area
 
@@ -228,8 +228,10 @@ The verdict tells you what the calculator decided. Trade Analysis helps explain 
 **Player / mixed trades:** the package that receives the higher-value eligible Player is the protected side. The other package must return at least the required target and no more than 5% above it:
 
 - Standard Player: **1.10x**
-- Franchise Cornerstone: **1.20x**
-- Elite QB: **1.30x**
+- Franchise Cornerstone: up to **1.20x**
+- Elite QB: up to **1.30x**
+
+From Ruleset v5.1 the last two fade with age, at different ages by position. See [[Ruleset Overview]].
 
 **Exact Player-value tie:** when the top Players on each side are exactly equal, protection tier does not break the tie. The trade uses the 5% Adjusted Gap test instead.
 
@@ -320,11 +322,11 @@ The name entered is self-reported, not verified identity. Leagues and commission
 
 ### Shadow (Web v4.5; both rulesets from Web v5.0)
 
-The **Shadow** panel compares the league's official ruleset with the other one, which runs on every trade in the background (from Web v5.0, Ruleset v4.4 runs in shadow while v5.0 is official, permanently, as a safety net). Members never see it.
+The **Shadow** panel compares the league's official ruleset with the other one, which runs on every trade in the background (from Web v5.0, Ruleset v4.4 runs in shadow permanently, as a safety net). Members never see it.
 
 - It lists trades where the two disagree: a different verdict, or the shadow ruleset moving the balance by 2 points or more. **All trades** shows the rest; trades between two human teams are hidden unless ticked.
 - Each line shows both verdicts and what drove the difference. **Details** shows each asset's value under both.
-- Make a call on each disagreement: **v4.4 right**, **v5.0 right** or **Neither**, with an optional note. The tally shows whether the official ruleset is holding up; if it isn't, the site owner can switch the league back.
+- Make a call on each disagreement: **v4.4 right**, **v5 right** or **Neither**, with an optional note. The tally shows whether the official ruleset is holding up; if it isn't, the site owner can switch the league back.
 - **Recompute** values a trade that has no result yet (trades from before Web v4.5). Saving a correction recomputes that trade automatically, and an earlier call no longer counts.
 - Each action needs your name and is recorded in the audit log.
 
@@ -355,8 +357,7 @@ The **Draft picks** panel shows who owns each pick, for example *"current draft 
 - Choose a **team** and a **draft** (or **All drafts**). Each draft year is a column with rounds 1st to 7th running down and the **owner** beside each: first the team's **own picks** (traded ones highlighted), then the **picks it got from other teams** (for example *"6th from KC"*).
 - **Send a pick:** the row at the top moves one pick quickly. Choose the **Draft**, **Round** and **Pick of** (the team it originally belonged to); it shows who owns it **now**. Choose the **New owner** and select **Send**.
 - Picks move automatically with submitted trades. Change an owner here **only for a trade made outside the calculator**. It saves when you choose, needs your name, and is recorded as **Pick moved**.
-- **Automatic rollover (Web v5.1):** when a complete Snallabot export shows the new draft class on rosters, the draft is marked complete by itself: the used picks are retired, next year becomes the current draft, a new year is added, and the contract curve refits from that export. The panel says *"Draft 2028 completed automatically from the export of ..."*, and the audit log records it.
-- **Draft complete:** the same thing by hand, for a league without exports or if the automatic rollover didn't happen. Select it and confirm.
+- **Draft complete:** select it after the draft and confirm. The used picks are retired, next year becomes the current draft, and a new year is added. Then send a new export from Snallabot, so the contract curve refits.
 - When you correct a trade with picks, **Whose pick** keeps each choice. A reversal or correction is refused if one of its picks has been traded again since; undo the later trade first.
 
 ### League feedback (Web v5.1)
@@ -394,6 +395,7 @@ Select **Feedback** below the calculator to send a bug, an idea or anything else
 - [[Home]]
 - [[Ruleset Overview]]
 - [[Glossary]]
+- [[Web Release v5.2]]
 - [[Web Release v5.1]]
 - [[Web Release v5.0]]
 - [[Web Release v4.5]]

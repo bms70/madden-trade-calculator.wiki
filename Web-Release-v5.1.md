@@ -1,7 +1,7 @@
 # Web Release v5.1
 
 **Ruleset:** **v5.0** (official, unchanged) · Ruleset v4.4 runs beside it in shadow  
-**Status:** Current production (released November 29, 2026)  
+**Status:** Previous release (released November 29, 2026; replaced by [[Web Release v5.2]])  
 **Release theme:** The draft rolls over by itself, stale-export warnings, members' draft picks, whose pick it was, and league feedback  
 **Ruleset impact:** **None.** Values, verdicts and stored trades are unchanged.
 
@@ -15,7 +15,7 @@
 
 ## For Commissioners
 
-- **The draft rolls over by itself.**
+- **The draft rolls over by itself.** *(Switched off December 26, 2026: it would have run before the draft. Use **Draft complete** after the draft.)*
   - When a complete Snallabot export shows the new draft class on rosters (100 or more rostered players whose rookie year is the current draft year), the draft is marked complete automatically.
   - The used picks retire, the next draft becomes current, the picks three years out are created, and the contract curve refits from that export.
   - The Draft picks panel says so. It happens once per draft and goes in the audit log.
@@ -31,7 +31,7 @@
 
 ## Known
 
-- The automatic rollover reads Snallabot's rookie year, which hasn't been seen in a real offseason export yet. If the first draft doesn't roll over by itself, use **Draft complete** as before.
+- The automatic rollover relied on Snallabot's rookie year. Madden labels this season's rookies with next year's rookie year, so the rollover was switched off on December 26, 2026.
 
 ---
 
@@ -48,5 +48,6 @@ Records: `docs/releases/RELEASE_NOTES_v5.1.md`, `docs/validation/VALIDATION_v5.1
 
 - [[Using the Calculator]]
 - [[Releases]]
+- [[Web Release v5.2]]
 - [[Web Release v5.0]]
 - [[Glossary]]

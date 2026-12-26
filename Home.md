@@ -4,8 +4,8 @@ A Madden league trade evaluation tool for comparing Player and Draft Pick packag
 
 ## Current Release
 
-**Web Release:** v5.1 (automatic draft rollover, members' draft picks, league feedback)  
-**Ruleset:** v5.0 (Ruleset v4.4 runs in shadow)
+**Web Release:** v5.2 (cornerstones fade out by position)  
+**Ruleset:** v5.1 (Ruleset v4.4 runs in shadow)
 
 ## Project Documentation
 
@@ -23,11 +23,14 @@ Current, previous, and planned Web Releases, Ruleset mappings, major changes, an
 ### [[Development]]
 GitHub workflow, current development targets, testing, release governance, and repository organization.
 
+### [[Web Release v5.2]]
+The current release: Ruleset v5.1 became official. Cornerstones fade out by position over two years instead of losing everything at 27, and elite HBs keep more of it.
+
 ### [[Web Release v5.1]]
-The current release: the draft rolls over by itself after the draft, commissioners are warned when Snallabot exports fall behind, members see the draft picks their two teams own, Trade History says whose pick each traded pick was, and members can send feedback to their league's commissioner. No ruleset change.
+The previous release: commissioners are warned when Snallabot exports fall behind, members see the draft picks their two teams own, Trade History says whose pick each traded pick was, and members can send feedback to their league's commissioner. No ruleset change.
 
 ### [[Web Release v5.0]]
-The previous release: Ruleset v5.0 became official (contract value against the league's usual pay, aging by position, durability, per-pick 2nd and 3rd values, long snappers, posture in trades with a CPU team), each box shows what a team **gives**, a bigger desktop page, and Owner mode for the site owner. The Excel workbook is retired.
+An earlier release: Ruleset v5.0 became official (contract value against the league's usual pay, aging by position, durability, per-pick 2nd and 3rd values, long snappers, posture in trades with a CPU team), each box shows what a team **gives**, a bigger desktop page, and Owner mode for the site owner. The Excel workbook is retired.
 
 ### [[Web Release v4.5]]
 An earlier release: in League mode, **Pick a player** fills a player from the league's latest export (every field stays editable), there's an optional injury rating, and commissioners see how the Ruleset v5.0 candidate would have judged each trade.
@@ -54,7 +57,7 @@ An earlier release: Ruleset v4.4 with revalued Draft Picks, smoother player valu
 An earlier release: accepted-trade logging, Trade History, protected Admin and Audit Log, User Team / CPU Team terminology, Light/Dark mode, and release validation.
 
 ### [[Ruleset v5.0 Roadmap]]
-The plan from here to Ruleset v5.0 and Web v5.0: league mode (v2.0), draft-pick ownership (v3.0), league activity and the trade posture FYI (v4.0), the player picker and shadow testing of the v5.0 candidate (v4.5), then Ruleset v5.0 and Web v5.0 together (released).
+The path to Ruleset v5.0 and Web v5.0: league mode (v2.0), draft-pick ownership (v3.0), league activity and the trade posture FYI (v4.0), the player picker and shadow testing of the v5.0 candidate (v4.5), then Ruleset v5.0 and Web v5.0 together (released).
 
 ### [[Architecture]]
 Technical design for the calculator, Trade Records, frozen historical evaluations, persistence, administration, Audit Records, and future league integration.

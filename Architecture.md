@@ -12,8 +12,8 @@ The primary design principle is:
 
 The current production baseline is:
 
-**Web Release:** v5.1  
-**Ruleset:** v5.0 (Ruleset v4.4 runs in shadow)
+**Web Release:** v5.2  
+**Ruleset:** v5.1 (Ruleset v4.4 runs in shadow)
 
 The web application is a responsive single-page application hosted on GitHub Pages. It is backed by Supabase (PostgreSQL and Edge Functions) for league data, trade records and protected operations.
 
@@ -28,13 +28,13 @@ The production application provides:
 - **Draft-pick ownership (v3.0):** each Draft Pick in League mode names the pick being traded ("Whose pick"), and submitted trades move picks to their new teams.
 - **League context (v4.0):** each team's Win-now / Bubble / Rebuilding posture from the current export, with warnings, saved with each submission. Under Ruleset v5.0 it counts in trades between a human team and a CPU team.
 - **Player picker (v4.5):** fills a player from the league's latest export; edits are flagged.
-- **Two rulesets (v5.0):** each league has an official ruleset (v5.0 by default), and the other runs in shadow on every trade. Each box shows what a team gives.
-- **Draft and exports (v5.1):** the draft rolls over by itself when an export shows the new draft class on rosters; stale-export warnings for commissioners and the site owner; members see the two teams' picks, and Trade History names whose pick it was.
+- **Two rulesets (v5.0):** each league has an official ruleset (v5.1 by default), and the other runs in shadow on every trade. Each box shows what a team gives.
+- **Draft and exports (v5.1):** stale-export warnings for commissioners and the site owner; members see the two teams' picks, and Trade History names whose pick it was.
 - **Feedback (v5.0, on from v5.1):** to the site owner, or to the league's commissioner.
 - **A Commissioner area per league,** with a review queue, Mark reviewed / Correct / Reverse, team editing (v2.1), draft picks and export review (v3.0), league activity (v4.0), and an audit log.
 - **Light and Dark mode.**
 
-Ruleset v5.0 is the authority for trade valuation and verdict behavior, with Ruleset v4.4 in shadow (and official in any league the owner switches back).
+Ruleset v5.1 is the authority for trade valuation and verdict behavior, with Ruleset v4.4 in shadow (and official in any league the owner switches back).
 
 ## Source Layout
 
@@ -44,14 +44,14 @@ Ruleset v5.0 is the authority for trade valuation and verdict behavior, with Rul
 | `styles.css` | Styling, responsive layout, Light/Dark palettes, league bar, badges, Commissioner area |
 | `theme.js` | Light/Dark preference restore and apply |
 | `valuation.js` | Ruleset v4.4 valuation engine (frozen at the `ruleset-v4.4-baseline` tag; runs in shadow) |
-| `valuation-v5.js` | Ruleset v5.0 valuation engine (official) |
+| `valuation-v5.js` | Ruleset v5.1 valuation engine (official); also gives v5.0 for corrections of v5.0 trades |
 | `ruleset.js` | Chooses the official engine for the entered league; the other runs in shadow |
 | `owner.js` | Owner mode: GitHub sign-in, leagues and their ruleset, Commissioner access, setup, curve, repairs, audit log, feedback inbox |
 | `feedback.js` | The Feedback button and form: to the site, or to the league's commissioner (v5.1) |
 | `league-mode.js` | Practice / League switch, league bar, team pickers, display-only team names, league submission, pick choices ("Whose pick") |
 | `calculator-ui.js` | Calculator state, rendering, Trade Intelligence, the trade snapshot, duplicate protection, Submit to league |
 | `trade-history.js` | The entered league's read-only Trade History, badges, original submissions |
-| `commissioner.js` | Commissioner sign-in (or owner access), review queue, review actions, correction mode, Teams, Draft picks (with the rollover notice), Feedback, Exports, League activity and Shadow panels, the stale-export alert, audit log |
+| `commissioner.js` | Commissioner sign-in (or owner access), review queue, review actions, correction mode, Teams, Draft picks, Feedback, Exports, League activity and Shadow panels, the stale-export alert, audit log |
 | `storage.js` | Browser-to-backend integration (`MaddenStorage`) |
 | `supabase-config.js` | Public Supabase browser configuration |
 | `supabase/` | Database migrations and Edge Functions |
@@ -74,7 +74,7 @@ The valuation layer determines:
 - FAIR evaluation, the verdict and the Fairness Score
 - Suggested Correction and Trade Intelligence
 
-This layer is governed by the active Ruleset. League mode, Trade History, review and imports must not silently modify it. `valuation.js` stays byte-for-byte the v4.4 baseline; Ruleset v5.0 lives in `valuation-v5.js`, with its contract curve as league data (refit after each draft).
+This layer is governed by the active Ruleset. League mode, Trade History, review and imports must not silently modify it. `valuation.js` stays byte-for-byte the v4.4 baseline; Ruleset v5.1 lives in `valuation-v5.js`, with its contract curve as league data (refit after each draft).
 
 ---
 
@@ -291,7 +291,7 @@ Trade UUIDs, Trade Numbers and Audit Event UUIDs are stable identifiers. A rever
 
 **Enter League**  
 ↓  
-**Trade Inputs → Official Ruleset Engine (v5.0; v4.4 in shadow) → Evaluation**  
+**Trade Inputs → Official Ruleset Engine (v5.1; v4.4 in shadow) → Evaluation**  
 ↓  
 **Submit to league**  
 ↓  
@@ -378,9 +378,15 @@ Added the League-mode player picker (fills a player from the latest export; hand
 
 ## Web Release v5.0
 
-Ruleset v5.0 became official, with v4.4 in shadow permanently. Each league has an official ruleset (`leagues.official_ruleset`), and `ruleset.js` loads both engines and picks the official one; corrections keep the trade's own ruleset. Also added: the "gives" layout, a bigger desktop page, Owner mode (GitHub sign-in, the `owner` function and owner sessions) and the Feedback button (switched off). ## Current Production: Web Release v5.1
+Ruleset v5.0 became official, with v4.4 in shadow permanently. Each league has an official ruleset (`leagues.official_ruleset`), and `ruleset.js` loads both engines and picks the official one; corrections keep the trade's own ruleset. Also added: the "gives" layout, a bigger desktop page, Owner mode (GitHub sign-in, the `owner` function and owner sessions) and the Feedback button (switched off).
 
-No ruleset change. Import history keeps each player's rookie year and draft round; `maybe_draft_rollover` runs Draft complete (audited as SYSTEM) once a complete export shows 100+ rostered players from the current draft class, and refits the contract curve from that export. It runs lazily from the members' curve read, the Commissioner Draft picks list and the Owner league list. `league_export_status` (with `leagues.export_stale_hours`) drives the stale-export warning; `league_shadow_tally` the Owner tally; `trade_pick_origins` the pick labels in Trade History. League feedback adds `feedback.audience` and the `commissioner-feedback` function. `accept-trade` accepts only Web Release v5.1, with the league's official ruleset.
+## Web Release v5.1
+
+No ruleset change. Import history keeps each player's rookie year and draft round; `maybe_draft_rollover` runs Draft complete (audited as SYSTEM) once a complete export shows 100+ rostered players from the current draft class, and refits the contract curve from that export. It runs lazily from the members' curve read, the Commissioner Draft picks list and the Owner league list. `league_export_status` (with `leagues.export_stale_hours`) drives the stale-export warning; `league_shadow_tally` the Owner tally; `trade_pick_origins` the pick labels in Trade History. League feedback adds `feedback.audience` and the `commissioner-feedback` function. The automatic rollover has been switched off since December 26, 2026 (`leagues.auto_draft_rollover`).
+
+## Current Production: Web Release v5.2
+
+Ruleset v5.1 became official: cornerstone ages by position, with a two-year fade. `valuation-v5.js` holds v5.1, and its switches also give v5.0, so a correction to a v5.0 trade is still judged by v5.0. Leagues on v5.0 were moved to v5.1, and Owner mode switches between v5.1 and v4.4. Import history also keeps each player's draft pick number. `accept-trade` accepts only Web Release v5.2, with the league's official ruleset.
 
 ## Future Development
 
@@ -413,6 +419,7 @@ Those artifacts remain version-controlled in the repository.
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v5.2]]
 - [[Web Release v4.0]]
 - [[Web Release v3.1]]
 - [[Web Release v3.0]]

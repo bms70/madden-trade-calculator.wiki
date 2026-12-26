@@ -89,29 +89,31 @@ Ruleset v4.4 requires a **1.10x** return.
 
 A premium Player protection tier.
 
-Ruleset v4.4 qualification includes:
+Qualification includes:
 
-- Age 26 or younger
 - 87+ OVR
 - Superstar or X-Factor
+- Young enough for his position (Rulesets v4.4 and v5.0: 26 or younger)
 
-The tier includes:
+The tier includes, at full strength:
 
 - 1.25x individual scarcity treatment
 - 1.20x acquisition requirement
+
+Under Ruleset v5.1 both fade over two years. See **Cornerstone Fade** under Ruleset v5 Terms.
 
 ## Elite QB
 
 The highest current Player acquisition protection tier.
 
-Ruleset v4.4 qualification includes:
+Qualification includes:
 
 - QB
-- Age 26 or younger
 - 90+ OVR
 - Superstar or X-Factor
+- Age 31 or younger (Rulesets v4.4 and v5.0: 26 or younger)
 
-The acquisition requirement is **1.30x**.
+The acquisition requirement is **1.30x**. Under Ruleset v5.1 it's full through 29, then fades to the standard 1.10x at 32.
 
 ## Required Target
 
@@ -178,7 +180,7 @@ The next draft the league will hold (for example 2028 during the 2027 season). *
 
 ## Draft Complete
 
-The Commissioner action (Web v3.0) used after the draft: the used picks are retired, next year becomes the current draft, and a new year of picks is added, each team owning its own. From Web v5.1 it also happens **automatically** when a complete Snallabot export shows the new draft class on rosters (100 or more rostered players whose rookie year is the current draft year), once per draft, and the contract curve refits from that export.
+The Commissioner action (Web v3.0) used after the draft: the used picks are retired, next year becomes the current draft, and a new year of picks is added, each team owning its own. The contract curve refits from the next complete export. Web v5.1 could also do this automatically; that's been switched off since December 26, 2026.
 
 ## Stale Export
 
@@ -473,7 +475,9 @@ Examples include:
 - v3.1
 - v4.0
 - v4.5
-- v5.0 (current)
+- v5.0
+- v5.1
+- v5.2 (current)
 
 A Web Release may change application functionality without changing the valuation Ruleset.
 
@@ -481,7 +485,7 @@ A Web Release may change application functionality without changing the valuatio
 
 The governed trade-valuation and evaluation framework.
 
-The current production Ruleset is **v5.0**, with **v4.4** running in shadow (and official in any league switched back).
+The current production Ruleset is **v5.1**, with **v4.4** running in shadow (and official in any league switched back).
 
 ## Canonical Ruleset
 
@@ -541,7 +545,7 @@ A proposed future Ruleset that is still undergoing analysis and validation and d
 
 ## Shadow Mode
 
-A validation approach in which the official production Ruleset and another Ruleset evaluate the same transactions in parallel. It tested the v5.0 candidate in Web v4.5, and from Web v5.0 the previous ruleset runs in shadow permanently (see **Shadow** under Ruleset v5.0 Terms).
+A validation approach in which the official production Ruleset and another Ruleset evaluate the same transactions in parallel. It tested the v5.0 candidate in Web v4.5, and from Web v5.0 the previous ruleset runs in shadow permanently (see **Shadow** under Ruleset v5 Terms).
 
 The ruleset in shadow does not govern official trades.
 
@@ -567,17 +571,21 @@ Archived material should remain separate from active development.
 
 ---
 
-# Ruleset v5.0 Terms
+# Ruleset v5 Terms
 
-Entries above that say "Ruleset v4.4" apply to Ruleset v5.0 too, unless a term below changes them.
+Entries above that say "Ruleset v4.4" apply to Rulesets v5.0 and v5.1 too, unless a term below changes them. Terms marked v5.0 also apply to v5.1.
+
+## Cornerstone Fade
+
+Ruleset v5.1: a cornerstone's bonus and protection are full through age 26 (HB), 27 (CB, WR, TE, S, EDGE), 28 (OT, DT, IOL, LB) or 29 (QB). The next year two-thirds is left, the year after one-third, then none. An HB rated above 90 keeps more of it, up to the OT ages at 95.
 
 ## Official Ruleset
 
-The ruleset a league's members see, **v5.0** by default from Web Release v5.0. The site owner can switch a league to **v4.4** and back in Owner mode. Each trade keeps the ruleset it was submitted under.
+The ruleset a league's members see, **v5.1** by default from Web Release v5.2 (v5.0 before). The site owner can switch a league to **v4.4** and back in Owner mode. Each trade keeps the ruleset it was submitted under.
 
 ## Shadow
 
-The other ruleset, which runs on every League trade in the background. Its result is stored for the commissioner's **Shadow** panel, and members never see it. With v5.0 official, v4.4 runs in shadow permanently.
+The other ruleset, which runs on every League trade in the background. Its result is stored for the commissioner's **Shadow** panel, and members never see it. With v5.1 official, v4.4 runs in shadow permanently.
 
 ## Usual Pay
 
@@ -624,6 +632,7 @@ A form on the calculator that sends a bug, idea or other note. It shipped switch
 - [[Ruleset Overview]]
 - [[Releases]]
 - [[Development]]
+- [[Web Release v5.2]]
 - [[Web Release v5.0]]
 - [[Web Release v2.0]]
 - [[Web Release v1.5.0]]

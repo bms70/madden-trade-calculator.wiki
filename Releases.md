@@ -10,15 +10,39 @@ A Ruleset version changes the governed trade-evaluation framework.
 
 ## Current Production Baseline
 
+### Web Release v5.2 | Ruleset v5.1
+
+**Status:** Current production baseline (released December 26, 2026)  
+**Release theme:** Cornerstones fade out by position instead of losing everything at 27  
+**Ruleset impact:** **Yes,** for cornerstones only. New trades are judged by Ruleset v5.1, with v4.4 in shadow. Trades already logged keep their ruleset.
+
+#### Highlights
+
+- **Cornerstone ages by position:** full through 26 (HB), 27 (CB, WR, TE, S, EDGE), 28 (OT, DT, IOL, LB) or 29 (QB), then fading over two years. The extra return owed fades with it.
+- **Elite HBs** rated above 90 keep more of it, up to the OT ages at 95.
+- No player's value goes down.
+- New **Franchise Cornerstones** card on the Rules tab.
+- **Draft complete** is manual again: the automatic draft rollover is switched off.
+
+#### Validation
+
+- Automated suites all PASS: Ruleset v4.4 regression 64 / 64, Ruleset v5 engine 106 / 106, browser 308 / 308, Edge Functions 249 / 249, and 24 new database checks. `valuation.js` (v4.4) is unchanged.
+
+Full details: [[Web Release v5.2]], `docs/releases/RELEASE_NOTES_v5.2.md` and `docs/validation/VALIDATION_v5.2.md`.
+
+---
+
+## Previous Releases
+
 ### Web Release v5.1 | Ruleset v5.0
 
-**Status:** Current production baseline (released November 29, 2026)  
+**Status:** Previous release (released November 29, 2026)  
 **Release theme:** The draft rolls over by itself, stale-export warnings, members' draft picks, whose pick it was, league feedback  
 **Ruleset impact:** **None.** Ruleset v5.0 stays official, with v4.4 in shadow. Values, verdicts and stored trades are unchanged.
 
 #### Highlights
 
-- **The draft rolls over by itself** once a complete Snallabot export shows the new draft class on rosters. The contract curve refits from that export. **Draft complete** still works.
+- **The draft rolls over by itself** once a complete Snallabot export shows the new draft class on rosters (switched off December 26, 2026; use **Draft complete**).
 - **Stale-export warning** for commissioners and the site owner after 72 hours without a complete export (changeable per league).
 - **Draft picks these two teams own** under the trade in League mode.
 - **Trade History** names whose pick each traded pick was.
@@ -30,10 +54,6 @@ A Ruleset version changes the governed trade-evaluation framework.
 - Automated suites all PASS: Ruleset v4.4 regression 64 / 64, Ruleset v5.0 89 / 89, browser 306 / 306, Edge Functions 242 / 242, and 51 new database checks. `valuation.js` (v4.4) is unchanged.
 
 Full details: [[Web Release v5.1]], `docs/releases/RELEASE_NOTES_v5.1.md` and `docs/validation/VALIDATION_v5.1.md`.
-
----
-
-## Previous Releases
 
 ### Web Release v5.0 | Ruleset v5.0
 
@@ -332,6 +352,7 @@ These releases were planned in November 2026. **Ruleset v4.4 was the valuation a
 | **Web v4.5** | v4.4 | **Released November 29, 2026** (planned as v4.1). **Shadow mode and the player picker.** The v5.0 candidate runs next to v4.4 without changing official results; choosing a player fills in his details from the league's exports (every field stays editable). |
 | **Web v5.0** | **v5.0** | **Released November 29, 2026.** **Ruleset v5.0.** Valuation changes tested in shadow mode become official, with v4.4 kept in shadow. Also: each box shows what that team **gives** (headings User Team / CPU Team, or the team names), a display change only; an **Owner mode** for the site owner (new league setup, running leagues, repairs, oversight); and a feedback button, shown as *Coming soon* at first. |
 | **Web v5.1** | v5.0 | **Released November 29, 2026.** Automatic draft rollover, stale-export warning, members' draft picks, whose pick it was in Trade History, league feedback for commissioners, Shadow tally in Owner mode. |
+| **Web v5.2** | **v5.1** | **Released December 26, 2026.** Cornerstones fade out by position; the automatic draft rollover is switched off. |
 
 Plans can change. Release notes for each version are published when it ships.
 
@@ -365,6 +386,7 @@ Examples:
 - v4.5
 - v5.0
 - v5.1
+- v5.2
 
 From November 2026, Web Releases use **two-part numbers** (v2.0, not v2.0.0). v1.5.0 keeps its name.
 
@@ -382,6 +404,7 @@ Examples:
 - v4.2
 - v4.4
 - v5.0
+- v5.1
 
 This allows application functionality to improve without falsely implying that the league's valuation rules changed.
 
