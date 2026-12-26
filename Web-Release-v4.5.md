@@ -45,7 +45,7 @@ The proposed Ruleset v5.0 runs alongside every League trade, for the commissione
 ## Validation
 
 - Automated suites **all PASS**: Ruleset regression 64 / 64, Ruleset v5.0 candidate 87 / 87, browser 233 / 233, Edge Functions 179 / 179, and 74 new database checks.
-- Live launch check: **PENDING** (release-owner sign-off).
+- Live launch check: **COMPLETE** (live since November 29, 2026).
 
 Records: `docs/releases/RELEASE_NOTES_v4.5.md`, `docs/validation/VALIDATION_v4.5.md`.
 

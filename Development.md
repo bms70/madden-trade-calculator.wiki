@@ -246,7 +246,7 @@ Discrepancies discovered in the existing implementation should be handled as ded
 ### Completed Maintenance
 
 - **Exact cross-package Player-value ties:** the web implementation uses **strict equality**, as Ruleset v4.2 requires. This did not introduce a new valuation rule or Ruleset version.
-- **Post-release structural refactor:** the browser source was split into separate modules for maintainability. Record: `docs/validation/REFACTOR_AUDIT_v1.4.0.md`.
+- **Post-release structural refactor:** the browser source was split into separate modules for maintainability. Record: `archive/v1.4.0/REFACTOR_AUDIT_v1.4.0.md`.
 
 ---
 

@@ -295,8 +295,8 @@ Release-candidate validation also corrected stale visible metadata in the Rulese
 Records:
 
 - `docs/releases/RELEASE_NOTES_v1.4.0.md`
-- `docs/validation/REGRESSION_REPORT_v1.4.0_RULESET_v4.2.md`
-- `docs/validation/FINAL_CROSS_FILE_AUDIT_v1.4.0.md`
+- `archive/v1.4.0/REGRESSION_REPORT_v1.4.0_RULESET_v4.2.md`
+- `archive/v1.4.0/FINAL_CROSS_FILE_AUDIT_v1.4.0.md`
 
 ---
 
@@ -306,7 +306,7 @@ A later structural refactor split the browser source into `styles.css`, `theme.j
 
 It does not create a new Web Release or Ruleset and does not intentionally change behavior.
 
-Record: `docs/validation/REFACTOR_AUDIT_v1.4.0.md`
+Record: `archive/v1.4.0/REFACTOR_AUDIT_v1.4.0.md`
 
 ---
 

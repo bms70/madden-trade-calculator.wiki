@@ -56,7 +56,7 @@ Since November 2026, every export is also saved as history (players, free agents
 
 ---
 
-# Trade Posture (Planned for Ruleset v5.0)
+# Trade Posture (Since Ruleset v5.0)
 
 Ruleset v5.0 considers **where each team stands**: contending, on the bubble, or rebuilding, based on its record and the point in the season. Examples:
 
@@ -116,7 +116,7 @@ This page is the human-readable overview. The detailed planning lives in the rep
 
 The frozen v4.4 baseline that every v5 comparison measures against is tagged `ruleset-v4.4-baseline` in the repository.
 
-The earlier `.docx` roadmap and roadmap graphic in `docs/roadmap/` are kept for reference. The originals from the v4.1 era are archived under `archive/roadmap-v4.1/`.
+The earlier `.docx` roadmap and roadmap graphic are archived under `archive/roadmap-v5/`, and the originals from the v4.1 era under `archive/roadmap-v4.1/`.
 
 ---
 

@@ -102,7 +102,7 @@ Full details: [[Web Release v5.0]], `docs/releases/RELEASE_NOTES_v5.0.md` and `d
 #### Validation
 
 - Automated suites all PASS (Ruleset regression 64 / 64, v5.0 candidate 87 / 87, 74 new database checks). `valuation.js` unchanged.
-- Live launch check: **PENDING** (release-owner sign-off).
+- Live launch check: **COMPLETE** (live since November 29, 2026).
 
 Full details: [[Web Release v4.5]], `docs/releases/RELEASE_NOTES_v4.5.md` and `docs/validation/VALIDATION_v4.5.md`.
 
@@ -243,7 +243,7 @@ Web Release v1.5.0 introduces Ruleset v4.4. Ruleset v4.3 was drafted during deve
 - `accept-trade` function deployed before release: **COMPLETE**
 - Desktop/mobile browser smoke: **COMPLETE** (release-owner sign-off)
 - Excel/Web parity (v4.4 reference workbook): **16 / 16 PASS** (LibreOffice recalculation)
-- Desktop Excel recalculation: **PENDING** (release-owner sign-off)
+- Desktop Excel recalculation: **COMPLETE** (release-owner sign-off, November 22, 2026)
 
 Full details: [[Web Release v1.5.0]] and `docs/releases/RELEASE_NOTES_v1.5.0.md`.
 
@@ -288,7 +288,7 @@ After release, a structural refactor split the browser application into separate
 
 It does not create a new Web Release or Ruleset and does not intentionally change valuation, snapshot fields, persistence, Admin, deletion, Audit, Trade History, or theme behavior.
 
-Validation record: `docs/validation/REFACTOR_AUDIT_v1.4.0.md`
+Validation record: `archive/v1.4.0/REFACTOR_AUDIT_v1.4.0.md`
 
 A later maintenance change added the inline **Accept & Log** confirmation step (Cancel / Accept & Log) and cleaned up encoding artifacts in two v1.4.0 records. Ruleset impact: none.
 

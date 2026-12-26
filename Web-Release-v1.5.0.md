@@ -100,7 +100,7 @@ More examples: `docs/validation/IMPACT_COMPARISON_v4.2_to_v4.4.md`.
 - `accept-trade` deployment: **COMPLETE**
 - Desktop/mobile browser smoke: **COMPLETE** (release-owner sign-off)
 - Excel/Web parity (v4.4 reference workbook): **16 / 16 PASS** (LibreOffice recalculation)
-- Desktop Excel recalculation: **PENDING** (release-owner sign-off)
+- Desktop Excel recalculation: **COMPLETE** (release-owner sign-off, November 22, 2026)
 
 ---
 
