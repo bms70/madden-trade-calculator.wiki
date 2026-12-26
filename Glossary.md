@@ -236,6 +236,10 @@ For a trade that is not FAIR, the team the trade benefits: the acquiring team wh
 
 The calculator does not yet have a complete trade to evaluate.
 
+## SET ROLES
+
+Shown in place of a verdict while a player still needs a **current role** or a **projected role** (his spot on the new team). Every player needs both.
+
 ## Suggested Correction
 
 The calculated package adjustment required to enter the applicable FAIR range.

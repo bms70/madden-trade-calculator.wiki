@@ -24,6 +24,11 @@ A Ruleset version changes the governed trade-evaluation framework.
 - New **Franchise Cornerstones** card on the Rules tab.
 - **Draft complete** is manual again: the automatic draft rollover is switched off.
 
+#### Updates since release
+
+- **Fair Trades tab** (December 26, 2026): how to build a fair trade, with four made-up trades to fix in Practice mode. See [[Build a Fair Trade]].
+- **Both roles are required** for every player before there's a verdict, and commissioners get a **Check these roles** flag. Values and verdict rules don't change.
+
 #### Validation
 
 - Automated suites all PASS: Ruleset v4.4 regression 64 / 64, Ruleset v5 engine 106 / 106, browser 308 / 308, Edge Functions 249 / 249, and 24 new database checks. `valuation.js` (v4.4) is unchanged.

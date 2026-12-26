@@ -34,9 +34,11 @@ Once both teams are chosen, the headings, the verdict line and Trade Analysis sh
 
 ## Quick Start
 
+Not sure what to offer? Read [[Build a Fair Trade]] first, or open the **Fair Trades** tab on the calculator.
+
 1. Add assets under the team that **gives them up**.
 2. Choose **Player** or **Draft Pick** for each asset.
-3. Complete the fields for that asset.
+3. Complete the fields for that asset. Every player needs both roles.
 4. Review the Adjusted Values and the verdict.
 5. Expand **Trade Analysis** when you want the explanation.
 6. In League mode, once the trade is agreed, select **Submit to league**.
@@ -76,6 +78,13 @@ A Player does not contribute any value until these are complete:
 - **Position**
 - **Dev trait** (Normal, Star, Superstar, X-Factor)
 
+Since December 26, 2026, both roles are required too:
+
+- **Current role** (Starter or Backup): his spot now
+- **Projected role** (Starter or Backup): his spot on the new team
+
+The verdict says **SET ROLES** until every player has both, and a League trade can't be submitted. A backup is worth less than a starter, so be honest: the commissioner is alerted when one side gives three or more players marked as starters for their new team.
+
 A Player with an OVR of 60 or lower has no trade value.
 
 ### Fields that refine the value
@@ -84,7 +93,6 @@ A Player with an OVR of 60 or lower has no trade value.
 - **Cap hit $M**
 - **Years left** on the contract — whole number, **1 or more** (enter 1 for a final-year contract; 0 can't be entered)
 - **Years in league**
-- **Current role** and **Projected role** (Starter or Backup)
 - **Injury rating** (optional; filled by the player picker in League mode): under Ruleset v5.0 a rating below 88 lowers the player's value a little, down to 8% less at 75 or below. Blank means no change.
 
 ### Who counts as a starter
@@ -160,7 +168,7 @@ In League mode, once both teams are chosen, a **League context (FYI)** box appea
 |---|---|
 | Years in league | Neutral — no early-career boost. Not Year 0. |
 | Years left | Treated as 1 year: a contract in its final year (no control premium) |
-| Either role | No role adjustment |
+| Either role | Not allowed: every player needs both (**SET ROLES**) |
 | New Draft Pick | Current draft, Round 1, Pick 1 (change Timing, Round and Pick number as needed) |
 | Cap hit | Ruleset v5.0: the **usual pay** for that player (so does $0). Ruleset v4.4: **$0M** |
 | Injury rating | No durability change |
@@ -192,6 +200,7 @@ Raw Value can look balanced while Adjusted Value shows that one package is stron
 | Verdict | Meaning |
 |---|---|
 | **ADD ASSETS** | One or both sides has no value yet |
+| **SET ROLES** | A player still needs a current or projected role |
 | **FAIR** | Inside the FAIR range for the applicable test |
 | **QUESTIONABLE** | Under 5% outside the FAIR range |
 | **UNFAIR** | 5% to under 15% outside |
@@ -250,7 +259,8 @@ See [[Ruleset Overview]] for the full explanation.
 - Entering assets under the team **receiving** them instead of the team **giving** them (the boxes changed in Web v5.0).
 - Leaving required Player information blank.
 - Leaving Years in league blank when you mean Year 0.
-- Leaving cap hit blank and getting an inflated Player value.
+- Leaving cap hit blank. He counts at the usual pay, so an overpaid player looks better than he is.
+- Marking a player as a starter when he won't start for the new team.
 - Looking only at Raw Value.
 - Assuming more low-value assets automatically fix a trade.
 - Assuming equal draft points automatically mean FAIR.
@@ -310,7 +320,7 @@ The **Commissioner** tab is for each league's commissioner. It needs League mode
 
 1. Enter the password and select **Sign in**. The session lasts **30 minutes** and only works for this league. After 5 wrong passwords, sign-in is blocked for 15 minutes.
 2. Enter **your name** at the top. It's recorded with every action. A warning at the top (Web v5.1) means there's been no complete Snallabot export for 72 hours, or the newest one arrived incomplete: if the league has advanced, send a manual export from Snallabot.
-3. The **Review queue** lists Unreviewed trades, oldest first. Flags point out what to check: a verdict that isn't FAIR, a trade between two human teams, a possible duplicate, a League context warning (Web v4.0), a picked player whose fields were changed (**Hand-edited**, Web v4.5), or a trade the ruleset in shadow judges differently (**v4.4 differs** or **v5.0 differs**).
+3. The **Review queue** lists Unreviewed trades, oldest first. Flags point out what to check: a verdict that isn't FAIR, a trade between two human teams, a possible duplicate, a League context warning (Web v4.0), a picked player whose fields were changed (**Hand-edited**, Web v4.5), three or more players marked as starters for the same new team (**Check these roles**; compare them with the depth chart in Madden), or a trade the ruleset in shadow judges differently (**v4.4 differs** or **v5.0 differs**).
 4. For each trade:
    - **Mark reviewed**, with an optional comment.
    - **Correct:** opens the trade in the calculator. Fix the assets (the verdict re-runs under the ruleset the trade was submitted with), enter a reason, and select **Save correction**. The original submission is kept.
@@ -393,6 +403,7 @@ Select **Feedback** below the calculator to send a bug, an idea or anything else
 ## Related Wiki Pages
 
 - [[Home]]
+- [[Build a Fair Trade]]
 - [[Ruleset Overview]]
 - [[Glossary]]
 - [[Web Release v5.2]]

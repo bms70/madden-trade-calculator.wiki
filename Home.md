@@ -14,6 +14,9 @@ Instructions for Practice and League modes, building trades, entering Players an
 
 👉 **[Launch the Calculator](https://bms70.github.io/madden-trade-calculator/)**
 
+### [[Build a Fair Trade]]
+Start here if you're not sure what to offer: a four-step routine and four made-up trades to fix. It matches the **Fair Trades** tab on the calculator.
+
 ### [[Ruleset Overview]]
 A member-friendly explanation of the current valuation framework. The canonical Ruleset stored in the repository remains the authoritative specification.
 

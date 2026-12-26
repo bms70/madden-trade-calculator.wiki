@@ -153,7 +153,7 @@ Aging applies to every player and every development trait. Players under 80 OVR 
 
 - Blank Years in League is neutral and is **not** Year 0.
 - Blank Years Remaining counts as a contract in its final year (no control premium).
-- Either blank role means no role adjustment.
+- Roles have no default: every player needs a current and a projected role (since December 26, 2026).
 - Blank (or $0) cap hit is the **usual pay** under v5.0 (v4.4: **$0M**).
 - Blank injury rating means no durability change.
 - Blank Draft Timing means Current draft, except a Future 1st, which means Next year.

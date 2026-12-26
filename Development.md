@@ -39,7 +39,7 @@ Web Release v5.2 (released December 26, 2026; see [[Web Release v5.2]]) made Rul
 
 **Web v5.1 shipped on November 29, 2026:** the draft rolls over by itself from the export's draft class, stale-export warnings, members' draft picks, whose pick it was in Trade History, league feedback for commissioners (Feedback switched on), and the Shadow tally in Owner mode.
 
-**Web v5.2 shipped on December 26, 2026:** Ruleset v5.1 (cornerstone ages by position, with a two-year fade). The automatic draft rollover was switched off the same day, and import history now keeps draft pick numbers.
+**Web v5.2 shipped on December 26, 2026:** Ruleset v5.1 (cornerstone ages by position, with a two-year fade). The automatic draft rollover was switched off the same day, and import history now keeps draft pick numbers. The **Fair Trades** tab and required player roles followed the same day, without a new release number.
 
 **Next:** check the first offseason exports, including whether ratings drop at the ages v5.1 assumes. After the draft, select Draft complete, send an export, and check that the contract curve refit. Phase 6, part 2 (league-wide calibration from a full season of history) informs the next ruleset.
 

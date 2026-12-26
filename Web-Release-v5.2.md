@@ -32,6 +32,16 @@ If you see "Unsupported Web Release version", your page is from before the updat
 - **Shadow** compares v5.1 with v4.4, and names **cornerstone age** when it drove a difference. The call is now **v5 right**.
 - A correction is judged by the trade's own ruleset, so trades logged under v5.0 are corrected under v5.0.
 
+## Added After Release
+
+On December 26, 2026, with no change to values, verdict rules or stored trades:
+
+- **Fair Trades tab:** a four-step routine and four made-up trades to fix in Practice mode ([[Build a Fair Trade]]).
+- **Both roles are required** for every player. The verdict says **SET ROLES** until they're set. Commissioners can still correct older trades that have blank roles.
+- **Check these roles:** a commissioner flag when one side gives three or more players marked as starters for their new team.
+- **How to Use:** a Common Mistakes line had the two sides backwards since Web v5.0. It's fixed.
+- **Last season's record** counts in the offseason and preseason.
+
 ## For the Site Owner
 
 - Leagues on v5.0 moved to v5.1 (in the audit log). Owner mode switches a league between v5.1 and v4.4.

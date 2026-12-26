@@ -46,6 +46,7 @@ Ruleset v5.1 is the authority for trade valuation and verdict behavior, with Rul
 | `valuation.js` | Ruleset v4.4 valuation engine (frozen at the `ruleset-v4.4-baseline` tag; runs in shadow) |
 | `valuation-v5.js` | Ruleset v5.1 valuation engine (official); also gives v5.0 for corrections of v5.0 trades |
 | `ruleset.js` | Chooses the official engine for the entered league; the other runs in shadow |
+| `fair-trades.js` | The Fair Trades lessons: made-up trades loaded in Practice mode |
 | `owner.js` | Owner mode: GitHub sign-in, leagues and their ruleset, Commissioner access, setup, curve, repairs, audit log, feedback inbox |
 | `feedback.js` | The Feedback button and form: to the site, or to the league's commissioner (v5.1) |
 | `league-mode.js` | Practice / League switch, league bar, team pickers, display-only team names, league submission, pick choices ("Whose pick") |
@@ -58,7 +59,7 @@ Ruleset v5.1 is the authority for trade valuation and verdict behavior, with Rul
 
 Local scripts and `styles.css` load with a version tag (`?v=…`) that is bumped with every Web Release, so browsers don't mix cached old scripts with a new page.
 
-Script load order: Supabase client, `supabase-config.js`, `storage.js`, `theme.js`, `valuation.js`, `valuation-v5.js`, `league-mode.js`, `ruleset.js`, `calculator-ui.js`, `trade-history.js`, `commissioner.js`, `owner.js`, `feedback.js`.
+Script load order: Supabase client, `supabase-config.js`, `storage.js`, `theme.js`, `valuation.js`, `valuation-v5.js`, `league-mode.js`, `ruleset.js`, `calculator-ui.js`, `fair-trades.js`, `trade-history.js`, `commissioner.js`, `owner.js`, `feedback.js`.
 
 ---
 
