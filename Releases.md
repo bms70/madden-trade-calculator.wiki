@@ -28,6 +28,8 @@ A Ruleset version changes the governed trade-evaluation framework.
 
 - **Fair Trades tab** (December 26, 2026): how to build a fair trade, with four made-up trades to fix in Practice mode. See [[Build a Fair Trade]].
 - **Both roles are required** for every player before there's a verdict, and commissioners get a **Check these roles** flag. Values and verdict rules don't change.
+- **Pick a player** has its own list: search by name, position or OVR. The player card also stays open while the roster loads.
+- **Last season's record** counts in the offseason and preseason.
 
 #### Validation
 

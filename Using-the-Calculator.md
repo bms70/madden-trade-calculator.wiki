@@ -11,10 +11,11 @@ The Madden League Trade Calculator evaluates Player and Draft Pick packages usin
 
 > This page explains how to use the calculator. The repository's canonical Ruleset specification remains the authority for valuation rules and calculations.
 
-The application has five tabs:
+The application has six tabs:
 
 - **Calculator** — build and evaluate a trade
 - **How to Use** — the in-app version of this guide
+- **Fair Trades** — how to build a fair trade, with four to fix (see [[Build a Fair Trade]])
 - **Rules** — the Ruleset v5.1 member guide
 - **Trade History** — your league's logged trades
 - **Commissioner** — the league commissioner's review area
@@ -101,7 +102,7 @@ Every player card has a **Who counts as a starter?** hint. A player is a **Start
 
 ### Pick a player (League mode, Web v4.5)
 
-Once both teams are chosen, each player row has **Pick a player**. Start typing a name and choose him from the list.
+Once both teams are chosen, each player row has **Pick a player**. Select it to open the list, search by name, position or OVR, then select him or press Enter.
 
 - The list shows the players of the team **giving** the player, from the league's latest export: active roster, plus **IR** and practice squad (**PS**), tagged.
 - It fills name, position, OVR, age, dev trait, cap hit, years left, years in league and injury rating. **Choose the two roles yourself.**
@@ -117,9 +118,9 @@ Blank is **not** Year 0.
 
 ### Positions
 
-QB, EDGE, CB, WR, OT, DT, TE, S, LB, HB, IOL, FB, K, P
+QB, EDGE, CB, WR, OT, DT, TE, S, LB, HB, IOL, FB, K, P, LS
 
-**OT** covers both left and right tackles.
+**OT** covers both left and right tackles. **LS** isn't available in a league switched back to Ruleset v4.4.
 
 ---
 
@@ -299,7 +300,7 @@ Practice mode never saves anything.
 
 Open **Trade History** (in League mode) to see your league's trades, newest first.
 
-Each entry shows the trade number, date, who submitted it, the verdict and Fairness score, what each team received, and its **status**:
+Each entry shows the trade number, date, who submitted it, the verdict and Fairness score, what each team gave, and its **status**:
 
 - **Unreviewed:** waiting for the commissioner.
 - **Reviewed:** checked by the commissioner.

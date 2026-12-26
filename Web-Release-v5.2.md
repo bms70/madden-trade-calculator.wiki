@@ -40,6 +40,7 @@ On December 26, 2026, with no change to values, verdict rules or stored trades:
 - **Both roles are required** for every player. The verdict says **SET ROLES** until they're set. Commissioners can still correct older trades that have blank roles.
 - **Check these roles:** a commissioner flag when one side gives three or more players marked as starters for their new team.
 - **How to Use:** a Common Mistakes line had the two sides backwards since Web v5.0. It's fixed.
+- **Pick a player** has its own list: search by name, position or OVR. The player card also stays open while the roster loads.
 - **Last season's record** counts in the offseason and preseason.
 
 ## For the Site Owner
